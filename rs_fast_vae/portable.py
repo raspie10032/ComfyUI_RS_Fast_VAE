@@ -5,13 +5,9 @@ adapter is independent of the optional CUDA implementation. It relies on the
 image VAE API, not on a checkpoint, network class, GPU model or resolution.
 """
 
-import hashlib
 import inspect
-import io
 import logging
 import os
-import textwrap
-import tokenize
 from collections import Counter
 from contextlib import nullcontext
 from functools import wraps
@@ -19,7 +15,7 @@ from functools import wraps
 import torch
 from comfy import model_management as mm
 
-from . import mode, operators, routing, video, workspace
+from . import compat, mode, operators, routing, video, workspace
 from .torch_utils import encoder_input, same_bits
 
 try:
@@ -142,26 +138,12 @@ def _eligible(vae, value, direction, *, clip=False):
 
 # Only the copy elision in _compute relies on the complete host method.
 # If the host changes, run it unchanged with the same operator optimizations.
-def _method_digest(src):
-    ignore = {tokenize.COMMENT, tokenize.NL, tokenize.ENDMARKER}
-    tokens = tokenize.generate_tokens(io.StringIO(textwrap.dedent(src)).readline)
-    body = [
-        t.string if t.type != tokenize.INDENT else "<INDENT>"
-        for t in tokens
-        if t.type not in ignore
-    ]
-    return hashlib.sha256(repr(body).encode()).hexdigest()
-
-
 def _can_elide_copy(fn, direction):
     known = {
         "encode": "51f825fa72cda9fb4e204d9ebdef3f9b608638c4c8285a7ebb6a3cbb1e4b43bd",
         "decode": "6a22c0e6dedae084263938d0dc05dbb9dd6fe464a1d4e7b3f9fa3c847b2a1f41",
     }
-    try:
-        return _method_digest(inspect.getsource(fn)) == known[direction]
-    except (OSError, TypeError, ValueError, SyntaxError, tokenize.TokenError):
-        return False
+    return compat.method_matches(fn, known[direction])
 
 
 def _host_managed(vae, direction):

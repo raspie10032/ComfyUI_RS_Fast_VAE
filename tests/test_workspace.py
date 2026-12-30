@@ -24,7 +24,7 @@ class NewPolicy(unittest.TestCase):
             patcher=SimpleNamespace(is_dynamic=lambda: True),
         )
         with (
-            patch.dict(os.environ, RS_FAST_VAE_MEMORY="auto"),
+            patch.dict(os.environ, RS_FAST_VAE_MEMORY=" aUtO "),
             patch.object(torch.version, "hip", None),
             patch.object(torch.cuda, "is_current_stream_capturing", return_value=False),
             patch.object(torch.cuda, "get_allocator_backend", return_value="cudaMallocAsync"),
@@ -49,7 +49,7 @@ class NewPolicy(unittest.TestCase):
             self.assertEqual(
                 workspace.budget(v, x, False, 12304 * M, {}, video=unlisted), 12304 * M
             )
-            with patch.dict(os.environ, RS_FAST_VAE_MEMORY="native"):
+            with patch.dict(os.environ, RS_FAST_VAE_MEMORY=" Native "):
                 self.assertEqual(
                     workspace.budget(v, x, False, 12304 * M, {}, video=plan), 12304 * M
                 )

@@ -11,6 +11,7 @@ from comfy.ldm.wan import vae2_2 as wan
 
 from ..wan.fast_ops import _norm_act
 from . import require
+from .jit import run_jit
 from .reorder import transpose
 
 fmt = torch.channels_last_3d
@@ -70,7 +71,9 @@ def history(x, layer, cache, idx, bias=None):
         )
     )
     require(c % 16 == 0 and n % 4 == 0 and layer.bias is None)
-    _norm_act[(triton.cdiv(n, 16),)](
+    run_jit(
+        _norm_act,
+        (triton.cdiv(n, 16),),
         x,
         layer.gamma,
         bias,
@@ -137,8 +140,17 @@ def up(layer, x, cache, idx, first, mode):
         y = to_last(y)
         n = y.numel()
         require(n < 2**31)
-        _add_repeat[(triton.cdiv(n, 512),)](
-            x, y, n, y.size(3), y.size(4), y.size(1), x.size(1), 512
+        run_jit(
+            _add_repeat,
+            (triton.cdiv(n, 512),),
+            x,
+            y,
+            n,
+            y.size(3),
+            y.size(4),
+            y.size(1),
+            x.size(1),
+            512,
         )
     return y
 

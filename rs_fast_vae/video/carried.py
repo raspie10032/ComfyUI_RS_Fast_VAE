@@ -13,6 +13,7 @@ from comfy.ldm.modules.diffusionmodules import model as dm
 from triton.language.extra import libdevice
 
 from . import require
+from .jit import run_jit
 from .reorder import transpose
 
 
@@ -72,8 +73,23 @@ def carry(ref, op, cin, cout, up=False, silu=False, skip=None):
         data[:2].copy_(prev)
         del prev
     n = out.numel() // c
-    _pack[(triton.cdiv(n, 64), c // 32)](
-        src, out, n, t, h, w, c, up, first, silu, 64, 32, enable_fp_fusion=False, num_warps=4
+    run_jit(
+        _pack,
+        (triton.cdiv(n, 64), c // 32),
+        src,
+        out,
+        n,
+        t,
+        h,
+        w,
+        c,
+        up,
+        first,
+        silu,
+        64,
+        32,
+        enable_fp_fusion=False,
+        num_warps=4,
     )
     del src, out
     if cout is not None:

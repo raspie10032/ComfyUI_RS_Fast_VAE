@@ -9,11 +9,13 @@ import triton
 import triton.language as tl
 from comfy.ldm.wan import vae as wan
 
+from .. import plan
 from ..wan.aot import OnePass, launch, use_kernels
 from ..wan.fast_ops import _norm_act
 from ..wan.fast_ops import run as fused
 from ..wan.stencil import spatial_conv
 from . import require
+from .jit import run_jit
 from .stripes import decode_stripes, encode_stripes
 
 fmt = torch.channels_last_3d
@@ -75,16 +77,23 @@ class History:
 
     def __init__(self, count):
         self.count = count
+        self.reset()
+
+    def reset(self):
+        self.cur = None
         self.buf = None
         self.pos = 0
 
     def push(self, x, layer, bias, first):
         _, c, t, h, w = x.shape
+        require(1 <= t <= 4)
+        if first:
+            require(t == 1 and self.cur is None)
+        else:
+            require(self.cur is not None)
         if self.buf is None:
-            require(first)
             self.buf = x.new_empty((self.count * 2 + 4, h, w, c))
         if first:
-            require(t == 1)
             start = 2 * (self.count - 1 - self.pos)
             self.buf[start].zero_()
             dest = self.buf[start + 1 : start + 2]
@@ -97,6 +106,7 @@ class History:
             return out
         size = 2 * self.count + t
         j = self.cur
+        require(j + 2 + t <= self.buf.size(0))
         out = self.buf[j : j + 2 + t].unsqueeze(0).movedim(-1, 1)
         norm_to(x, layer, bias, out[:, :, 2:])
         if j + 2 + t > size:
@@ -158,22 +168,30 @@ def block(layer, x, feat_cache, feat_idx, final=False, *, rings, merge=True):
             and b.device == x.device == old.device
             and b.dtype == x.dtype == old.dtype == torch.bfloat16
         )
-        _merge[(triton.cdiv(x.numel(), 1024),)](
-            x, b, old, x.numel(), x.size(1), 1024, enable_fp_fusion=False
+        run_jit(
+            _merge,
+            (triton.cdiv(x.numel(), 1024),),
+            x,
+            b,
+            old,
+            x.numel(),
+            x.size(1),
+            1024,
+            enable_fp_fusion=False,
         )
     return x
 
 
-def spatial(layer, x, stride):
+def spatial(layer, x, stride, full_width):
     conv = layer[1]
-    h = x.shape[-2]
-    group = (
-        64
-        if (stride == 2 and x.size(1) == 192 or stride == -2 and x.size(1) == 384 and h != 120)
-        else 32
-    )
-    if stride == 2 and x.size(1) == 96 and h == 256 and x.size(0) == 1:
-        return conv(layer[0](x))
+    require(0 < x.size(-1) <= full_width)
+    choice = plan.order(x, conv.out_channels, stride, full_width=full_width)
+    # A native op on a stripe can select a different reduction than the full frame.
+    # Unknown plans must release the private view and retry the entire clip.
+    require(choice is not None and choice[1] == 1)
+    group = choice[0]
+    if group is None:
+        return conv(layer[0](x.contiguous()))
     comfy.ops.run_every_op()
     with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (w, b):
         frames = [
@@ -186,7 +204,7 @@ def spatial(layer, x, stride):
 
 
 @contextmanager
-def variant(v, mode):
+def variant(v, mode, pixel_width):
     m = v.first_stage_model
     enc, dec = m.encoder, m.decoder
     changed = []
@@ -212,16 +230,16 @@ def variant(v, mode):
                     return block(layer, *args, rings=rings, **kwargs)
 
                 patch(layers[i], call)
-        for i in (2, 5):
-            patch(enc.downsamples[i].resample, lambda op, x: spatial(op, x, 2))
+        for i, width in ((2, pixel_width), (5, pixel_width // 2)):
+            patch(enc.downsamples[i].resample, lambda op, x, w=width: spatial(op, x, 2, w))
 
         def tail(op, *args, **kwargs):
             result = wan.Resample.forward(op, *args, **kwargs)
             return None if result is None else result.contiguous()
 
         patch(enc.downsamples[5], tail)
-        for i in (7, 11):
-            patch(dec.upsamples[i].resample, lambda op, x: spatial(op, x, -2))
+        for i, width in ((7, pixel_width // 4), (11, pixel_width // 2)):
+            patch(dec.upsamples[i].resample, lambda op, x, w=width: spatial(op, x, -2, w))
 
         def run_up(self, i, ref, cache, idx, chunks):
             if i == 7:
@@ -243,8 +261,7 @@ def variant(v, mode):
 
         def reset():
             for hist in (high_d, high_e):
-                hist.pos = 0
-                hist.buf = None
+                hist.reset()
 
         if mode == "stream":
             from .streaming import decode_stream, encode_stream, output_shape
@@ -261,7 +278,9 @@ def variant(v, mode):
         else:
             patch(m, lambda m, z: decode_stripes(m, z, count, reset), "decode")
             patch(m, lambda m, x: encode_stripes(m, x, count, reset), "encode")
-        with use_kernels(OnePass(v.device)):
+        kernels = OnePass(v.device)
+        with use_kernels(kernels), plan.convolution_scope(kernels.context_id) as query:
+            require(query is not None)
             yield
     finally:
         for obj, name in changed:

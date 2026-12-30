@@ -1,10 +1,37 @@
 """Runtime checks for optional CUDA kernels. Keep the portable path free of CUDA imports."""
 
+import hashlib
+import inspect
+import io
+import textwrap
+import tokenize
+
 import torch
 
 TORCH_VERSION = "2.14.0+cu130"
 TRITON_VERSION = "3.8.0"
 CUDNN_VERSION = 92400
+
+
+def _method_digest(src):
+    ignore = {tokenize.COMMENT, tokenize.NL, tokenize.ENDMARKER}
+    tokens = tokenize.generate_tokens(io.StringIO(textwrap.dedent(src)).readline)
+    body = [
+        t.string if t.type != tokenize.INDENT else "<INDENT>"
+        for t in tokens
+        if t.type not in ignore
+    ]
+    return hashlib.sha256(repr(body).encode()).hexdigest()
+
+
+def method_matches(fn, expected):
+    # inspect.getsource follows __wrapped__, which would hide replacement behavior.
+    if not inspect.isfunction(fn) or hasattr(fn, "__wrapped__"):
+        return False
+    try:
+        return _method_digest(inspect.getsource(fn)) == expected
+    except (OSError, TypeError, ValueError, SyntaxError, tokenize.TokenError):
+        return False
 
 
 class ContextUnavailable(RuntimeError):

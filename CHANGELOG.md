@@ -1,3 +1,10 @@
+## Unreleased
+
+- Verify the original Wan methods before replacing them, including in portable mode. Retry the entire clip in ComfyUI on recoverable video kernel compilation and launch errors.
+- Use the full frame width and native frame batch to select Wan 2.1 spatial convolution order. Check temporal history before reusing it.
+- Write decoded stripes directly to the CPU output buffer. This removes one BF16 RGB allocation (about 427 MiB at 1280×720 for 81 frames).
+- Ignore surrounding spaces and letter case in `RS_FAST_VAE_MEMORY`.
+
 ## 0.2.0
 
 - Adds experimental video encoding and decoding for compatible Wan 2.1, Wan 2.2 and HunyuanVideo VAEs in ComfyUI's built-in nodes. The long-clip Wan 2.1 streaming path uses extra pinned system RAM.

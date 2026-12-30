@@ -35,7 +35,7 @@ def decode_stream(m, z, output_buffer, reset, count):
         del chunks
     del cache, part
     frames = (x.shape[2] - 1) * 4 + 1
-    # Assemble in CPU memory after all async copies, then widen BF16 to FP32.
+    # Keep pinned stripes alive until the asynchronous copies finish.
     packed = []
     for group, (start, end, lo, _hi) in zip(bank, bands, strict=True):
         cache = [None] * wan.count_cache_layers(dec)
@@ -52,14 +52,13 @@ def decode_stream(m, z, output_buffer, reset, count):
         reset()
         del cache
     torch.cuda.current_stream(x.device).synchronize()
-    raw = torch.empty(output_buffer.shape, device="cpu", dtype=z.dtype)
+    # Widen each stripe into the caller-owned CPU tensor without a full BF16 clip.
     for start, end, parts in packed:
         t = 0
         for part in parts:
-            raw[:, :, t : t + part.size(2), :, 4 * start : 4 * end].copy_(part)
+            output_buffer[:, :, t : t + part.size(2), :, 4 * start : 4 * end].copy_(part)
             t += part.size(2)
-    output_buffer.copy_(raw)
-    return raw
+    return output_buffer
 
 
 def encode_stream(m, x, device, reset, count):

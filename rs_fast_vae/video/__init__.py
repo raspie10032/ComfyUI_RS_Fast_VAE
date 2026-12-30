@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import torch
 
-from ..compat import ContextUnavailable
+from ..compat import ContextUnavailable, method_matches
 
 
 class Decline(Exception):
@@ -24,6 +24,7 @@ class Plan:
     mode: str
     # Upper observed working set, rounded up (MiB). Do not include board totals.
     mib: int = 0
+    pixel_width: int = 0
 
 
 # Only the layout-changing paths depend on these measurements. Never infer
@@ -58,10 +59,19 @@ def choose(family, task, dims, kernels):
         variant, enc, dec = row
         if task == "encode" and family == "wan22":
             variant = "fast"
-        return Plan(family, variant, enc if task == "encode" else dec)
+        return Plan(family, variant, enc if task == "encode" else dec, dims[2])
     if family == "wan22" or (family == "wan21" and task == "encode"):
         return Plan(family, "join")
     return Plan(family, "io")
+
+
+# ComfyUI a75193d. Both the join and CUDA routes replace the selected Wan method.
+_WAN_METHODS = {
+    ("wan21", "encode"): "597becf54273b5c5fcb17933c01cba0d24e84ff4ee47503dc0767d543d587398",
+    ("wan21", "decode"): "2aed8b09741a409f589bb491ef08c901b5b3b025233d7d9d64379a8f8818e987",
+    ("wan22", "encode"): "7272b7965ea21a31ab9c5ff3cebb773a3b63c37d873b7ebe3cd55c15850c86ff",
+    ("wan22", "decode"): "c3bffc29d98b56fe4607b7d899288cb971991e4b5feafbb36f7a6f96dc7345aa",
+}
 
 
 def select(v, value, task, portable):
@@ -155,7 +165,17 @@ def select(v, value, task, portable):
             fast = NativeWan._supported_host(v.device, v.vae_dtype)
         except (ImportError, OSError, AttributeError, RuntimeError, TypeError):
             pass
-    return choose(family, task, dims, fast)
+    plan = choose(family, task, dims, fast)
+    if family != "carried" and plan.mode != "io":
+        fn = getattr(type(m), task, None)
+        source = vae if family == "wan21" else vae2_2
+        if (
+            task in vars(m)
+            or getattr(fn, "__module__", None) != source.__name__
+            or not method_matches(fn, _WAN_METHODS[family, task])
+        ):
+            return None
+    return plan
 
 
 def _containers(m):
@@ -180,7 +200,7 @@ def private(v, task, plan):
         if plan.family == "wan21":
             from .wan21 import variant
 
-            ctx = variant(view, plan.mode)
+            ctx = variant(view, plan.mode, plan.pixel_width)
         elif plan.family == "wan22":
             from .wan22 import apply
 

@@ -5,6 +5,7 @@ import triton
 import triton.language as tl
 
 from . import require
+from .jit import run_jit
 
 
 @triton.jit
@@ -36,7 +37,17 @@ def transpose(x, last, skip=None):
         require(not last and skip.shape == x.shape and skip.is_contiguous())
     fmt = torch.channels_last_3d if last else torch.contiguous_format
     y = torch.empty_like(x, memory_format=fmt)
-    _transpose[(triton.cdiv(n, 64), c // 64 if c % 64 == 0 else c // 32)](
-        x, skip, y, n, c, 64, 64 if c % 64 == 0 else 32, last, num_warps=4
+    run_jit(
+        _transpose,
+        (triton.cdiv(n, 64), c // 64 if c % 64 == 0 else c // 32),
+        x,
+        skip,
+        y,
+        n,
+        c,
+        64,
+        64 if c % 64 == 0 else 32,
+        last,
+        num_warps=4,
     )
     return y

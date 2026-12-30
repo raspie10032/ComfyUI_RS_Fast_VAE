@@ -149,7 +149,7 @@ class Query:
             (Attr.TENSOR_BYTE_ALIGNMENT, Type.INT64, 32),
         )
 
-    def read(self, h, w, c, d, stride, *, channels_last=False, implicit=False):
+    def read(self, h, w, c, d, stride, *, batch=1, channels_last=False, implicit=False):
         if not self.accepts(torch.device("cuda", self.device)):
             raise RuntimeError("Inactive or nested query")
         try:
@@ -163,8 +163,8 @@ class Query:
                 ih, iw, oh, ow, s, pad = 2 * h, 2 * w, 2 * h, 2 * w, 1, (1, 1)
             else:
                 ih, iw, oh, ow, s, pad = h, w, h, w, 1, (0, 1, 1)
-            x = self.tensor("x", (1, c, *spatial, ih, iw), channels_last=channels_last)
-            y = self.tensor("y", (1, d, *spatial, oh, ow), channels_last=channels_last)
+            x = self.tensor("x", (batch, c, *spatial, ih, iw), channels_last=channels_last)
+            y = self.tensor("y", (batch, d, *spatial, oh, ow), channels_last=channels_last)
             weight = self.tensor("w", (d, c, *spatial, 3, 3), channels_last=channels_last)
             conv = self.make(
                 Desc.CONVOLUTION,
@@ -288,17 +288,42 @@ def interpret(engine, knobs, c, d, stride):
     return None
 
 
-def order(x, d, stride=1):
+def _video_order(q, batch, h, width, stripe, c, d, stride):
+    native = q.read(h, width, c, d, stride, batch=batch)
+    engine, knobs = native
+    # Additional exact descriptor matches seen on the Wan 2.1 video path.
+    if (
+        (stride, c, d) == (-2, 384, 192)
+        and engine == 45
+        and knobs == {Knob.TILE_SIZE: 1, Knob.KBLOCK: 4, Knob.STAGES: 2}
+    ):
+        return (64, 1)
+    if (
+        (stride, c, d) == (2, 96, 96)
+        and native == (22, tile_knobs(0, 1, 2))
+        and native == q.read(h, stripe, c, d, stride, batch=batch)
+    ):
+        # A final partial K tile needs the native op on the stripe.
+        return (None, 1)
+    return interpret(engine, knobs, c, d, stride)
+
+
+def order(x, d, stride=1, *, full_width=None):
+    """Use the native frame batch and width before video stripes or per-frame splits."""
     q = _current.get()
     if q is None or not q.accepts(x.device):
         return None
     h, w = x.shape[-2:]
     c = x.size(1)
     key = (h, w, c, d, stride)
+    if full_width is not None:
+        key = ("video", *key, full_width, x.size(0))
     if key not in q.orders:
         try:
-            engine, knobs = q.read(*key)
-            q.orders[key] = interpret(engine, knobs, c, d, stride)
+            if full_width is None:
+                q.orders[key] = interpret(*q.read(*key), c, d, stride)
+            else:
+                q.orders[key] = _video_order(q, x.size(0), h, full_width, w, c, d, stride)
         except (OSError, RuntimeError, AttributeError, ValueError):
             q.orders[key] = None
     return q.orders[key]

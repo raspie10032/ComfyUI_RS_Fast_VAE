@@ -66,7 +66,7 @@ def budget(v, x, encode, native, stats, *, video=None, operators=False):
         return native
     try:
         if (
-            os.getenv("RS_FAST_VAE_MEMORY", "auto") != "auto"
+            os.getenv("RS_FAST_VAE_MEMORY", "auto").strip().lower() != "auto"
             or v.disable_offload
             or v.device.type != "cuda"
             or torch.version.hip
