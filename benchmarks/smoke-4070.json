@@ -1,0 +1,65 @@
+{
+  "workflow": {
+    "1": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "Anima/qwen_image_vae.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "EmptyImage",
+      "inputs": {
+        "width": 1000,
+        "height": 1000,
+        "batch_size": 1,
+        "color": 5797267
+      }
+    },
+    "3": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "2",
+          0
+        ],
+        "vae": [
+          "1",
+          0
+        ]
+      }
+    },
+    "4": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "3",
+          0
+        ],
+        "vae": [
+          "1",
+          0
+        ]
+      }
+    },
+    "5": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "4",
+          0
+        ]
+      }
+    }
+  },
+  "successful_colors": [
+    8421504,
+    5797267
+  ],
+  "device": "cuda:0 NVIDIA GeForce RTX 4070 Ti SUPER : cudaMallocAsync",
+  "boost_log": [
+    "[INFO] RS Fast VAE encode {'single': 1}",
+    "[INFO] RS Fast VAE decode {'single': 2}",
+    "[INFO] RS Fast VAE encode {'single': 1}",
+    "[INFO] RS Fast VAE decode {'single': 2}"
+  ]
+}

@@ -1,0 +1,22 @@
+[project]
+name = "comfyui-rs-fast-vae"
+version = "0.1.0"
+description = "Single-image VAE acceleration for ComfyUI's native Wan 2.1 and Qwen Image paths."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/raspie10032/ComfyUI_RS_Fast_VAE"
+Issues = "https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/issues"
+
+[tool.comfy]
+PublisherId = "raspie10032"
+DisplayName = "RS Fast VAE"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "SIM115"]

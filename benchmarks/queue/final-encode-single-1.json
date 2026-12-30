@@ -1,0 +1,1419 @@
+{
+  "env": {
+    "scope": "ComfyUI.get_output_data+cleanup",
+    "commit": "a75193d3fb7218b5bc53d8be6f2542a6cbcc5def",
+    "comfy": "0.49.3",
+    "batch": 1,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "allocator": "cudaMallocAsync",
+    "threads": 4,
+    "dynamic": true,
+    "torch": "2.14.0+cu130",
+    "cudnn": 92400,
+    "triton": "3.8.0",
+    "flags": [
+      "--disable-all-custom-nodes",
+      "--cache-none"
+    ],
+    "weights": {
+      "Anima/qwen_image_vae.safetensors": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+      "wan_2.1_vae.safetensors": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+    }
+  },
+  "mode": "single",
+  "implementation": {
+    "comfy.sd": "d7536198e4a774b8f1e8683e81052e8b55c4b9165ff55749c00b3207596394b4",
+    "comfy.ldm.wan.vae": "b18fdd6d95d9c7093fbc8f2c831dfb36322aa1951c2dd17d32733dac53d689e4",
+    "nodes": "93159c34df49767b5d5fd284188118bbbc34ff554f818ea6653b4de77016e05b",
+    "execution": "7c834ee05ccda4fb48c4e2c13dddc9f07ca2d855b9e455515a587dbd5305a6b6"
+  },
+  "results": [
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 2040,
+      "w": 2040,
+      "seed": 20403811,
+      "input_hash": "d894a0d4741c9edb36e91f024b8114569e200f41f266e89e79a8baebbfc330da",
+      "output_hash": "be60b775704057d959fc1fd2f69a384d48e9a652ab9628f6a7b8a4fa6becf0c4",
+      "output_shape": [
+        1,
+        16,
+        1,
+        255,
+        255
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 614.443802,
+      "loader_ms": 11.309076,
+      "node_ms": 603.134726,
+      "peak_mib": 2310.2244625091553,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 2040,
+      "w": 2040,
+      "seed": 220403811,
+      "input_hash": "303a67f07ec543eb543ac5fe6657e35690cddf10d17a4034b4f7841c92e62047",
+      "output_hash": "0b893ab65fa2513fb97df0349733565a533dd0ca946ff4ecf9227a81de21d6d6",
+      "output_shape": [
+        1,
+        2040,
+        2040,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 685.829286,
+      "loader_ms": 9.165276,
+      "node_ms": 676.66401,
+      "peak_mib": 2336.021734237671,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1024,
+      "w": 1024,
+      "seed": 10242795,
+      "input_hash": "68d731ab968fecea7f73f68c4848d9b372b5b61103db382f9c5b07f57357892b",
+      "output_hash": "487ec506a6f92fd4bb01082a58cc991cbf59f6ac30966aae6903e24350fe6979",
+      "output_shape": [
+        1,
+        16,
+        1,
+        128,
+        128
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 100.383445,
+      "loader_ms": 10.512938,
+      "node_ms": 89.87050699999999,
+      "peak_mib": 582.3764400482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1024,
+      "w": 1024,
+      "seed": 210242795,
+      "input_hash": "5beda8f5ccf6e6e8d637f03a98cc59ac555c8670f5953a8f69a9a52addc66367",
+      "output_hash": "ffc21bcfb372d9793ff073c232e666f58b8f1a8c3869410b0ba47752f7c056a7",
+      "output_shape": [
+        1,
+        1024,
+        1024,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 143.44215599999998,
+      "loader_ms": 9.557438999999999,
+      "node_ms": 133.884717,
+      "peak_mib": 588.8764400482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 2048,
+      "w": 2048,
+      "seed": 20483819,
+      "input_hash": "38d41a83348270f91e4fe9497dcdcb356e4223c9041bedad79a81bf7f8a52bc1",
+      "output_hash": "d87fcd742555a60be0cd8848035ac8236476ce160727651ea99cfb259fc30f6c",
+      "output_shape": [
+        1,
+        16,
+        1,
+        256,
+        256
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 527.510102,
+      "loader_ms": 10.447417,
+      "node_ms": 517.062685,
+      "peak_mib": 2328.376440048218,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 2048,
+      "w": 2048,
+      "seed": 220483819,
+      "input_hash": "c569543fda5d9cb754e399e0bf2bea177f3149b695b339feddb4d3a0f56d9532",
+      "output_hash": "c1d6f4e4fc53bbf0128909bf144828cc1eaf338f727b64b8a00aaf77f31e5b56",
+      "output_shape": [
+        1,
+        2048,
+        2048,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 695.706868,
+      "loader_ms": 9.043775,
+      "node_ms": 686.663093,
+      "peak_mib": 2354.376440048218,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 768,
+      "w": 768,
+      "seed": 7682539,
+      "input_hash": "266f35a13896f3ad0fe0d23cf3206bcc20ada399867051f36eaf328593c00895",
+      "output_hash": "a5861b655f96d6571983e0e5dbec2f2bea6a7e24942e2b31eeed956ffcf29beb",
+      "output_shape": [
+        1,
+        16,
+        1,
+        96,
+        96
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 60.315112,
+      "loader_ms": 9.951623,
+      "node_ms": 50.363488999999994,
+      "peak_mib": 327.7514400482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 768,
+      "w": 768,
+      "seed": 207682539,
+      "input_hash": "60e234f8c53b724a135ab3851734ef0defb1fbe670c8094e384b914f622bcd66",
+      "output_hash": "c816a1faa12866f7641de90e55be2dea83971458a443a9155a2a0cb822faedfa",
+      "output_shape": [
+        1,
+        768,
+        768,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 85.336775,
+      "loader_ms": 9.210446,
+      "node_ms": 76.126329,
+      "peak_mib": 331.4076900482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 768,
+      "w": 1000,
+      "seed": 10002539,
+      "input_hash": "0ae8ac12a85b9453f3c84426f5b8f964a9d0fcdec48c9da1e8146fb5395f093a",
+      "output_hash": "6d714c284f1bc98f352027da6c5b3041e91e43f476ddbb819c524e283d8a16d6",
+      "output_shape": [
+        1,
+        16,
+        1,
+        96,
+        125
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 74.93462699999999,
+      "loader_ms": 9.331446,
+      "node_ms": 65.60318099999999,
+      "peak_mib": 426.6459712982178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 768,
+      "w": 1000,
+      "seed": 210002539,
+      "input_hash": "2ee62680132992dc62ecfb494cab020e2ed9a60a9c43fd93feafa8c23d130712",
+      "output_hash": "3773f44905b1f09b51fa33e75cc3ef968d5d9621c1a9edae27b241cf31ac7358",
+      "output_shape": [
+        1,
+        768,
+        1000,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 107.330929,
+      "loader_ms": 9.328766,
+      "node_ms": 98.002163,
+      "peak_mib": 431.4067134857178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1000,
+      "w": 1000,
+      "seed": 10002771,
+      "input_hash": "cf5cbfa41559ec1b629ded896062adc52560daebd9e5ee1c4f585bfd0d79499b",
+      "output_hash": "ac4742a70e314d2d2d0f25472cee5b7d1314565f32dae86b832c453f726b0cde",
+      "output_shape": [
+        1,
+        16,
+        1,
+        125,
+        125
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 93.831064,
+      "loader_ms": 9.788451,
+      "node_ms": 84.042613,
+      "peak_mib": 555.4148921966553,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1000,
+      "w": 1000,
+      "seed": 210002771,
+      "input_hash": "d2845a00aff2a499e97570cc3e7f15f85dca146df42b45e03c9869b60e63eb40",
+      "output_hash": "52b16acdc4129521e27e96abfc581c47dfaeb8808ad804346a34203459394746",
+      "output_shape": [
+        1,
+        1000,
+        1000,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 136.142697,
+      "loader_ms": 9.943171999999999,
+      "node_ms": 126.199525,
+      "peak_mib": 561.6137752532959,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1000,
+      "w": 1008,
+      "seed": 10082771,
+      "input_hash": "d418b7908b179c572f17ee60b0428b97c5ab4520f4ee34f72f5d72f71b467dd6",
+      "output_hash": "371f4f577adbaba8897da69519001d4936d66ff15b7f637d46d6017888e58c29",
+      "output_shape": [
+        1,
+        16,
+        1,
+        125,
+        126
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 95.075856,
+      "loader_ms": 9.308607,
+      "node_ms": 85.76724899999999,
+      "peak_mib": 559.8551998138428,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1000,
+      "w": 1008,
+      "seed": 210082771,
+      "input_hash": "8202d5544fa58cbd526bc49d2edb3c6d05d31b49200df1336769743b1677adc8",
+      "output_hash": "b9ec2251cdad2bc0b83ea2a9d417797fe6e2a509e0e245e9d21837b78943ccce",
+      "output_shape": [
+        1,
+        1000,
+        1008,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 135.97457599999998,
+      "loader_ms": 8.921733,
+      "node_ms": 127.052843,
+      "peak_mib": 566.1036739349365,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1016,
+      "w": 1016,
+      "seed": 10162787,
+      "input_hash": "295f4d7c98b1c382de1d8523246a7d9340e9d5a2740f20e14077e9f7476c0bba",
+      "output_hash": "71112f8987218eba08ced998b28ad74f72ee1b63e4b7e08bd4a8cabb7120882f",
+      "output_shape": [
+        1,
+        16,
+        1,
+        127,
+        127
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 95.77551199999999,
+      "loader_ms": 9.226265999999999,
+      "node_ms": 86.549246,
+      "peak_mib": 573.3182125091553,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1016,
+      "w": 1016,
+      "seed": 210162787,
+      "input_hash": "224c0f571acfe2a0356853c5e0f79a977ece3e36c5e845a9ae2e043301d332c5",
+      "output_hash": "5a07e697f91d4fbf6978665a0e4f90e1361e983fc2844d0c436cf18afcac4398",
+      "output_shape": [
+        1,
+        1016,
+        1016,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 138.276848,
+      "loader_ms": 9.027424,
+      "node_ms": 129.249424,
+      "peak_mib": 579.7170467376709,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1024,
+      "w": 992,
+      "seed": 9922795,
+      "input_hash": "f4c07869072847cc1dcfdbc1288af303113eb33766c7a4be49077f303ee26dce",
+      "output_hash": "3dc9495631f495ae97f5fddfb26c2cd5ce0de0e910e7a616aa7e53404110f7bc",
+      "output_shape": [
+        1,
+        16,
+        1,
+        128,
+        124
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 96.367808,
+      "loader_ms": 9.294767,
+      "node_ms": 87.07304099999999,
+      "peak_mib": 564.1889400482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1024,
+      "w": 992,
+      "seed": 209922795,
+      "input_hash": "fb72d708e29ca03d0e32c40711de28493d539974fa3c6c109add16c85bd08ee2",
+      "output_hash": "de773094322d466353320cd00a865237076c74f443408fd6fe4c0c168b12e648",
+      "output_shape": [
+        1,
+        1024,
+        992,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 137.02632599999998,
+      "loader_ms": 8.845962,
+      "node_ms": 128.180364,
+      "peak_mib": 570.4858150482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1152,
+      "w": 896,
+      "seed": 8962923,
+      "input_hash": "b2db379eefa80727a170b7f743df0475a8fb7abb092c8ee473bd6c3a95004470",
+      "output_hash": "0e0dd21efb50e353e4a505982d334d8bc00da9120829945760a5a82bb4fd279b",
+      "output_shape": [
+        1,
+        16,
+        1,
+        144,
+        112
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 96.36168699999999,
+      "loader_ms": 9.491448,
+      "node_ms": 86.870239,
+      "peak_mib": 573.2826900482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1152,
+      "w": 896,
+      "seed": 208962923,
+      "input_hash": "09712d07cef44e12250c01d781179e10c6339b24045f5acab65d322b1f212f6e",
+      "output_hash": "fe4d41718fdc2d318439538ad21b88df0a05202a8bcf79be6ac491659a225dde",
+      "output_shape": [
+        1,
+        1152,
+        896,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 138.272428,
+      "loader_ms": 8.938253,
+      "node_ms": 129.334175,
+      "peak_mib": 579.6811275482178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1440,
+      "w": 1440,
+      "seed": 14403211,
+      "input_hash": "7c12913c915b9f6f7f486aa6898e1c5d931cac73ccbddda31f1634a3f1ee52a8",
+      "output_hash": "7def9fc7074496f0080fc22ce086e3589f7aa80bfe6c46fc4bc06a7395e9f348",
+      "output_shape": [
+        1,
+        16,
+        1,
+        180,
+        180
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 207.25196,
+      "loader_ms": 10.173275,
+      "node_ms": 197.07868499999998,
+      "peak_mib": 1151.3041744232178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1440,
+      "w": 1440,
+      "seed": 214403211,
+      "input_hash": "b4d60bc5d66fc4643ea49f69d10fcb8fae124412a990af40cd5415953ceca4c7",
+      "output_hash": "924aa5a8fa2f7866e4de50c8218b1923fa2cd315b5c570f05e88ceaa46c5e328",
+      "output_shape": [
+        1,
+        1440,
+        1440,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 289.592117,
+      "loader_ms": 8.885643,
+      "node_ms": 280.706474,
+      "peak_mib": 1164.1581783294678,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "encode",
+      "h": 1760,
+      "w": 1760,
+      "seed": 17603531,
+      "input_hash": "31d3f6a4b2d58ff94a09ab7156a0b68f1a757549eeb08b95c7629c6ccc588298",
+      "output_hash": "b4c12c20edc2b6f9697282bef8598fbf01a281bae94750539deb4ca5cd5f8719",
+      "output_shape": [
+        1,
+        16,
+        1,
+        220,
+        220
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 341.922684,
+      "loader_ms": 10.469968,
+      "node_ms": 331.452716,
+      "peak_mib": 1719.6635494232178,
+      "released": true
+    },
+    {
+      "model": "Anima/qwen_image_vae.safetensors",
+      "direction": "decode",
+      "h": 1760,
+      "w": 1760,
+      "seed": 217603531,
+      "input_hash": "057519d3332f0a12bad055881ec44b406fdffd5f4de3a37e1955becc06939cfd",
+      "output_hash": "eb9ef51a75754d80ffe69042687ae8b5c558735dcf84b9211c943047a8c91196",
+      "output_shape": [
+        1,
+        1760,
+        1760,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 467.952547,
+      "loader_ms": 9.247466,
+      "node_ms": 458.705081,
+      "peak_mib": 1738.8652095794678,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 2040,
+      "w": 2040,
+      "seed": 120403811,
+      "input_hash": "5c6ac3ab0cb43776433382bf40ae107ce28acc380ebbce8e15ffe9d857f419d9",
+      "output_hash": "1290f0e19e403e12c00e847107cd9feade9cbff427c3f8ca3239d43caa2efdf0",
+      "output_shape": [
+        1,
+        16,
+        1,
+        255,
+        255
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 512.7104039999999,
+      "loader_ms": 9.72754,
+      "node_ms": 502.98286399999995,
+      "peak_mib": 2310.2244625091553,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 2040,
+      "w": 2040,
+      "seed": 320403811,
+      "input_hash": "ffafa5e1bd13485cd1778c5ae075f7599f8787df2ecf1a9763c7b7754fa542ae",
+      "output_hash": "c8e63914a04ff751af83a3cdbdc45c86bed3e6c968eb56a059b49ce1a8752638",
+      "output_shape": [
+        1,
+        2040,
+        2040,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 680.659458,
+      "loader_ms": 8.861153,
+      "node_ms": 671.7983049999999,
+      "peak_mib": 2336.021734237671,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1024,
+      "w": 1024,
+      "seed": 110242795,
+      "input_hash": "6e0d3e57fcbec21a89d61e8fee7d1777850db5e26781979274ac809e3333764a",
+      "output_hash": "c8415f1c8e62afc732306d1760df3990aecf9e4664e4416eb5df861e19ab1294",
+      "output_shape": [
+        1,
+        16,
+        1,
+        128,
+        128
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 97.155345,
+      "loader_ms": 8.823182,
+      "node_ms": 88.332163,
+      "peak_mib": 582.3764400482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1024,
+      "w": 1024,
+      "seed": 310242795,
+      "input_hash": "353d63f3a0926a890784a7d434f6ab26db3f61368e101bad5af991497903ea27",
+      "output_hash": "09120ab2f617a663d6f9e0e868b9d8865e9904a489ac54d428cb38819c1995ff",
+      "output_shape": [
+        1,
+        1024,
+        1024,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 140.92053199999998,
+      "loader_ms": 8.443679,
+      "node_ms": 132.476853,
+      "peak_mib": 588.8764400482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 2048,
+      "w": 2048,
+      "seed": 120483819,
+      "input_hash": "35a2b87a446f095a4d20749fc445f6f28f3f9b98f35489b49b8f69995a3749ef",
+      "output_hash": "4abf1907b4e8cec1231dd9c42de783c96cbfa8be2f47d6243134c91dce0be664",
+      "output_shape": [
+        1,
+        16,
+        1,
+        256,
+        256
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 516.666211,
+      "loader_ms": 9.68198,
+      "node_ms": 506.98423099999997,
+      "peak_mib": 2328.376440048218,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 2048,
+      "w": 2048,
+      "seed": 320483819,
+      "input_hash": "60a8a0c3d333a41901ec2624d968e2b9582eaf5d0a1fb1c21844e95ec7b205be",
+      "output_hash": "a94602b8978661162e401b1b6e664e55feda79f10b5a041574aea7e29f88f681",
+      "output_shape": [
+        1,
+        2048,
+        2048,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 687.631174,
+      "loader_ms": 8.5518,
+      "node_ms": 679.0793739999999,
+      "peak_mib": 2354.376440048218,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 768,
+      "w": 768,
+      "seed": 107682539,
+      "input_hash": "75c7df885c63d9afc888f03ab48bc4e7087162d85fbdbe36af0c462d6d6edcff",
+      "output_hash": "458563592b896d9b8d55577f7917621aeda8f12e6baf026a2f659e2e85b439bc",
+      "output_shape": [
+        1,
+        16,
+        1,
+        96,
+        96
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 59.724706,
+      "loader_ms": 8.859971999999999,
+      "node_ms": 50.864734,
+      "peak_mib": 327.7514400482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 768,
+      "w": 768,
+      "seed": 307682539,
+      "input_hash": "5d30eb209a9891bbd1d8c1d1903e544aa27b45c91356d5366aeb8fff0a8d7dee",
+      "output_hash": "190949ddd94f952377c28a47a5ffae7526af02237840312832910bdabb219cf4",
+      "output_shape": [
+        1,
+        768,
+        768,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 85.436345,
+      "loader_ms": 8.445518999999999,
+      "node_ms": 76.990826,
+      "peak_mib": 331.4076900482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 768,
+      "w": 1000,
+      "seed": 110002539,
+      "input_hash": "c13785841c377150b70418d96bd6f913d9ed0ba238d9233c853f9e05bb4ff9a8",
+      "output_hash": "96b44ea5df99f128ded7de475d227b34c406ba6c7ee95b19c5f1bb0259a9850f",
+      "output_shape": [
+        1,
+        16,
+        1,
+        96,
+        125
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 73.486285,
+      "loader_ms": 8.874533,
+      "node_ms": 64.611752,
+      "peak_mib": 426.6459712982178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 768,
+      "w": 1000,
+      "seed": 310002539,
+      "input_hash": "13b23d360be3c4b253e05b8065df1da8830872d406f104a29e0007762b52f877",
+      "output_hash": "12daef25da922eaff2e63cb2e20b23bc1e8451d3c3695d652c7667c0b30ff021",
+      "output_shape": [
+        1,
+        768,
+        1000,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 105.39817199999999,
+      "loader_ms": 8.361388,
+      "node_ms": 97.036784,
+      "peak_mib": 431.4067134857178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1000,
+      "w": 1000,
+      "seed": 110002771,
+      "input_hash": "acb4b39ceeebfb2c7ae80778aba75475e9c502efac90fd21b09b61ee44132eb2",
+      "output_hash": "0ea0128443eb6f72afe7f98a6bf989d11b51ecdc8ddc95affa79c4f872b086d7",
+      "output_shape": [
+        1,
+        16,
+        1,
+        125,
+        125
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 93.109327,
+      "loader_ms": 9.085403999999999,
+      "node_ms": 84.023923,
+      "peak_mib": 555.4148921966553,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1000,
+      "w": 1000,
+      "seed": 310002771,
+      "input_hash": "61afcc0115e861ac472269bafe73d97237bb646fa0151dffcc5ed9a6f5eab2a7",
+      "output_hash": "3d448dba8eb2e05d09c07ea5ca01b2d4cb6d1655c0a45a243f0a9a7b505b6217",
+      "output_shape": [
+        1,
+        1000,
+        1000,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 134.568543,
+      "loader_ms": 8.703911,
+      "node_ms": 125.864632,
+      "peak_mib": 561.6137752532959,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1000,
+      "w": 1008,
+      "seed": 110082771,
+      "input_hash": "b5066540ef7e44fcdc7e96671f13c3ceb9b43428168a239884822ca6497bb03b",
+      "output_hash": "49de8a61caf3d3a0e5e48becd8393112cc46ce8dba64a3ca8093e496cf3d68b7",
+      "output_shape": [
+        1,
+        16,
+        1,
+        125,
+        126
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 93.192658,
+      "loader_ms": 8.682361,
+      "node_ms": 84.510297,
+      "peak_mib": 559.8551998138428,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1000,
+      "w": 1008,
+      "seed": 310082771,
+      "input_hash": "ee71d59abea7fcc0c964d3e55097d82f1e9507066701fd7912d0956d49244bae",
+      "output_hash": "b52f3f811cc53139b2624d4652dd187ae46fd11c36020608cd85cd497ba5f7b2",
+      "output_shape": [
+        1,
+        1000,
+        1008,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 134.604594,
+      "loader_ms": 8.694141,
+      "node_ms": 125.91045299999999,
+      "peak_mib": 566.1036739349365,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1016,
+      "w": 1016,
+      "seed": 110162787,
+      "input_hash": "eb3d23efa3ce0171717b94e4d9514d5be850c46473bd3d027ebd3ba527a9c846",
+      "output_hash": "f7124f072a407617ceecefcc05a16c0f1ac527c57fa9f6ea9c08f73fe7a01d0b",
+      "output_shape": [
+        1,
+        16,
+        1,
+        127,
+        127
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 96.035404,
+      "loader_ms": 8.67845,
+      "node_ms": 87.356954,
+      "peak_mib": 573.3182125091553,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1016,
+      "w": 1016,
+      "seed": 310162787,
+      "input_hash": "18fe49d9a33e5a5e22bf9bf7843edee9ff7b7e026ff0a7a9cd58aff0ebb29bcb",
+      "output_hash": "4ee6503a46700d8b10b13a5cee455893184acd648417a76d61aecacadea411eb",
+      "output_shape": [
+        1,
+        1016,
+        1016,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 138.210287,
+      "loader_ms": 8.5501,
+      "node_ms": 129.660187,
+      "peak_mib": 579.7170467376709,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1024,
+      "w": 992,
+      "seed": 109922795,
+      "input_hash": "fe28f6718a4ed30998ff37a5d6a4f45cb57d70029eaae9d9b3a5cabb70a4b1db",
+      "output_hash": "323c599c7f51db1f27ad0b07a86ff05c0d3908da91af8f4b26304da9e1db75ff",
+      "output_shape": [
+        1,
+        16,
+        1,
+        128,
+        124
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 94.31370799999999,
+      "loader_ms": 8.700761,
+      "node_ms": 85.61294699999999,
+      "peak_mib": 564.1889400482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1024,
+      "w": 992,
+      "seed": 309922795,
+      "input_hash": "5c2960825bced7a06875695ce9f0df6d83f9038c33022bdf2fa1f63320f2ea34",
+      "output_hash": "e1057e728fd89e8d91034488cc0d73f15bfec9f77490dfb71cd734d45f88f85b",
+      "output_shape": [
+        1,
+        1024,
+        992,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 135.901696,
+      "loader_ms": 8.468549,
+      "node_ms": 127.43314699999999,
+      "peak_mib": 570.4858150482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1152,
+      "w": 896,
+      "seed": 108962923,
+      "input_hash": "3ca1184cf87a92a8a532c943a92b33b98c9d6947d509a3198c070a0147e7f898",
+      "output_hash": "b6dbaca56b376b573e1704e19b97bf7ef547f4c3279f3b137a9c68c650cdb454",
+      "output_shape": [
+        1,
+        16,
+        1,
+        144,
+        112
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 96.200116,
+      "loader_ms": 8.765141999999999,
+      "node_ms": 87.434974,
+      "peak_mib": 573.2826900482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1152,
+      "w": 896,
+      "seed": 308962923,
+      "input_hash": "931d6846fc968019f16b779903e030f1428fd9ffdeea4b6339d5fd22029d01a1",
+      "output_hash": "ca041d4e83e7d1ca550b9dc7527effcf0cf94f5fe77ee8ddabfabe93da54f919",
+      "output_shape": [
+        1,
+        1152,
+        896,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 137.556381,
+      "loader_ms": 8.601061,
+      "node_ms": 128.95532,
+      "peak_mib": 579.6811275482178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1440,
+      "w": 1440,
+      "seed": 114403211,
+      "input_hash": "6b6e166d8299883db5f5928bf3c79eabd1a0f63d0d361f26d8c90d1177d55233",
+      "output_hash": "c182312e532085bbf0bb04f1075679c3a60d081e613695da814c649ba467dcc0",
+      "output_shape": [
+        1,
+        16,
+        1,
+        180,
+        180
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 203.15218099999998,
+      "loader_ms": 8.936883,
+      "node_ms": 194.215298,
+      "peak_mib": 1151.3041744232178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1440,
+      "w": 1440,
+      "seed": 314403211,
+      "input_hash": "76ecfd4c2290d88e8d98eb1450eee55d611e9a63021e7573d2e316dc2165437a",
+      "output_hash": "0b9df642b41e8adff3498e17b52a595e6b25a6fd6e97f93843fa25bf9601f03b",
+      "output_shape": [
+        1,
+        1440,
+        1440,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 286.64894899999996,
+      "loader_ms": 8.446928,
+      "node_ms": 278.202021,
+      "peak_mib": 1164.1581783294678,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1760,
+      "w": 1760,
+      "seed": 117603531,
+      "input_hash": "b904ea3a7a63eaaeaabd6b438f39601ff5754f95c926b8d8f4e76918b5e6f2e8",
+      "output_hash": "e77b16cf4156fd04ee64ba8c38a4a76dc8fb2a39ef365141587f8a0eadc3deae",
+      "output_shape": [
+        1,
+        16,
+        1,
+        220,
+        220
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 342.413398,
+      "loader_ms": 9.571119,
+      "node_ms": 332.84227899999996,
+      "peak_mib": 1719.6635494232178,
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1760,
+      "w": 1760,
+      "seed": 317603531,
+      "input_hash": "0110056d3eeff9152438c7e73a977a301d9764674499ac06b2b32009889ad5ee",
+      "output_hash": "db1622e6b46a28ed59eadaa12f0e19cbf45480b1dac16a9f9eb918ecfbd94df5",
+      "output_shape": [
+        1,
+        1760,
+        1760,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {
+        "single": 1
+      },
+      "total_ms": 466.731336,
+      "loader_ms": 8.899742999999999,
+      "node_ms": 457.831593,
+      "peak_mib": 1738.8652095794678,
+      "released": true
+    }
+  ],
+  "package": {
+    "__init__.py": "807cd8d3cec0c3aeb8fd1e2aef18edeb4f5097f9199b288336eba01e4b88d9b5",
+    "integration.py": "b410c744032b026bc60a5f82cb676e803587a76ed2755b3c9443851e94e03b05",
+    "spatial.py": "5bf305133f691151cf62bb9c5747586427120eb19f34f6bffd1667b2bf0bf1f7",
+    "torch_utils.py": "19366ac98ef3bc9a04d33d2e1c395f5fb8e934212df2dbf5397bc0f7eaeca877",
+    "wan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wan/aot.py": "e2bb20792023cc438f7dab060b9258416f86c569ed91881f1f127af5c2b312aa",
+    "wan/attention.cu": "22f7a7ed36fa93a81b21d4ce4d24c5ac36525472224796c37a4dee6d8d6f4bd5",
+    "wan/attention.py": "beb0defc0553d56e2ff534534e8537c1accf0e53b5cd9016f736caf278305913",
+    "wan/comfy.py": "b8c9d5a22bed9735ded2317898f3d465720428280dd6c1fd323611c24651e688",
+    "wan/fast_ops.py": "5e7ec6ff60b750e30000a7dbc14e554d7b68acea797777e788e69a02503c6944",
+    "wan/packing.py": "8d0a6b7cdf1215330003e7cda11a5f49a3db9e2b50e8855ab3f6b21672bf5c43",
+    "wan/rgb.py": "46e07ac6aa6889bd720e86af7a038bace7406914fb2a0a37e7507efc78b77541",
+    "wan/sm120-000.cubin": "d54318329672ec63e4b1d0652a7d97ef47b05974328d3394b2c2db73998ef7da",
+    "wan/sm120-001.cubin": "685be988a57688eee8497875a0b50e7878e27d22aa528f09da5eaf607bbba8d8",
+    "wan/sm120-002.cubin": "8fa2f0e19668951aaa4236a7a5911bfc495e008b6315457aa3e98de2111f61a7",
+    "wan/sm120-003.cubin": "a3a4d126756981d53e5388719d028363b8c061c414d231dd100258d7eb4b5dd6",
+    "wan/sm120-004.cubin": "14c1d643e13256a2518d32630dbe9c5f4f836d1217b7ff00835ca1df0b15eaae",
+    "wan/sm120-005.cubin": "7463f884ccb80d9e114372871e09f27d68eaa3d57c555c15ac9ad3d53aea0b1f",
+    "wan/sm120-006.cubin": "3e2b2bc921bc6263bd123b5a63bd3baf7d547cc1fe737939cb248dc2b234626d",
+    "wan/sm120-007.cubin": "e635e35a0882059f431c9a37c212f659becc8e375c1c337cd4e49138126daead",
+    "wan/sm120-008.cubin": "d09bd9cc2e3c32a432b731ac0d81f6bbac963e00e8f6ec2607dadec268000e1c",
+    "wan/sm120-009.cubin": "894b57e9631acd2b7a3ff09c901030e1455b81f1f57fe8a430d44a7139c0be6c",
+    "wan/sm120-010.cubin": "2abbd0b0470ad18856b4b1f9f30ba094d0cfd58c2523d36600e53937b62bb8ab",
+    "wan/sm120-011.cubin": "2e92ba5364adb97954db698736ce51b8ba90ee5fb2307f1b6cc6e27c0ab7928b",
+    "wan/sm120-012.cubin": "2bd02ef822d9a3f25d79fa834f7a7363aeca6794d7be0f4a566b6e70b6f399a8",
+    "wan/sm120-013.cubin": "cd5c8aaf4309e797cd23c7ab5da682021bf86f0a0d259e763091142474ba3942",
+    "wan/sm120-014.cubin": "0c4ce52a0439c8e0c56aeb36c0d9fd7657256a824f32a3fdd5874482413f6c47",
+    "wan/sm120-015.cubin": "6a03b349eb052e3deb188c7527bfe3b36fcc8060008095b31cba07e8d55373ef",
+    "wan/sm120-016.cubin": "a025f1cb033b8192a11ed27ae93718551f6d50ba921e670bda5ac4e12f374055",
+    "wan/sm120-017.cubin": "24202ee29ea216dda047bf0ceeec615aee8294024f3f881fc62b179930b3f0e9",
+    "wan/sm120-018.cubin": "1aad5f4b357828084602dc20b6530fb96c9f37cb50091eda70c164297a5c88bf",
+    "wan/sm120-019.cubin": "c59c5fbf85884d1eb096b46f2a4599883fadb2917377281b8f8b2f0fbd3a92b4",
+    "wan/sm120-020.cubin": "82f2e018eb81d00ca8f5481eb13507c1d3d64484f850e33894df9ecdefa9eb94",
+    "wan/sm120-021.cubin": "c542a3af51f1457e6fc03558a35d4c1f129003af9268c1b9a5c8e3457d311650",
+    "wan/sm120-022.cubin": "871e1a6518c3938235259f6614bb63db53305d8a34797b6f2f50ae5409d31f91",
+    "wan/sm120-023.cubin": "dcbe695bfa31fb2b03c6148e9230cb914a91fa95ed738017bf6e0e771f73a979",
+    "wan/sm120-024.cubin": "f544502f2f869d0bd1f8d59428ba6f380d0740a4e0bfe7c8dcc501b62bf94928",
+    "wan/sm120-025.cubin": "a3544aa72bfdf98f218c56a33c63c2dc5c90edde7a9883e93ea2ae79f97d25af",
+    "wan/sm120-026.cubin": "2af8b1a3173205c78cca95c48ba1bbc704553d152ef2573b5d8541ed06d00b69",
+    "wan/sm120-027.cubin": "bc4e83fe75d1b0ca3d4a4c9a13c50f099e83b98e21a8aabb9251c6bc5b2ea336",
+    "wan/sm120-028.cubin": "1226f258dd015d620c43e8b6630b2fc45cb38396c599bfb7e04663668a784867",
+    "wan/sm120-029.cubin": "e3472317170250d584f262b321e53e361c543d1fec3a63454a9f4c83128d2485",
+    "wan/sm120-030.cubin": "984e98ef02104bfa2254ee55a39258e63c0c07f609612abd1f5dd5078c4812ef",
+    "wan/sm120-031.cubin": "f5d9e86b1f2102e9b1e30f7a709c34b648a451a3ececdfc78eb694e62062b10d",
+    "wan/sm120-032.cubin": "1466a7b33388c6a15ae07cbb17ef18a7db1c7b8a98793860ff87a1f19d6325b0",
+    "wan/sm120-033.cubin": "a7f5101dbf6af7293c8685c6cb4dfc5dea057aa24c229e5e98e75446f7a79584",
+    "wan/sm120-034.cubin": "d0c8ea504f0f2319b046c36882437030a3ef059296545e3ae75f9cf43171920b",
+    "wan/sm120-035.cubin": "c579203b388f4f8f5ee56a32baa41c46d0f8f915946164f5ccc2e27dbbc2d953",
+    "wan/sm120-036.cubin": "e9ac86f3a70e56201a3b3caca778be22ec601d30395fef9885c74954ffe538ba",
+    "wan/sm120-037.cubin": "33732f73c757e1e855480efe314cebdd5a23b659bba81806f2ec6af79c6303e5",
+    "wan/sm120-038.cubin": "025b4436ca75a9f16db0ba6d4c17149abb2ee8eecfe44b2a1f27fdfb5689116c",
+    "wan/sm120-039.cubin": "195121e9dc4dbf75f3b77936e2b9c0db5cbc09506456f909655a34ffa520cd4a",
+    "wan/sm120-040.cubin": "9988b7335b6a3e5a979e15c6abdd8205b1f578c549c222bbe325b1988645033c",
+    "wan/sm120-041.cubin": "4239c1f7b601debfd2b0d314c50cfb8244abf3931beda4146e3fd3b21bebbf4f",
+    "wan/sm120-042.cubin": "b312d3ccb42f36a998e284aa927acd1c86e4b7325b8c98de237abe9dc78a97d2",
+    "wan/sm120-043.cubin": "d6a1b946f48bd817ec76c38cbe83b9166d9f0a91f934e2deabd7e288c756b72c",
+    "wan/sm120-044.cubin": "9edf905dc5b2bcd184151474e6bd2466a5e5adf314c8e1ec11757af3db9aa160",
+    "wan/sm120-045.cubin": "71c237bec74a9be02f80dc3b5a2abfcc9838eb44b5acd93774a3b0941e9d3934",
+    "wan/sm120-046.cubin": "fc0521fad5569d6b3e8c080ba593a5af5153920c48896425a3619ae36121547d",
+    "wan/sm120-047.cubin": "3925d32bbd1265660b534309615df88bf65cb836e108e46170afb1ccf74cc307",
+    "wan/sm120-048.cubin": "2f8d75eb8a6eaea419727edf2e664dbc875e50511ca618ca57276233cb36e747",
+    "wan/sm120-049.cubin": "25cfe9bc075f7bdd29e6de71b01acf3a200aad831bfa76ac1af02560c243a101",
+    "wan/sm120-050.cubin": "244cd8417837c1781be6a4f4e8e88c5a39161aeead92fc73c890c5bde89db952",
+    "wan/sm120-051.cubin": "e5a893f76f8d9157ea8814ddb93aaf4fa75588c8753a311edf85a762b2333f03",
+    "wan/sm120-052.cubin": "990cc9a7c9613827c160d544dfe87e55934dd12af1ba09ace251fb4197424301",
+    "wan/sm120-053.cubin": "840f146320552e5ec7a78f8c1a4ad09a533b43fc58c2d26e88dcb97f81228c7e",
+    "wan/sm120-054.cubin": "88c31b7662233ba2b18f26421a17b9020a1b73c66efdfcda9eed34b1d9d08ffd",
+    "wan/sm120-055.cubin": "9258876cd845cf24a9d16d8ae50f87eb02b6ba51a4709b51d77b4bdeb7725374",
+    "wan/sm120-056.cubin": "09b3a1461390876dec3d378654aad0c51540c29da5ecaa868ce4bca625f16ef3",
+    "wan/sm120-057.cubin": "4523b96c8fbb715946577853c2952854f647d603c913025555da8127dcd4a5fe",
+    "wan/sm120-058.cubin": "68977ef2d37c085bff1b52a68544ce5cd31e53d87b06e8bacd1b11b86a297bd5",
+    "wan/sm120-059.cubin": "c4205f5ed1fe532d9315b8d7fc02394d23988d0d9798a4fee144e8bb5024d6db",
+    "wan/sm120-060.cubin": "68729811f9c17dc9ffada87c6f8719c6b7b1a3f2f45d021c657b60cb9c19b7b1",
+    "wan/sm120-061.cubin": "8decf37b9d3e01135eb6bfa731267c797a8bbb444e388edebbfebdcfc8ebf6dd",
+    "wan/sm120-062.cubin": "9e6e6c365a3f93f2a913ffabdca19e6cbc9c70c366a833ba15382dcb33e8c0ee",
+    "wan/sm120-063.cubin": "a09468ed9e96ac394b17ccd757ca778165e00f9bd881bf146aa3b96e49073757",
+    "wan/sm120-064.cubin": "697611031cf255e49ea9cc8577febe2624b41dbf06ffba7b5fc5132ad22a9fb3",
+    "wan/sm120-065.cubin": "f80b550722d99e7aa2536d64b24f672c3a8e3c1a90ad72d54b6d2c42a5514fd3",
+    "wan/sm120-066.cubin": "3ce7ed02af3978f584d72f9825e6f6928a4b29cc58242ace3c781d9a261a96be",
+    "wan/sm120-067.cubin": "b58e4a3faa9fd6a8688f04e7be4478ddd60ef491dae85f5189688825f780f5e3",
+    "wan/sm120-068.cubin": "e864af56b3eeac1978c6f9f21fb173bf0c87904bf2339db6058c9dac1ff0974a",
+    "wan/sm120-069.cubin": "f2902f19b9a716e668f673b8f82685622ca06a0d5d1750923cd5c7d29ec67c49",
+    "wan/sm120-070.cubin": "3402a9725130b9a15d3bd59574a32f52b20ecac9ede3434c375041b0d2a09d0f",
+    "wan/sm120-071.cubin": "a7ddb0816ec66673f97e7fde3cb64081143192c459c70bc0103616768d6a9971",
+    "wan/sm120-072.cubin": "b591482ae5e0a9ad7dbb1bab8fd63eb032b8849490bdc4306f37a101d4a5dd44",
+    "wan/sm120-073.cubin": "dac98c44514e2d0353480e699836aa5c5396ba93469e7a12f9b7845060d6ad74",
+    "wan/sm120-074.cubin": "79709bdeabe9c071518f3d9cf6de80502e998ed0ad5287586fc1f194a917f36e",
+    "wan/sm120-075.cubin": "07a667f440b9fae789611bc19a397ba8bf450ca887aaec4ecf256f3a4970ee8b",
+    "wan/sm120-attention-00.cubin": "a8d17b3edb9b846fedb44cc71b6579803d91a36fdbf9d3d491bdc32299c19b9a",
+    "wan/sm120-attention-01.cubin": "fdc9d126fd80ffbcc8f9265e284b5f13abcf6cdd894115ea3dc26406e9c246f9",
+    "wan/sm120-attention-10.cubin": "d16ff9dcc3738afa0bfe8ba077be4cfb460ed712fe6ee0783062f3544e0778c6",
+    "wan/sm120.json": "3ac2e045a84f927daec5c802410358ada86cfa8f1a284e34ba3d725ea33bea2e",
+    "wan/sm89-000.cubin": "5766cf73948a563249e7ff8784f9cb98f8275f3a0bef4b85d830514a192901af",
+    "wan/sm89-001.cubin": "98c366a2b4c5eb58d2f66ade87f97ad1cc9fb6a8b2fcf5973c513a7858c82f35",
+    "wan/sm89-002.cubin": "2c6afc029229a1c9645f31c81348382a78997877c4474acb82a75067d7601f07",
+    "wan/sm89-003.cubin": "8e6198b57937acfe1459e7cbe51c9b2a73febabe67556ca958994c49b859cc85",
+    "wan/sm89-004.cubin": "6d8580cc922218efbf723bb49000fb3fd0f689111b5e51d6079cfbf0c98b02d1",
+    "wan/sm89-005.cubin": "8ee358963022b9793424faa321d215ad8494a554152af070c80e2b58bfb88c13",
+    "wan/sm89-006.cubin": "45110fed154e5b915b2cd4fde640322502a8ae27ee413e13ba133e836f66a596",
+    "wan/sm89-007.cubin": "ae9e50672a83cad7450806379bee9eca450977e041f2a44aa1dbb1f5488357d8",
+    "wan/sm89-008.cubin": "9fa5cece9f2d4800360d7155eb51cd78e9b01e082ff687c1be05167fdef81437",
+    "wan/sm89-009.cubin": "1ea736f70149977b5755f769bd63b81e05e9c8e91baa505f7fafb9e5cecdac26",
+    "wan/sm89-010.cubin": "5d5ab86dc600a0205627707bc962a98227a0b2224955183688e6a568f0ad3252",
+    "wan/sm89-011.cubin": "3d3496166a40bb956725d084a4a162f170d06f476d5605266938d1b4648b145b",
+    "wan/sm89-012.cubin": "89b53e72c034ef7d9f18428635358a4925bd517816cb08fad364e5493e961ebf",
+    "wan/sm89-013.cubin": "a09ca31f53690762ec2217fd2afa40c87743ae63a7cfb22c6e2d0427906c802c",
+    "wan/sm89-014.cubin": "2ea9c36a59ea6dd0f8b6df78903ed28d304fc9681962bd727604f0ba680b34b6",
+    "wan/sm89-015.cubin": "a3141475635abda1160f1ae42823a066eeab435bbedf11be82312e5bf94b5032",
+    "wan/sm89-016.cubin": "e8e04cb911b1d0d55be236fbe420336b36372a02571b8005990dc6d04eac8bcc",
+    "wan/sm89-017.cubin": "965126ece6797a91cff2ad1c2e10dd741e7a5953a52073a3345a67fb54ae8f7c",
+    "wan/sm89-018.cubin": "3cbb5217cfaeb048f47ea609f22e154198190d048b99160566b919ea6b065d9b",
+    "wan/sm89-019.cubin": "1dea6d942cd4ddaf1e6c914bb9e2b36cdbabab9e5b5ec6404997fcc070710c8b",
+    "wan/sm89-020.cubin": "9d11f921c9c389a9a9fba7e5fe4022388e9948cd899d634f2646b110056b29a5",
+    "wan/sm89-021.cubin": "9e890c55985368229177e0588ae4581f1c136000c68b4b8a4daea67ff4540e13",
+    "wan/sm89-022.cubin": "1e6b57207a23836b83c91436737de2b888dcdc3f7c816a23710b9cea05b01ea4",
+    "wan/sm89-023.cubin": "b2d50789baaa42eb50b5aaec3ed7133a11c7d9fe9fdaa8f7d2fe64c015d970ca",
+    "wan/sm89-024.cubin": "f73cf8f19f296ebd8e28fd34616270a21de49ce52b3a88c78a878fffafb0b3df",
+    "wan/sm89-025.cubin": "5a9bb5446bc73a96a7107e843e1a6f6b385ed4eeb68ff1c64f60bd2250ca65a8",
+    "wan/sm89-026.cubin": "d969cf45b011a2623326514da9f79e7633733c37bae3e4b18b2bf94f4a7132ff",
+    "wan/sm89-027.cubin": "f56e5a7791665249160e6751be5644d9a28113699bef65320be80d823ca78142",
+    "wan/sm89-028.cubin": "b9898db8be44189cc12e93e9e3f743afdafebc6638732258be34990ce838e650",
+    "wan/sm89-029.cubin": "15922da4cf04f72d090e8be4a7b5dbc1ba01ecd81d61fb73c1ef251ee55ec28b",
+    "wan/sm89-030.cubin": "04ce28554115da341b6f2c81108fbb7f34a6a62696ae3c1fbae143177eb30da0",
+    "wan/sm89-031.cubin": "a49f21a8f178b0a7f51435947928276787ad8156ca16dd65fa6c2aa10234b193",
+    "wan/sm89-032.cubin": "e154461ae9dc877f6765c05b0cb1223dc1004f9439be0bce776784155c14d7c7",
+    "wan/sm89-033.cubin": "af4e8a3c4e322152d3b91141e4a8474c154152f6e1cdb60695b201e63402d6ae",
+    "wan/sm89-034.cubin": "7cf8221900635ae7dbbe24a6071cfbc12675026d0022c7b6c092d6537066d9cf",
+    "wan/sm89-035.cubin": "583587e4a7b46821550967d2d6fa5ae194da32ad6e9a7b94834c987ba52dee8b",
+    "wan/sm89-036.cubin": "3301daa40982c92c1bd8e40a6bafcee3b98ae592992b4a8beb4dcac2bc498331",
+    "wan/sm89-037.cubin": "cb3b282e6769d3235174c63cd08982f4a05f68ad0d0a5ed58b7fbd9100bdbf91",
+    "wan/sm89-038.cubin": "fb0b35f4f27677b2d829c7cd36a81be39a7c289f7c1c8702393315dd16c4f5c8",
+    "wan/sm89-039.cubin": "182acb43c430f792e13c93aef50f1af7ae7083dc233af584ca0ba4b7471cb4e9",
+    "wan/sm89-040.cubin": "a482c4c651432d536906b3ac4201d637ad13744e91a5f992313f7df11689c1af",
+    "wan/sm89-041.cubin": "49d0a821a678511c7a5992433c56014618a835b167ce54ebdc6dd14a376c6b18",
+    "wan/sm89-042.cubin": "f5ba56c80bfc067524e2f0765faa7e69d5b9d6e7b2db84543ff3db6493b39643",
+    "wan/sm89-043.cubin": "a9aa03f79e2d466170ab59efa2e8fa49ac1531a6caf55b208b9fbc28bfada2ea",
+    "wan/sm89-044.cubin": "daafbe6919eb2cd95b61c24d9a83b93298aaa2f1efaf55b4df6f591c74269cfd",
+    "wan/sm89-045.cubin": "c6dde44921d271e5b6dfd3761e9da907077e8bd27573c55374f91cda652d2ac8",
+    "wan/sm89-046.cubin": "096fbf7eebed9b52211c5b16fabf16e7667c0d681b09a45a34e3bb9cdef9e6d1",
+    "wan/sm89-047.cubin": "b5f14ed433b1e00168335da0ce887bd63143905b91644073baae397051857bd8",
+    "wan/sm89-048.cubin": "0ceef79757ad5c3003e182acbd78e843baec10ba286996c63c29b1854cebfa74",
+    "wan/sm89-049.cubin": "3966d83007de64617a43a11f89bda552265709c4502048906c2120fee7c444e2",
+    "wan/sm89-050.cubin": "61accb25b35b3685b6820db811b8ad2421ee26b8125c09f416d0c54a53fb5392",
+    "wan/sm89-051.cubin": "2f7291eca796d832c7e6ea9d11600aa0a14f24af84785ef003c4fd44b8b2aa29",
+    "wan/sm89-052.cubin": "153a1b13f055a11fb373c259aea5bc7fa7acf33a015a85530d448fdd65d66e2c",
+    "wan/sm89-053.cubin": "0234d41bc6bc5c9c25a3452b5276f62413ca46e87a9a36415ac4ad1371e01ad2",
+    "wan/sm89-054.cubin": "db55daa18e61a3b62e2930d95d0779e8387df47873091276e306a0b117c880c5",
+    "wan/sm89-055.cubin": "c4fccac8ebd5eb16bccf90656ca7f283615870330932af02b9f8104d9e514c32",
+    "wan/sm89-056.cubin": "935f8d1f0ef819e95006bfeb0937415b5c132469b5e8662c15a9f05ccb4163ac",
+    "wan/sm89-057.cubin": "830e8cddd590f555c4764208a332f60319d3c2fb8eb5216120d55ef0838035ee",
+    "wan/sm89-058.cubin": "5a1952df71b1dea2c7c4ba186c88f9c3d1f5274d2d69ea05d12eae1762c3a7c0",
+    "wan/sm89-059.cubin": "dcbb79ec695fc9b277df582f08e6ac579a46fe1e348b189ed7f4f2c6628e3828",
+    "wan/sm89-060.cubin": "4e17c1fe30bfae660a8ed28a3aecd13eb41e0cf2616aac75ec325f1a99172fa7",
+    "wan/sm89-061.cubin": "3b7b964be4b1acb4c7b5fe22f28da027bb8e7039c8700575ceebbbce5d2a35e1",
+    "wan/sm89-062.cubin": "1091fa3abf6e92116b7c4a6f7c0042e38d7af4a2d36d994c7f1c3e211b28cb3c",
+    "wan/sm89-063.cubin": "04458fcd89254daf611a037676f8b5a2630ee8860201a59d3d174009627252e8",
+    "wan/sm89-064.cubin": "4d60c1ee13d0c10cc1f92c5dec5944f2cc60e5402aa4cfb7caaf6b603d0d65b3",
+    "wan/sm89-attention-00.cubin": "24e6051b1b07d1b5a9a7fc1d6bb2b32863b2f23e43f7167f221761daba636544",
+    "wan/sm89.json": "e3ec976e639983085b5010d1f5a36fb080cfb37395d934e34e37d3b114931285",
+    "wan/stencil.py": "f313a755eb79a3ab45b0d43c9017754c54d7b69282efadfc8ac8e6141b65c245",
+    "../__init__.py": "02afc3182b9c5431e3943607245ccc15c2f06c3e7bc0da5edead9cce247b1369"
+  }
+}
