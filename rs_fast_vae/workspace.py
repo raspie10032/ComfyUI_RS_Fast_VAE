@@ -4,6 +4,8 @@ import os
 
 import torch
 
+from . import compat
+
 MIB = 1 << 20
 
 
@@ -48,9 +50,7 @@ def image(v, x, encode):
         or vae2_2.STRIP_ELEMS != 2**24
         or x.dtype != torch.float32
         or not torch.backends.cudnn.enabled
-        or torch.backends.cudnn.benchmark
-        or torch.backends.cudnn.deterministic
-        or torch.are_deterministic_algorithms_enabled()
+        or not compat.default_conv_policy()
         or not providers.has_activation(v.device, v.vae_dtype)
         or not norm._supports(v.device, v.vae_dtype)
         or x.ndim != 4

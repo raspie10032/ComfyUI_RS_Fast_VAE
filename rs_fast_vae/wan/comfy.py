@@ -7,6 +7,7 @@ from contextlib import contextmanager
 import torch
 import triton
 
+from .. import compat
 from .. import mode as get_mode
 from ..plan import convolution_scope, order
 from ..torch_utils import same_bits
@@ -36,13 +37,7 @@ class NativeWan:
             getattr(device, "type", None) != "cuda"
             or torch.version.hip
             or dtype != torch.bfloat16
-            or torch.__version__ != "2.14.0+cu130"
-            or triton.__version__ != "3.8.0"
-            or not torch.backends.cudnn.enabled
-            or torch.backends.cudnn.version() != 92400
-            or torch.backends.cudnn.deterministic
-            or torch.backends.cudnn.benchmark
-            or torch.are_deterministic_algorithms_enabled()
+            or not compat.supports_conv(triton)
             or not torch.backends.cuda.mem_efficient_sdp_enabled()
         ):
             return False
@@ -110,10 +105,12 @@ class NativeWan:
             layer.weight = weight
 
     def stage_pixels(self, vae, pixels):
+        # Strict mode includes this staging in the candidate. The outer node
+        # executes the original full-frame transform for its reference.
         # Keep the original FP32 pointwise function and CPU BF16 conversion.
         # Only each strip of intermediates lives until its stream copy is submitted.
         if (
-            get_mode() not in ("auto", "single")
+            get_mode() not in ("auto", "single", "strict")
             or pixels.device.type != "cpu"
             or pixels.dtype != torch.float32
             or torch.is_grad_enabled()
@@ -147,9 +144,6 @@ class NativeWan:
                 else x.is_contiguous()
             )
             or x.data_ptr() % 16
-            or not torch.backends.cudnn.enabled
-            or torch.backends.cudnn.deterministic
-            or not torch.backends.cuda.mem_efficient_sdp_enabled()
             or torch.is_grad_enabled()
             or torch.is_autocast_enabled("cuda")
             or x.ndim != 5
@@ -161,8 +155,7 @@ class NativeWan:
             or model.attn_scales
             or model.encoder.conv1.in_channels != 3
             or model.decoder.head[2].out_channels != 3
-            or torch.cuda.current_device() != device.index
-            or torch.cuda.is_current_stream_capturing()
+            or not compat.current_stream_supported(device)
         ):
             return False
         scale = 1 if direction == "encode" else 8
@@ -286,7 +279,7 @@ class NativeWan:
         try:
             compute = _encode if direction == "encode" else _decode
             dispatch = OnePass(x.device)
-            with use_kernels(dispatch), convolution_scope(dispatch.context):
+            with use_kernels(dispatch), convolution_scope(dispatch.context_id):
                 out = compute(model, x)
         except torch.cuda.OutOfMemoryError:
             self.stats["oom"] += 1

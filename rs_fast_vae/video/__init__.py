@@ -6,6 +6,8 @@ from dataclasses import dataclass
 
 import torch
 
+from ..compat import ContextUnavailable
+
 
 class Decline(Exception):
     """Retry the unmodified host with the original memory estimate."""
@@ -189,7 +191,7 @@ def private(v, task, plan):
             ctx = apply(view, task, plan.mode)
         with ctx:
             yield view.first_stage_model
-    except (ImportError, OSError, KeyError, ValueError) as err:
+    except (ContextUnavailable, ImportError, OSError, KeyError, ValueError) as err:
         raise Decline("video kernel unavailable") from err
 
 

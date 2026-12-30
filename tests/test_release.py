@@ -4,6 +4,7 @@ import hashlib
 import sys
 import tomllib
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -24,10 +25,18 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(score.package_hashes(), live)
         self.assertEqual(
             set(live) - set(measured),
-            {"workspace.py"} | {k for k in live if k.startswith("video/")},
+            {"workspace.py", "compat.py", "cudnn.py"} | {k for k in live if k.startswith("video/")},
         )
+        with zipfile.ZipFile(ROOT / "benchmarks/v011-source-delta.zip") as z:
+            self.assertEqual(
+                {k for k in measured if live[k] != measured[k]}, set(z.namelist()) | {"portable.py"}
+            )
+            for name in z.namelist():
+                self.assertTrue(name.endswith((".py", ".cu")))
+                if name != "__init__.py":
+                    self.assertEqual(measured[name], hashlib.sha256(z.read(name)).hexdigest())
         self.assertEqual(
-            {k for k in measured if live[k] != measured[k]}, {"__init__.py", "portable.py"}
+            live["plan.py"], hashlib.sha256((ROOT / "rs_fast_vae/plan.py").read_bytes()).hexdigest()
         )
         self.assertEqual(
             measured["__init__.py"],

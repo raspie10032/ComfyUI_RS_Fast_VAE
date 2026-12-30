@@ -15,7 +15,7 @@ from functools import wraps
 import torch
 from torch import nn
 
-from . import chain, expand, norm, plan, strips
+from . import chain, compat, expand, norm, plan, strips
 
 
 class Window:
@@ -115,13 +115,9 @@ def _head_size(x, conv, h, w, step):
         or x.dtype != torch.bfloat16
         or conv.weight.dtype != x.dtype
         or conv.bias.dtype != x.dtype
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
-        or not torch.backends.cudnn.enabled
-        or torch.backends.cudnn.version() != 92400
-        or torch.backends.cudnn.benchmark
-        or torch.backends.cudnn.deterministic
-        or torch.are_deterministic_algorithms_enabled()
+        or not compat.current_stream_supported(x.device)
+        or not compat.cudnn_abi()
+        or not compat.default_conv_policy()
     ):
         return 0
     size = max(32, ((2 * step + 17) // 16) * 16)
@@ -142,8 +138,8 @@ def _head_size(x, conv, h, w, step):
             for width in widths:
                 source = q.read(h, w, c, width, 1)
                 if source not in (
-                    (22, {2: 2, 13: 0, 14: 3, 18: 0, 23: 0}),
-                    (22, {2: 16, 13: 0, 14: 3, 18: 1, 23: 0}),
+                    (22, plan.tile_knobs(2, 0, 3)),
+                    (22, plan.tile_knobs(16, 0, 3, idx=1)),
                 ) or source != q.read(size, w, c, width, 1):
                     return 0
         except (AttributeError, OSError, RuntimeError, ValueError, TypeError):
@@ -326,10 +322,9 @@ def _saves_space(x, channels, budget):
             return False
         if halves == 2 and (
             not norm._supports(x.device, x.dtype)
-            or torch.__version__ != "2.14.0+cu130"
+            or torch.__version__ != compat.TORCH_VERSION
             or w < 128
-            or torch.cuda.current_device() != x.device.index
-            or torch.cuda.is_current_stream_capturing()
+            or not compat.current_stream_supported(x.device)
         ):
             return False
     sizes = [_step(c, h, w, budget) for c in channels[:-1]]
@@ -351,7 +346,7 @@ def _head(x, parts, layer, channels):
         or not 64 <= channels <= 320
         or channels % 16
         or not norm._supports(x.device, x.dtype)
-        or torch.__version__ != "2.14.0+cu130"
+        or torch.__version__ != compat.TORCH_VERSION
         or channels * x.size(-2) * x.size(-1) * 8 >= 2**31
     ):
         return None

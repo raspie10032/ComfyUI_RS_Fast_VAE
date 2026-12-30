@@ -41,6 +41,7 @@ git clone https://github.com/raspie10032/ComfyUI_RS_Fast_VAE.git custom_nodes/Co
 - 배치 1, 단일 이미지 추론이 대상입니다. 순정의 크롭, 텐서 배치, 인덱스 안전 조건은 그대로 적용됩니다. 다중 프레임 영상, SD 1.5와 SDXL의 4채널 VAE, 학습과 텍스트 인코딩은 대상에서 제외됩니다.
 - 공통 경로는 Triton 없이도 동작할 수 있습니다. Wan 2.1과 Anima에서 쓰는 16채널 Qwen Image VAE는 전용 CUDA 경로를, 64채널 Qwen Image 2.1은 연산별 최적화 경로를 사용할 수 있습니다. 기존 확장이 같은 함수를 감싸고 있으면 일부 기능이 비활성화될 수 있습니다.
 - Linux, [ComfyUI 0.49.3](https://github.com/Comfy-Org/ComfyUI/commit/a75193d3fb7218b5bc53d8be6f2542a6cbcc5def), PyTorch `2.14.0+cu130`, cuDNN `92400`, Triton `3.8.0`, CUDA Python 바인딩, RTX 4070 Ti SUPER와 RTX 5060 Ti에서 BF16으로 시험했습니다. 일부 커널은 이 라이브러리 버전과 SM 89 또는 SM 120을 요구합니다. 다른 환경에서는 일부 최적화만 쓰거나 순정으로 실행할 수 있습니다.
+- `point.py`의 선택적 투영 연산은 연산 능력과 SM 개수를 함께 확인합니다. 메모리 배치와 연산 순서를 검증한 8.9 / 66 SM(RTX 4070 Ti SUPER), 12.0 / 36 SM(RTX 5060 Ti)에서만 이 경로가 열립니다. RTX 4090·5090 등 다른 구성은 이 경로를 건너뛰며, 조건에 맞는 다른 최적화는 계속 사용할 수 있습니다.
 
 ## ComfyUI 네이티브 대비 실측
 

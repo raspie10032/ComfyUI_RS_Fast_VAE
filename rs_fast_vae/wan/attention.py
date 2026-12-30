@@ -7,6 +7,8 @@ from pathlib import Path
 
 import torch
 
+from .. import compat
+
 log = logging.getLogger(__name__)
 
 
@@ -43,12 +45,16 @@ def file_name(sm, full_tiles, long_tail):
 
 
 @lru_cache(maxsize=8)
-def _build(context, sm, full_tiles=False, long_tail=False):
+def _build(context_id, sm, full_tiles=False, long_tail=False):
     from cuda.bindings import driver
 
     code = Path(__file__).with_name(file_name(sm, full_tiles, long_tail)).read_bytes()
     module = _check(driver.cuModuleLoadData(code))
-    return module, _check(driver.cuModuleGetFunction(module, b"run"))
+    try:
+        return module, _check(driver.cuModuleGetFunction(module, b"run"))
+    except Exception:
+        driver.cuModuleUnload(module)
+        raise
 
 
 def _pack(k, v):
@@ -110,6 +116,7 @@ def attention(q, k, v, original):
         or q.ndim != 4
         or q.shape[:2] != (1, 384)
         or not q.is_cuda
+        or not compat.current_stream_supported(q.device)
         or q.dtype != torch.bfloat16
         or any(t.shape != q.shape or t.device != q.device or t.dtype != q.dtype for t in (k, v))
         or not torch.backends.cuda.mem_efficient_sdp_enabled()
@@ -125,14 +132,12 @@ def attention(q, k, v, original):
     if sm not in (89, 120):
         return original(q, k, v)
     try:
-        from cuda.bindings import driver
-
-        ctx = int(_check(driver.cuCtxGetCurrent()))
+        context_id = compat.current_context()[1]
         length = q.size(2) * q.size(3)
         full_tiles = sm == 120 and length >= 255**2 and length % 128 == 0
         long_tail = sm == 120 and length >= 255**2 and not full_tiles
-        _, fn = _build(ctx, sm, full_tiles, long_tail)
-    except (ImportError, OSError, ValueError, TypeError, RuntimeError) as exc:
+        _, fn = _build(context_id, sm, full_tiles, long_tail)
+    except (ImportError, AttributeError, OSError, ValueError, TypeError, RuntimeError) as exc:
         log.warning("Using ComfyUI SDPA. CUDA attention setup failed: %s", exc)
         return original(q, k, v)
     a, b, c = [t.movedim(1, -1).reshape(-1, 384) for t in (q, k, v)]

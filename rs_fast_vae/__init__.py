@@ -64,33 +64,62 @@ def install():
         try:
             import torch
 
-            if torch.cuda.is_available() and not torch.version.hip:
-                from cuda.bindings import driver  # noqa: F401
+            if not torch.cuda.is_available() or torch.version.hip:
+                return True
+            from cuda.bindings import driver
 
-                from .norm import mean2x2, move_planes, norm_silu, try_norm
-
-                register_normalizer("bf16-cuda", try_norm)
-                register_norm_silu("bf16-cuda", norm_silu)
-                register_mean2x2("bf16-cuda", mean2x2)
-                register_residual_store("bf16-cuda", move_planes)
-                from . import integration
-
-                integration.prepare(encode, decode)
-                from comfy import ops
-
-                from . import operators
-                from .point import narrow_output, project
-
-                conv3 = ops.disable_weight_init.Conv3d._conv_forward
-                if (
-                    conv3.__module__ == "comfy.ops"
-                    and not hasattr(conv3, "__wrapped__")
-                    and not getattr(ops, "NVIDIA_MEMORY_CONV_BUG_WORKAROUND", True)
-                    and torch.nn.Conv2d._conv_forward.__module__ == "torch.nn.modules.conv"
-                ):
-                    operators.register_point(
-                        project, narrow_output, torch.nn.Conv2d._conv_forward, conv3
-                    )
+            if not callable(getattr(driver, "cuCtxGetId", None)):
+                raise ImportError("cuCtxGetId unavailable")
         except Exception as exc:
-            log.info("RS Fast VAE optional Wan CUDA provider unavailable (%s).", exc)
+            log.info("RS Fast VAE optional CUDA backends skipped (%s).", exc)
+            return True
+
+        _optional("normalization module", _install_norm)
+        _optional("Wan CUDA", _install_wan, encode, decode)
+        _optional("point projection", _install_point)
     return True
+
+
+def _optional(name, install_fn, *args):
+    """Each optional registration is independent. Keep the common adapter installed."""
+    try:
+        install_fn(*args)
+    except Exception as exc:
+        logging.getLogger("rs_fast_vae").warning(
+            "RS Fast VAE could not register %s (%s).", name, exc
+        )
+
+
+def _install_norm():
+    from .norm import mean2x2, move_planes, norm_silu, try_norm
+
+    for register, fn in (
+        (register_normalizer, try_norm),
+        (register_norm_silu, norm_silu),
+        (register_mean2x2, mean2x2),
+        (register_residual_store, move_planes),
+    ):
+        _optional(fn.__name__, register, "bf16-cuda", fn)
+
+
+def _install_wan(encode, decode):
+    from . import integration
+
+    integration.prepare(encode, decode)
+
+
+def _install_point():
+    import torch
+    from comfy import ops
+
+    from . import operators
+    from .point import narrow_output, project
+
+    conv3 = ops.disable_weight_init.Conv3d._conv_forward
+    if (
+        conv3.__module__ == "comfy.ops"
+        and not hasattr(conv3, "__wrapped__")
+        and not getattr(ops, "NVIDIA_MEMORY_CONV_BUG_WORKAROUND", True)
+        and torch.nn.Conv2d._conv_forward.__module__ == "torch.nn.modules.conv"
+    ):
+        operators.register_point(project, narrow_output, torch.nn.Conv2d._conv_forward, conv3)

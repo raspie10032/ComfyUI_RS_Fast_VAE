@@ -4,7 +4,7 @@ The bundled kernels are ready to use on [supported hosts](../README.md). Buildin
 
 ## Verify existing measurements
 
-Use the [v0.1.1 source tree](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.1.1) for tests and offline scoring. The Registry package omits tests, historical inputs and diagnostics. Relative to dev42, the runtime adds a preflight for two PyTorch APIs in `portable.py` and changes the version string in `rs_fast_vae/__init__.py`. The historical scorer checks the exact release hashes of both files and reconstructs their measured bytes in memory before comparing the original hashes. New measurements use the actual release hashes.
+Use the [v0.1.1 source tree](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.1.1) for tests and offline scoring. The Registry package omits tests, historical inputs and diagnostics. Relative to dev42, the runtime adds a preflight for two PyTorch APIs in `portable.py` and changes the version string in `rs_fast_vae/__init__.py`. The historical scorer checks the exact release hashes of both files and reconstructs their measured bytes in memory before comparing the original hashes. On the video development branch, historical scoring first restores the changed image sources from the pinned `benchmarks/v011-source-delta.zip` (commit `54d188c`). New measurements always use the actual working tree, including the new runtime modules.
 
 ```bash
 export C=/absolute/path/to/ComfyUI
@@ -20,6 +20,10 @@ export OMP_NUM_THREADS=4 CUDA_DEVICE_ORDER=PCI_BUS_ID
 ```
 
 Scoring runs offline. It checks recorded digests against the actual source, the extension entry point, the CUDA binaries and the two manifests. Exit 1 means at least one pair missed the goal. Exit 2 means all measured pairs passed and universal coverage is still incomplete. Exit 3 means invalid or incomplete data. The archived scores return 1 because the minimum 2× goal is not met. The unit tests have a separate exit status.
+
+## Check CUDA context lifetimes
+
+Run `PYTHONPATH=. "$PY" tools/check_cuda_contexts.py` in its own process with CUDA 13 Python bindings. Set `CUDA_VISIBLE_DEVICES` to select devices. The check creates three private contexts per supported GPU, looks up each function twice and checks that each cache misses once per context. Addresses may repeat. The offline tests also simulate address reuse deterministically. This diagnostic does not load a model or reset the GPU.
 
 ## Run with a local ComfyUI server
 

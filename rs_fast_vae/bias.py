@@ -4,6 +4,8 @@ from contextvars import ContextVar
 
 import torch
 
+from . import compat
+
 _request = ContextVar("rs_vae_bias", default=None)
 
 
@@ -38,9 +40,8 @@ def take(layer, x, b):
         or b.shape != (layer.out_channels,)
         or not b.is_contiguous()
         or b.is_neg()
-        or torch.__version__ != "2.14.0+cu130"
-        or not torch.backends.cudnn.enabled
-        or torch.backends.cudnn.version() != 92400
+        or torch.__version__ != compat.TORCH_VERSION
+        or not compat.cudnn_abi()
         or "_conv_forward" in vars(layer)
         or x.is_neg()
         or layer.kernel_size[-2:] != (3, 3)

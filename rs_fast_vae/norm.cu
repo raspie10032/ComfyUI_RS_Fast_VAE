@@ -545,11 +545,11 @@ __device__ __forceinline__ void bridge(
     for(unsigned base=0;base<c;base+=32){
         #pragma unroll
         for(unsigned j=threadIdx.y;j<32;j+=16) {
-            unsigned row=FROM_LAST?j:threadIdx.x;
-            unsigned k=base+(FROM_LAST?threadIdx.x:j);
+            unsigned row=threadIdx.x;
+            unsigned k=base+j;
             unsigned pixel=blockIdx.x*32+row;
             if(pixel<n && k<c){
-                b16 a=x[FROM_LAST ? pixel*c+k : k*pitch+pixel];
+                b16 a=x[k*pitch+pixel];
                 if(hasbias) a=round_bf(__fadd_rn(read_bf(a),read_bf(bias[k])));
                 tile[j][threadIdx.x]=finish_act(a,lengths[row],read_bf(gain[k]),scale);
             }
@@ -557,9 +557,9 @@ __device__ __forceinline__ void bridge(
         __syncthreads();
         #pragma unroll
         for(unsigned j=threadIdx.y;j<32;j+=16) {
-            unsigned pixel=blockIdx.x*32+(FROM_LAST?threadIdx.x:j);
-            unsigned k=base+(FROM_LAST?j:threadIdx.x);
-            if(pixel<n && k<c) y[FROM_LAST ? k*n+pixel : pixel*c+k]=tile[threadIdx.x][j];
+            unsigned pixel=blockIdx.x*32+j;
+            unsigned k=base+threadIdx.x;
+            if(pixel<n && k<c) y[pixel*c+k]=tile[threadIdx.x][j];
         }
         __syncthreads();
     }

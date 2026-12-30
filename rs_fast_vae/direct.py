@@ -8,6 +8,7 @@ import torch
 import triton
 import triton.language as tl
 
+from . import compat
 from .wan.aot import OnePass, UnsupportedKernel, use_kernels
 
 
@@ -144,17 +145,10 @@ def supported(t, *, narrow=False):
         t.is_cuda
         and not torch.version.hip
         and t.dtype == torch.bfloat16
-        and torch.__version__ == "2.14.0+cu130"
-        and triton.__version__ == "3.8.0"
-        and torch.backends.cudnn.enabled
-        and torch.backends.cudnn.version() == 92400
-        and not torch.backends.cudnn.benchmark
-        and not torch.backends.cudnn.deterministic
-        and not torch.are_deterministic_algorithms_enabled()
-        and not torch.is_autocast_enabled()
+        and compat.supports_conv(triton)
+        and not torch.is_autocast_enabled("cuda")
         and not torch.is_grad_enabled()
-        and torch.cuda.current_device() == t.device.index
-        and not torch.cuda.is_current_stream_capturing()
+        and compat.current_stream_supported(t.device)
         and torch.cuda.get_device_capability(t.device)
         in (((8, 9), (12, 0)) if narrow else ((12, 0),))
     )
@@ -200,7 +194,7 @@ def apply(x, weight, up, parts=1):
         )
         dispatch(run, x, weight, out, up, parts)
         return out
-    except (UnsupportedKernel, ImportError, AttributeError, OSError):
+    except (compat.ContextUnavailable, UnsupportedKernel, ImportError, AttributeError, OSError):
         return None
 
 
@@ -231,5 +225,5 @@ def narrow_conv(x, weight, bias):
             return stencil.spatial_conv(x.squeeze(2), weight.squeeze(2), bias, group=32).unsqueeze(
                 2
             )
-    except (UnsupportedKernel, ImportError, AttributeError, OSError):
+    except (compat.ContextUnavailable, UnsupportedKernel, ImportError, AttributeError, OSError):
         return None

@@ -21,14 +21,14 @@ class ContextGuard(unittest.TestCase):
         self.enterContext(patch.object(torch.cuda, "is_available", return_value=True))
         self.enterContext(patch.object(torch.cuda, "current_device", return_value=0))
         self.current = self.enterContext(
-            patch.object(plan, "_current_context", return_value=(38, 97))
+            patch.object(plan.compat, "current_context", return_value=(38, 97))
         )
         self.x = SimpleNamespace(
             device=torch.device("cuda", 0), shape=(1, 96, 384, 512), size=lambda _: 96
         )
 
     def test_context_fences_apply_to_already_seen_shapes(self):
-        with plan.convolution_scope(38):
+        with plan.convolution_scope(97):
             query = plan._current.get()
             query.orders[(384, 512, 96, 96, 1)] = (32, 1)
             self.assertEqual(plan.order(self.x, 96), (32, 1))
@@ -48,7 +48,7 @@ class ContextGuard(unittest.TestCase):
 
     def test_reuse_runtime_only(self):
         for _ in range(2):
-            with plan.convolution_scope(38):
+            with plan.convolution_scope(97):
                 query = plan._current.get()
                 self.assertFalse(query.orders)
                 query.orders["sentinel"] = True
@@ -61,10 +61,10 @@ class ContextGuard(unittest.TestCase):
         self.assertEqual(self.owner.call_count, 3)
 
     def test_missing_context_preserves_native_route(self):
-        for invalid in (37, 39):
+        for invalid in (38, 96, 98):
             with plan.convolution_scope(invalid):
                 self.assertIsNone(plan.order(self.x, 96))
         self.current.side_effect = RuntimeError("context unavailable")
-        with plan.convolution_scope(38):
+        with plan.convolution_scope(97):
             self.assertIsNone(plan.order(self.x, 96))
         self.owner.assert_not_called()

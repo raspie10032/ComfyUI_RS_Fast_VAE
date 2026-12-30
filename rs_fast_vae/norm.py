@@ -6,6 +6,8 @@ from pathlib import Path
 
 import torch
 
+from . import compat
+
 
 def _checked(result):
     if result[0]:
@@ -14,7 +16,7 @@ def _checked(result):
 
 
 @lru_cache(maxsize=16)
-def _load(context, sm):
+def _load(context_id, sm):
     from cuda.bindings import driver
 
     path = Path(__file__).with_name(f"norm-sm{sm}.cubin")
@@ -42,7 +44,7 @@ def try_norm(x, gain, scale):
         or gain.dtype != x.dtype
         or not gain.is_contiguous()
         or gain.numel() != x.size(1)
-        or torch.is_autocast_enabled()
+        or torch.is_autocast_enabled("cuda")
     ):
         return None
     last = not x.is_contiguous()
@@ -52,13 +54,10 @@ def try_norm(x, gain, scale):
     try:
         from cuda.bindings import driver
 
-        if (
-            torch.cuda.current_device() != x.device.index
-            or torch.cuda.is_current_stream_capturing()
-        ):
+        if not compat.current_stream_supported(x.device):
             return None
         major, minor = torch.cuda.get_device_capability(x.device)
-        handle = _load(int(_checked(driver.cuCtxGetCurrent())), major * 10 + minor)
+        handle = _load(compat.current_context()[1], major * 10 + minor)
         if not handle:
             return None
     except (ImportError, AttributeError, OSError, TypeError, RuntimeError):
@@ -118,10 +117,10 @@ def try_norm(x, gain, scale):
 
 
 @lru_cache(maxsize=48)
-def _pointwise(context, sm, name):
+def _pointwise(context_id, sm, name):
     from cuda.bindings import driver
 
-    handles = _load(context, sm)
+    handles = _load(context_id, sm)
     if handles is None:
         return None
     return _checked(driver.cuModuleGetFunction(handles[0], name.encode()))
@@ -131,7 +130,7 @@ def _launch(x, name, grid, block, *values):
     from cuda.bindings import driver
 
     major, minor = torch.cuda.get_device_capability(x.device)
-    handle = _pointwise(int(_checked(driver.cuCtxGetCurrent())), major * 10 + minor, name)
+    handle = _pointwise(compat.current_context()[1], major * 10 + minor, name)
     if handle is None:
         return False
     args = [
@@ -172,7 +171,7 @@ def _plane_tree(x, c, n):
         and x.stride(1) % 4 == 0
         and x.data_ptr() % 8 == 0
         and c * x.stride(1) * x.element_size() < 2**31
-        and torch.__version__ == "2.14.0+cu130"
+        and torch.__version__ == compat.TORCH_VERSION
     )
 
 
@@ -191,9 +190,8 @@ def norm_silu(x, gain, scale, logical_first=False):
         or not gain.is_contiguous()
         or x.is_neg()
         or gain.is_neg()
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
-        or torch.is_autocast_enabled()
+        or not compat.current_stream_supported(x.device)
+        or torch.is_autocast_enabled("cuda")
         or type(scale) is not float
     ):
         return None
@@ -208,7 +206,7 @@ def norm_silu(x, gain, scale, logical_first=False):
     if not last and c > 32 * 65535:
         return None
     if logical_first and (
-        torch.__version__ != "2.14.0+cu130"
+        torch.__version__ != compat.TORCH_VERSION
         or n % 4
         or n < 128
         or c % 16
@@ -232,7 +230,7 @@ def norm_silu(x, gain, scale, logical_first=False):
             and c % 16 == 0
             and 64 <= c <= 1152
             and x.data_ptr() % 16 == 0
-            and torch.__version__ == "2.14.0+cu130"
+            and torch.__version__ == compat.TORCH_VERSION
         ):
             ok = _launch(
                 x, "fused_last_act", ((n + 7) // 8, 1), (256, 1), x, gain, out, n, c, scale
@@ -317,9 +315,8 @@ def mean2x2(x):
         or x.is_neg()
         or not 0 < x.numel() < 2**31
         or x.size(1) > 32 * 65535
-        or torch.is_autocast_enabled()
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
+        or torch.is_autocast_enabled("cuda")
+        or not compat.current_stream_supported(x.device)
     ):
         return None
     h, w, c = x.size(3) // 2, x.size(4) // 2, x.size(1)
@@ -349,9 +346,8 @@ def move_planes(x, skip, out, bias=None):
         )
         or not 0 < x.numel() < 2**31
         or x.size(1) > 32 * 65535
-        or torch.is_autocast_enabled()
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
+        or torch.is_autocast_enabled("cuda")
+        or not compat.current_stream_supported(x.device)
     ):
         return False
     c = x.size(1)
@@ -411,14 +407,8 @@ def can_expand(source, skip, sc):
         and sc.out_channels * sc.factor_t * 4 < 2**31
         and sc.out_channels % 16 == 0
         and min(source.shape[-2:]) >= 2
-        and torch.cuda.current_device() == source.device.index
-        and not torch.cuda.is_current_stream_capturing()
-        and torch.backends.cudnn.enabled
-        and not torch.backends.cudnn.benchmark
-        and not torch.backends.cudnn.deterministic
-        and not torch.are_deterministic_algorithms_enabled()
-        and torch.backends.cudnn.version() == 92400
-        and torch.__version__ == "2.14.0+cu130"
+        and compat.current_stream_supported(source.device)
+        and compat.supports_conv()
         and _supports(source.device, source.dtype)
     )
 
@@ -509,11 +499,10 @@ def biased_act(x, bias, gain, scale):
         or n % 4
         or x.data_ptr() % 8
         or x.numel() >= 2**30
-        or torch.is_autocast_enabled()
+        or torch.is_autocast_enabled("cuda")
         or type(scale) is not float
-        or torch.__version__ != "2.14.0+cu130"
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
+        or torch.__version__ != compat.TORCH_VERSION
+        or not compat.current_stream_supported(x.device)
     ):
         return None
     steps = next(s for s in (6, 9, 12, 18, 24, 36) if s * 16 >= c)
@@ -552,8 +541,7 @@ def split_activation(x, gain, scale):
         and x[:, 0].is_contiguous()
         and x.stride(1) >= n
         and _plane_tree(x, c, n)
-        and torch.cuda.current_device() == x.device.index
-        and not torch.cuda.is_current_stream_capturing()
+        and compat.current_stream_supported(x.device)
     ):
         raise SplitUnavailable
     out = torch.empty_like(x, memory_format=torch.channels_last_3d)
@@ -605,9 +593,8 @@ def residual_head(x, b, skip, gain, out, scale):
             for t in (skip, out)
         )
         or type(scale) is not float
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
-        or torch.is_autocast_enabled()
+        or not compat.current_stream_supported(x.device)
+        or torch.is_autocast_enabled("cuda")
     ):
         return False
     try:
@@ -656,10 +643,9 @@ def bridge(x, gain, scale, logical_first, bias=None):
         or not 0 < x.numel() < 2**30
         or x.data_ptr() % 8
         or type(scale) is not float
-        or torch.__version__ != "2.14.0+cu130"
-        or torch.is_autocast_enabled()
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
+        or torch.__version__ != compat.TORCH_VERSION
+        or torch.is_autocast_enabled("cuda")
+        or not compat.current_stream_supported(x.device)
         or torch.is_grad_enabled()
     ):
         return None

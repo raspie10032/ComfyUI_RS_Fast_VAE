@@ -7,7 +7,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from . import plan
+from . import compat, plan
+from .cudnn import Knob
 
 _request = ContextVar("rs_implicit_pad", default=None)
 
@@ -50,13 +51,13 @@ def compatible(q, h, w, c):
             engine == 22
             and knobs
             in (
-                {2: 0, 13: 0, 14: 3, 18: 0, 23: 0},
-                {2: 0, 13: 1, 14: 2, 18: 0, 23: 0},
-                {2: 3, 13: 0, 14: 2, 18: 0, 23: 2},
-                {2: 0, 13: 0, 14: 3, 18: 0, 23: 2},
+                plan.tile_knobs(0, 0, 3),
+                plan.tile_knobs(0, 1, 2),
+                plan.tile_knobs(3, 0, 2, spec=2),
+                plan.tile_knobs(0, 0, 3, spec=2),
             )
             or engine == 45
-            and knobs == {2: 0, 5: 3, 14: 2}
+            and knobs == {Knob.TILE_SIZE: 0, Knob.KBLOCK: 3, Knob.STAGES: 2}
         ) and native == q.read(h, w, c, c, 2, implicit=True)
     except (AttributeError, OSError, RuntimeError, ValueError, TypeError):
         return False
@@ -75,15 +76,9 @@ def ready(x, conv):
         or x.numel() >= 2**30
         or x.data_ptr() % 32
         or torch.version.hip
-        or torch.__version__ != "2.14.0+cu130"
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
+        or not compat.supports_conv()
+        or not compat.current_stream_supported(x.device)
         or torch.is_autocast_enabled("cuda")
-        or not torch.backends.cudnn.enabled
-        or torch.backends.cudnn.version() != 92400
-        or torch.backends.cudnn.benchmark
-        or torch.backends.cudnn.deterministic
-        or torch.are_deterministic_algorithms_enabled()
     ):
         return False
     h, w = x.shape[-2:]

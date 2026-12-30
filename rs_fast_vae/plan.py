@@ -14,36 +14,17 @@ from weakref import finalize
 
 import torch
 
+from . import compat, cudnn
+from .cudnn import Attr, Desc, Knob, Type
+
 _PTR = ct.c_void_p
 _I64 = ct.c_int64
-_KIND = {
-    0: _PTR,
-    1: ct.c_int,
-    3: _I64,
-    4: ct.c_float,
-    7: ct.c_int,
-    8: ct.c_int,
-    9: ct.c_int,
-    15: _PTR,
-}
 _current = ContextVar("rs_conv_query", default=None)
 
 
 def _ok(status):
     if status:
         raise RuntimeError(f"cuDNN descriptor status {status}")
-
-
-def _current_context():
-    from cuda.bindings import driver
-
-    err, ctx = driver.cuCtxGetCurrent()
-    if err or not int(ctx):
-        raise RuntimeError("No active CUDA context")
-    err, uid = driver.cuCtxGetId(ctx)
-    if err:
-        raise RuntimeError("Unable to identify CUDA context")
-    return ctx, int(uid)
 
 
 def _destroy(destroy, handle, ctx, uid):
@@ -65,7 +46,8 @@ class _Runtime:
 
     def __init__(self, ctx, uid):
         lib = ct.CDLL(torch._C.__file__)
-        if lib.cudnnGetVersion() != 92400:
+        cudnn.bind(lib)
+        if lib.cudnnGetVersion() != compat.CUDNN_VERSION:
             raise RuntimeError("Unrecognized cuDNN ABI")
         self.lib = lib
         self.handle = _PTR()
@@ -89,9 +71,9 @@ def _runtime(ctx, uid):
 class Query:
     """Descriptor constants follow cudnn_graph.h 9.24 (BF16, FP32 accumulation)."""
 
-    def __init__(self, context=None):
-        ctx, self.uid = _current_context()
-        if context is not None and int(ctx) != context:
+    def __init__(self, context_id=None):
+        ctx, self.uid = compat.current_context()
+        if context_id is not None and self.uid != context_id:
             raise RuntimeError("Unexpected CUDA context")
         self.thread = current_thread()
         self.device = torch.cuda.current_device()
@@ -111,7 +93,7 @@ class Query:
         ):
             return False
         try:
-            return _current_context()[1] == self.uid
+            return compat.current_context()[1] == self.uid
         except (RuntimeError, TypeError, ValueError, AttributeError):
             return False
 
@@ -129,19 +111,19 @@ class Query:
     def make(self, kind, *attrs):
         p = self.new(kind)
         for name, typ, *values in attrs:
-            data = (_KIND[typ] * len(values))(*values)
+            data = (cudnn.STORAGE[typ] * len(values))(*values)
             _ok(self.lib.cudnnBackendSetAttribute(p, name, typ, _I64(len(values)), data))
         _ok(self.lib.cudnnBackendFinalize(p))
         return p
 
-    def get(self, p, name, typ=3, kind=None, count=1):
+    def get(self, p, name, typ=Type.INT64, kind=None, count=1):
         n = _I64()
-        data = (_KIND[typ] * count)()
+        data = (cudnn.STORAGE[typ] * count)()
         if kind is not None:
             for i in range(count):
                 data[i] = self.new(kind)
         _ok(self.lib.cudnnBackendGetAttribute(p, name, typ, _I64(count), ct.byref(n), data))
-        if n.value == 0 and name == 302:
+        if n.value == 0 and name == Attr.ENGINECFG_KNOB_CHOICES:
             return []
         if n.value < 1 or n.value > count:
             raise RuntimeError(f"Unexpected attribute count {name}: {n.value}")
@@ -159,7 +141,12 @@ class Query:
                 *(prod(spatial[i + 1 :]) * c for i in range(len(spatial))),
             ]
         return self.make(
-            17, (901, 1, 9), (902, 3, *dims), (903, 3, *strides), (906, 3, ord(uid)), (900, 3, 32)
+            Desc.TENSOR,
+            (Attr.TENSOR_DATA_TYPE, Type.DATA_TYPE, cudnn.DATA_BFLOAT16),
+            (Attr.TENSOR_DIMENSIONS, Type.INT64, *dims),
+            (Attr.TENSOR_STRIDES, Type.INT64, *strides),
+            (Attr.TENSOR_UNIQUE_ID, Type.INT64, ord(uid)),
+            (Attr.TENSOR_BYTE_ALIGNMENT, Type.INT64, 32),
         )
 
     def read(self, h, w, c, d, stride, *, channels_last=False, implicit=False):
@@ -180,30 +167,46 @@ class Query:
             y = self.tensor("y", (1, d, *spatial, oh, ow), channels_last=channels_last)
             weight = self.tensor("w", (d, c, *spatial, 3, 3), channels_last=channels_last)
             conv = self.make(
-                1,
-                (106, 3, len(pad)),
-                (100, 1, 0),
-                (101, 7, 1),
-                (102, 3, *spatial, 1, 1),
-                (103, 3, *spatial, s, s),
-                (104, 3, *pad),
-                (105, 3, *pad),
+                Desc.CONVOLUTION,
+                (Attr.CONVOLUTION_SPATIAL_DIMS, Type.INT64, len(pad)),
+                (Attr.CONVOLUTION_COMP_TYPE, Type.DATA_TYPE, cudnn.DATA_FLOAT),
+                (Attr.CONVOLUTION_CONV_MODE, Type.CONVOLUTION_MODE, cudnn.CROSS_CORRELATION),
+                (Attr.CONVOLUTION_DILATIONS, Type.INT64, *spatial, 1, 1),
+                (Attr.CONVOLUTION_FILTER_STRIDES, Type.INT64, *spatial, s, s),
+                (Attr.CONVOLUTION_POST_PADDINGS, Type.INT64, *pad),
+                (Attr.CONVOLUTION_PRE_PADDINGS, Type.INT64, *pad),
             )
+            descriptor = Type.BACKEND_DESCRIPTOR
             op = self.make(
-                10,
-                (704, 15, x),
-                (705, 15, y),
-                (703, 15, weight),
-                (702, 15, conv),
-                (700, 4, 1.0),
-                (701, 4, 0.0),
+                Desc.OPERATION_CONVOLUTION_FORWARD,
+                (Attr.OPERATION_CONVOLUTION_FORWARD_X, descriptor, x),
+                (Attr.OPERATION_CONVOLUTION_FORWARD_Y, descriptor, y),
+                (Attr.OPERATION_CONVOLUTION_FORWARD_W, descriptor, weight),
+                (Attr.OPERATION_CONVOLUTION_FORWARD_CONV_DESC, descriptor, conv),
+                (Attr.OPERATION_CONVOLUTION_FORWARD_ALPHA, Type.FLOAT, 1.0),
+                (Attr.OPERATION_CONVOLUTION_FORWARD_BETA, Type.FLOAT, 0.0),
             )
-            graph = self.make(15, (800, 0, self.handle), (801, 15, op))
-            heur = self.make(4, (201, 15, graph), (200, 8, 0))
-            cfg = self.get(heur, 202, 15, 3)[0]
-            engine = self.get(cfg, 300, 15, 2)[0]
-            engine_id = self.get(engine, 1301)
-            knobs = {self.get(k, 600, 9): self.get(k, 601) for k in self.get(cfg, 302, 15, 7, 16)}
+            graph = self.make(
+                Desc.OPERATIONGRAPH,
+                (Attr.OPERATIONGRAPH_HANDLE, Type.HANDLE, self.handle),
+                (Attr.OPERATIONGRAPH_OPS, descriptor, op),
+            )
+            heur = self.make(
+                Desc.ENGINEHEUR,
+                (Attr.ENGINEHEUR_OPERATION_GRAPH, descriptor, graph),
+                (Attr.ENGINEHEUR_MODE, Type.HEUR_MODE, cudnn.HEUR_MODE_INSTANT),
+            )
+            cfg = self.get(heur, Attr.ENGINEHEUR_RESULTS, descriptor, Desc.ENGINECFG)[0]
+            engine = self.get(cfg, Attr.ENGINECFG_ENGINE, descriptor, Desc.ENGINE)[0]
+            engine_id = self.get(engine, Attr.ENGINE_GLOBAL_INDEX)
+            choices = self.get(cfg, Attr.ENGINECFG_KNOB_CHOICES, descriptor, Desc.KNOB_CHOICE, 16)
+            # Keep unknown knob IDs in the result. Exact matches must reject extra keys.
+            knobs = {
+                self.get(k, Attr.KNOB_CHOICE_KNOB_TYPE, Type.KNOB_TYPE): self.get(
+                    k, Attr.KNOB_CHOICE_KNOB_VALUE
+                )
+                for k in choices
+            }
             return engine_id, knobs
         finally:
             for p in reversed(self.descriptors):
@@ -212,11 +215,11 @@ class Query:
 
 
 @contextmanager
-def convolution_scope(context=None):
+def convolution_scope(context_id=None):
     # Repeated layers in a single inference may have identical descriptors.
     # Never carry a selection over to another invocation or another device.
     try:
-        q = Query(context) if torch.cuda.is_available() else None
+        q = Query(context_id) if torch.cuda.is_available() else None
     except (ImportError, AttributeError, RuntimeError, OSError, TypeError, ValueError):
         q = None
     token = _current.set(q)
@@ -228,18 +231,42 @@ def convolution_scope(context=None):
             q.close()
 
 
+# Global engine indices are observations for this ABI, not cuDNN enum members.
+def tile_knobs(tile, tilek, stages, *, idx=0, spec=0):
+    return {
+        Knob.TILE_SIZE: tile,
+        Knob.TILEK: tilek,
+        Knob.STAGES: stages,
+        Knob.IDX_MODE: idx,
+        Knob.SPECFILT: spec,
+    }
+
+
+def _split_knobs(split, size):
+    return {
+        **tile_knobs(0, 1, 2),
+        Knob.SPLIT_K_BUF: split,
+        Knob.SPLIT_K_SLC: size,
+        Knob.REDUCTION_MODE: 0,
+    }
+
+
 def interpret(engine, knobs, c, d, stride):
     """Translate only reductions covered by our compiled MMA kernels."""
     if c == 3 and d == 96 and stride == 1:
-        if engine == 0 or (engine == 28 and knobs == {2: 4, 3: 0}):
+        if engine == 0 or (engine == 28 and knobs == {Knob.TILE_SIZE: 4, Knob.USE_TEX: 0}):
             return (1, 1)
-        if engine == 22 and knobs.get(13) in (0, 1):
+        if engine == 22 and knobs.get(Knob.TILEK) in (0, 1):
             return (16, 1)
         return None
     if engine == 45 and (stride, c, d) in ((2, 96, 96), (-2, 192, 96)):
         return (32, 1)
-    tile = knobs.get(13)
-    if tile not in (0, 1) or knobs.get(15, 0) != 0 or knobs.get(23, 0) not in (0, 2):
+    tile = knobs.get(Knob.TILEK)
+    if (
+        tile not in (0, 1)
+        or knobs.get(Knob.REDUCTION_MODE, 0) != 0
+        or knobs.get(Knob.SPECFILT, 0) not in (0, 2)
+    ):
         return None
     if engine == 22:
         if c == 16:
@@ -250,15 +277,10 @@ def interpret(engine, knobs, c, d, stride):
         return (group, 1)
     # cuDNN may choose a second split-K configuration for the same
     # 128-channel partition. A 32-channel tile has a different K order.
-    if (
-        engine == 23
-        and c == d == 384
-        and stride == 1
-        and knobs == {2: 0, 12: 2, 13: 1, 14: 2, 15: 0, 17: 128, 18: 0, 23: 0}
-    ):
+    if engine == 23 and c == d == 384 and stride == 1 and knobs == _split_knobs(2, 128):
         return (64, 3)
-    if engine == 23 and tile == 1 and d == 384 and knobs.get(12) == -1:
-        size = knobs.get(17)
+    if engine == 23 and tile == 1 and d == 384 and knobs.get(Knob.SPLIT_K_BUF) == -1:
+        size = knobs.get(Knob.SPLIT_K_SLC)
         if (c, stride, size) in ((384, 1, 192), (192, 1, 96)):
             return (64, 2)
         if c == 384 and size == 128 and stride in (1, 2):
@@ -298,8 +320,8 @@ def same_spatial_plan(q, h, w, c):
             q.orders[("spatial", h, w, c)] = native
             q.orders[key] = bool(
                 engine == 22
-                and knobs.get(13) in (0, 1)
-                and knobs.get(15, 0) == 0
+                and knobs.get(Knob.TILEK) in (0, 1)
+                and knobs.get(Knob.REDUCTION_MODE, 0) == 0
                 and native == q.read(h, w, c, c, -2, channels_last=True)
             )
         except (OSError, RuntimeError, AttributeError, ValueError, TypeError):
@@ -311,9 +333,9 @@ def fold_parts(c, d, engine, knobs):
     """Recognize measured K orders only. A similar plan ID is insufficient."""
     if engine == 22 and c == d and c in (96, 192):
         if (
-            knobs == {2: 4, 13: 0, 14: 2, 18: 0, 23: 0}
-            or (c == 96 and knobs == {2: 3, 13: 0, 14: 2, 18: 0, 23: 0})
-            or (c == 192 and knobs == {2: 0, 13: 0, 14: 3, 18: 0, 23: 2})
+            knobs == tile_knobs(4, 0, 2)
+            or (c == 96 and knobs == tile_knobs(3, 0, 2))
+            or (c == 192 and knobs == tile_knobs(0, 0, 3, spec=2))
         ):
             return 1
         return None
@@ -328,7 +350,7 @@ def fold_parts(c, d, engine, knobs):
     else:
         return None
     for split, size, parts in candidates:
-        if knobs == {2: 0, 12: split, 13: 1, 14: 2, 15: 0, 17: size, 18: 0, 23: 0}:
+        if knobs == _split_knobs(split, size):
             return parts
     return None
 

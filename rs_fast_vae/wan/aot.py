@@ -9,6 +9,7 @@ from pathlib import Path
 
 import torch
 
+from .. import compat
 from .attention import _check
 
 _dispatch = ContextVar("rs_native_dispatch", default=None)
@@ -50,7 +51,7 @@ def _manifest(sm):
 
 
 @lru_cache(maxsize=None)
-def _module(context, sm, key):
+def _module(context_id, sm, key):
     """Keep only CUDA program handles, just as for the compiled attention kernel."""
     from cuda.bindings import driver as d
 
@@ -79,7 +80,9 @@ class OnePass:
 
         self.cuda = d
         self.device = device
-        self.context = int(_check(d.cuCtxGetCurrent()))
+        if device.type != "cuda" or device.index != torch.cuda.current_device():
+            raise compat.ContextUnavailable("CUDA device is not current")
+        self.context_id = compat.current_context()[1]
         major, minor = torch.cuda.get_device_capability(device)
         self.sm = major * 10 + minor
 
@@ -87,7 +90,12 @@ class OnePass:
         key, desc = layout(fn, args, options)
         if key not in _manifest(self.sm):
             raise UnsupportedKernel(key)
-        _, function, shared, threads = _module(self.context, self.sm, key)
+        if (
+            self.device.index != torch.cuda.current_device()
+            or compat.current_context()[1] != self.context_id
+        ):
+            raise compat.ContextUnavailable("CUDA context changed during the kernel pass")
+        _, function, shared, threads = _module(self.context_id, self.sm, key)
         params = []
         for arg, kind in zip(args, desc, strict=True):
             if kind == "*bf16":

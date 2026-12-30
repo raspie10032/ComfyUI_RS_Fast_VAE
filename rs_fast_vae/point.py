@@ -4,6 +4,7 @@ import torch
 import triton
 import triton.language as tl
 
+from . import compat
 from .wan.aot import OnePass, UnsupportedKernel
 
 
@@ -141,7 +142,7 @@ def shortcut_store(x, w, b, main, bias_main, y, start):
     try:
         dispatch_store(OnePass(x.device), x, w, b, y, main, bias_main, start)
         return True
-    except (UnsupportedKernel, ImportError, OSError, AttributeError):
+    except (compat.ContextUnavailable, UnsupportedKernel, ImportError, OSError, AttributeError):
         return False
 
 
@@ -224,17 +225,10 @@ def _can_project(x, weight, bias):
         or torch.version.hip
         or x.dtype != torch.bfloat16
         or x.ndim not in (4, 5)
-        or triton.__version__ != "3.8.0"
-        or torch.__version__ != "2.14.0+cu130"
-        or torch.backends.cudnn.version() != 92400
-        or not torch.backends.cudnn.enabled
-        or torch.backends.cudnn.benchmark
-        or torch.backends.cudnn.deterministic
-        or torch.are_deterministic_algorithms_enabled()
+        or not compat.supports_conv(triton)
         or torch.is_autocast_enabled("cuda")
         or torch.is_grad_enabled()
-        or torch.cuda.current_device() != x.device.index
-        or torch.cuda.is_current_stream_capturing()
+        or not compat.current_stream_supported(x.device)
     ):
         return False
     props = torch.cuda.get_device_properties(x.device)
@@ -282,7 +276,7 @@ def project(x, weight, bias):
         y = x.new_empty((1, d, *x.shape[2:]))
         dispatch(OnePass(x.device), x, weight, bias, y, last)
         return y
-    except (UnsupportedKernel, ImportError, OSError, AttributeError):
+    except (compat.ContextUnavailable, UnsupportedKernel, ImportError, OSError, AttributeError):
         return None
 
 

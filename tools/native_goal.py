@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 import zipfile
@@ -139,9 +140,19 @@ def package_hashes():
     package["../__init__.py"] = hashlib.sha256((ROOT / "__init__.py").read_bytes()).hexdigest()
     version = _history.get()
     if version:
-        # Only the version literal differs in the runtime packaged for 0.1.1.
-        # Recreate the measured file for archived runs, never for live scores.
-        init = (src / "__init__.py").read_bytes()
+        # The local development branch changed image kernels after v0.1.1.
+        # Rebuild the release sources only when scoring frozen measurements.
+        delta = (BASE / "v011-source-delta.zip").read_bytes()
+        require(
+            hashlib.sha256(delta).hexdigest()
+            == "bf6ad6425d1c10c3ab896e5ca68b3b9a762ce492fadb6e4f6cef33a849468e67",
+            "Changed v0.1.1 source delta",
+        )
+        with zipfile.ZipFile(io.BytesIO(delta)) as z:
+            for key in z.namelist():
+                package[key] = hashlib.sha256(z.read(key)).hexdigest()
+            init = z.read("__init__.py")
+        # Only the version literal differs from the measured entry point.
         require(
             package["__init__.py"]
             == "f2c0e9a0ad2264143090e652f5743218edf2552a664641193aac850d410beef8",
@@ -153,7 +164,9 @@ def package_hashes():
         source = (BASE / "memory42" / "portable-011.py.txt").read_bytes()
         package["portable.py"] = hashlib.sha256(source).hexdigest()
         package = {
-            k: v for k, v in package.items() if not k.startswith("video/") and k != "workspace.py"
+            k: v
+            for k, v in package.items()
+            if not k.startswith("video/") and k not in {"workspace.py", "compat.py", "cudnn.py"}
         }
         # Require the exact release file before restoring its measured counterpart.
         require(

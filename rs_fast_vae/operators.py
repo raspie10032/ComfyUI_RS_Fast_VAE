@@ -15,7 +15,7 @@ from types import MethodType
 
 import torch
 
-from . import bands, chain, downsample, expand, mode, plan, providers, rearrange, strips
+from . import bands, chain, compat, downsample, expand, mode, plan, providers, rearrange, strips
 from . import bias as handoff
 
 _active = ContextVar("rs_vae_ops", default=None)
@@ -273,9 +273,8 @@ def _direct(layer, x, mm):
             and x.stride(1) == 1
             and x.is_contiguous(memory_format=fmt)
             and not x.is_contiguous()
-            and torch.backends.cudnn.enabled
-            and torch.backends.cudnn.version() == 92400
-            and torch.__version__ == "2.14.0+cu130"
+            and compat.cudnn_abi()
+            and torch.__version__ == compat.TORCH_VERSION
         )
         stream = torch.cuda.current_stream(x.device).cuda_stream
         key = (

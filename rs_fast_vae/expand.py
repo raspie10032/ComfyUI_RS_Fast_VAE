@@ -179,7 +179,7 @@ def _upsample(source, x, skip, sc, seq, budget, stats, consume=None):
                 fast
                 and c in (288, 576)
                 and q.orders.get(("spatial", patch.size(-2), w, c))
-                == (22, {2: 0, 13: 1, 14: 2, 18: 0, 23: 0})
+                == (22, plan.tile_knobs(0, 1, 2))
             ):
                 from . import operators
 

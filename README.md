@@ -41,6 +41,7 @@ A route selection is an estimate. Timing varies by GPU, image size, runtime and 
 - Single-image inference, batch 1. The router checks operations, shape, model state and runtime capabilities. Native cropping, layout restrictions and safe index limits still apply. Multi-frame video, SD 1.5 and SDXL four-channel VAEs, training and text encoding are outside the target.
 - Portable paths can operate without Triton. The optional kernels have narrower requirements. Wan 2.1 and the Qwen Image VAE often used with Anima can select the specialized 16-channel route. The 64-channel Qwen Image 2.1 VAE uses the operator path. The extension may leave some optimizations inactive if another wrapper is present.
 - Tested on Linux, [ComfyUI 0.49.3](https://github.com/Comfy-Org/ComfyUI/commit/a75193d3fb7218b5bc53d8be6f2542a6cbcc5def), PyTorch `2.14.0+cu130`, cuDNN `92400`, Triton `3.8.0`, CUDA Python bindings and BF16 on RTX 4070 Ti SUPER and RTX 5060 Ti. Some kernels require these exact library versions and SM 89 or SM 120. Other environments may get only partial acceleration or retain the native path. Speed and bitwise equality are not guaranteed on untested inputs.
+- The optional `point.py` projection path checks both compute capability and SM count. Its layout rules were tested with 8.9 / 66 SMs (RTX 4070 Ti SUPER) and 12.0 / 36 SMs (RTX 5060 Ti). Other configurations, including RTX 4090 and 5090, skip these projections. Other eligible optimizations remain available.
 
 ## Results against native ComfyUI
 

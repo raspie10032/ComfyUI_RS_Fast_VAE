@@ -46,7 +46,7 @@ class Native(unittest.TestCase):
                 patch.dict(os.environ, RS_FAST_VAE=mode),
                 patch.object(self.guard, "_eligible", return_value=True),
                 patch.object(
-                    adapter, "OnePass", return_value=SimpleNamespace(context=17)
+                    adapter, "OnePass", return_value=SimpleNamespace(context_id=17)
                 ) as launcher,
                 patch.object(adapter, "_encode", side_effect=lambda m, x: x + m.w) as kernel,
             ):
@@ -65,11 +65,29 @@ class Native(unittest.TestCase):
                 self.assertEqual(self.guard.stats, {"single": 4})
             self.assertEqual(vars(self.guard).keys(), {"stats"})
 
+    def test_strict_stages_full_strips_and_tail(self):
+        def transform(x):
+            return x * 2.0 - 1.0
+
+        vae = SimpleNamespace(
+            process_input=transform,
+            _rs_pixel_transform=transform,
+            device=torch.device("cpu"),
+            vae_dtype=torch.bfloat16,
+        )
+        pixels = torch.rand(1, 1, 1448, 1440, 3).movedim(-1, 1)
+        with torch.inference_mode(), patch.dict(os.environ, RS_FAST_VAE="strict"):
+            actual = self.guard.stage_pixels(vae, pixels)
+            self.assertIsNotNone(actual)
+            self.assertTrue(adapter.same_bits(actual, transform(pixels).bfloat16()))
+            vae._rs_pixel_transform = None
+            self.assertIsNone(self.guard.stage_pixels(vae, pixels))
+
     def test_strict_signed_zero(self):
         with (
             patch.dict(os.environ, RS_FAST_VAE="strict"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context_id=17)),
             patch.object(adapter, "_encode", return_value=-self.x) as kernel,
             self.assertLogs(adapter.log, level="ERROR"),
         ):
@@ -83,7 +101,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="auto"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context_id=17)),
             patch.object(adapter, "_encode", side_effect=[ValueError("unsupported"), out]),
             self.assertLogs(adapter.log, level="WARNING"),
         ):
@@ -98,7 +116,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="auto"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context_id=17)),
             patch.object(adapter, "_encode", side_effect=torch.cuda.OutOfMemoryError),
             self.assertRaises(torch.cuda.OutOfMemoryError),
         ):
@@ -109,7 +127,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="auto"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context_id=17)),
             patch.object(adapter, "_decode", return_value=self.x.clone()),
         ):
             y = self.guard.run(None, self.x, "decode", lambda x: self.fail("reference"))
