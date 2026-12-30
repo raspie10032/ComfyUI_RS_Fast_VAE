@@ -1,0 +1,22 @@
+[
+  {
+    "model": "minimax_h3_image_vae_fp16.safetensors",
+    "direction": "encode",
+    "h": 832,
+    "w": 1216,
+    "seed": 21133
+  },
+  {
+    "model": "minimax_h3_image_vae_fp16.safetensors",
+    "direction": "decode",
+    "h": 832,
+    "w": 1216,
+    "seed": 21134,
+    "latent": [
+      24,
+      1,
+      52,
+      76
+    ]
+  }
+]

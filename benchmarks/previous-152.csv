@@ -1,0 +1,153 @@
+gpu,series,first_in_process,model,direction,height,width,seed,stock_node_ms,v010_ms,dev_ms,v010_pass,dev_pass
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,True,Anima/qwen_image_vae.safetensors,encode,2040,2040,20403811,654.915347,263.430413,323.510423,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,2040,2040,220403811,698.911206,301.145204,310.582127,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1024,1024,10242795,113.13612499999999,49.692073,52.714349,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1024,1024,210242795,160.70963999999998,73.340383,78.12643899999999,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,2048,2048,20483819,527.649694,228.582169,233.07869399999998,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,2048,2048,220483819,703.044357,364.115551,326.314071,False,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,768,768,7682539,66.49361999999999,32.764075,41.751450999999996,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,768,768,207682539,95.804566,48.503741,61.094001,False,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,768,1000,10002539,84.479315,37.557159,48.005803,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,768,1000,210002539,120.561178,55.317105,59.618807,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1000,1000,10002771,107.077045,46.253800999999996,50.648748999999995,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1000,1000,210002771,155.60989,71.702028,78.429222,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1000,1008,10082771,110.531899,48.31886,62.886087999999994,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1000,1008,210082771,155.117635,71.125153,72.511544,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1016,1016,10162787,111.73686099999999,48.569452999999996,51.698088999999996,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1016,1016,210162787,157.67670099999998,72.448414,74.319332,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1024,992,9922795,111.49069,48.473852,57.306984,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1024,992,209922795,156.181025,71.371415,77.360491,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1152,896,8962923,111.16159499999999,48.898905,53.754469,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1152,896,208962923,161.120604,71.42090499999999,75.410502,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1440,1440,14403211,233.26362899999998,100.509956,104.58444899999999,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1440,1440,214403211,321.978735,158.464595,144.859075,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,encode,1760,1760,17603531,368.050465,152.421349,163.002444,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,Anima/qwen_image_vae.safetensors,decode,1760,1760,217603531,498.77962099999996,226.99989399999998,237.958911,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,2040,2040,120403811,522.3722329999999,231.45036499999998,237.589698,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,2040,2040,320403811,698.813776,317.541727,327.434692,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1024,1024,110242795,113.113755,65.734792,54.189723,False,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1024,1024,310242795,162.068773,73.77738699999999,80.519363,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,2048,2048,120483819,528.857566,227.64924,234.786951,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,2048,2048,320483819,728.6233569999999,320.981739,354.794561,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,768,768,107682539,67.708632,30.16444,40.753461,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,768,768,307682539,94.2445,45.804975999999996,54.362024999999996,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,768,1000,110002539,84.41369399999999,36.650361,41.123945,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,768,1000,310002539,120.597388,55.732779,63.355973,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1000,1000,110002771,108.909234,46.13145,52.091713,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1000,1000,310002771,177.20277099999998,69.418086,88.45449099999999,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1000,1008,110082771,109.349408,47.483773,58.700677999999996,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1000,1008,310082771,156.29218699999998,91.965206,76.59500299999999,False,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1016,1016,110162787,112.331907,50.387449,58.602227,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1016,1016,310162787,163.80016,72.62704699999999,79.062528,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1024,992,109922795,111.298137,48.149828,64.29843199999999,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1024,992,309922795,157.587309,71.166733,78.732025,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1152,896,108962923,113.19665599999999,49.080757,52.83544,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1152,896,308962923,159.370487,71.150853,80.929876,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1440,1440,114403211,232.280799,98.937102,104.491158,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1440,1440,314403211,327.405548,140.68903,141.44535199999999,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,encode,1760,1760,117603531,368.592171,160.03511,161.61256,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,encode,False,wan_2.1_vae.safetensors,decode,1760,1760,317603531,498.054265,245.525296,252.22550199999998,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,True,Anima/qwen_image_vae.safetensors,decode,1024,1024,210249905,338.536587,130.342324,188.578025,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,encode,1024,1024,10249905,121.10569299999999,52.811402,60.881178999999996,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,decode,768,768,207689649,94.709695,63.35303,66.892708,False,False
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,encode,768,768,7689649,67.139956,32.400832,44.009553,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,decode,2048,2048,220490929,709.50145,310.158208,317.023349,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,encode,2048,2048,20490929,548.943632,222.34886,231.23001599999998,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,decode,1000,1008,210089881,157.417617,68.977142,80.388971,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,decode,False,Anima/qwen_image_vae.safetensors,encode,1000,1008,10089881,109.962814,46.822896,52.211064,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,True,Anima/qwen_image_vae.safetensors,encode,1024,1024,10242795,256.439909,110.66284999999999,180.759218,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,decode,1024,1024,210242795,161.12376,72.631227,79.754044,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,encode,1000,1008,10082771,110.382345,54.794999999999995,59.819609,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,decode,1000,1008,210082771,154.365054,71.280653,76.88828699999999,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,encode,768,768,7682539,65.6576,34.711283,45.271015999999996,False,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,decode,768,768,207682539,95.916564,48.994476,52.665887999999995,False,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,encode,1152,896,8962923,113.113732,54.612868,55.500046999999995,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,decode,1152,896,208962923,157.04346999999999,76.605994,80.830306,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,encode,1024,992,9922795,111.118923,48.34894,54.9478,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,Anima/qwen_image_vae.safetensors,decode,1024,992,209922795,154.985421,74.12845999999999,76.903977,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,encode,1024,1024,110242795,112.92730999999999,50.322917999999994,54.749789,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,decode,1024,1024,310242795,159.385523,74.1771,76.590204,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,encode,1000,1008,110082771,109.627708,46.882667,51.218303999999996,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,decode,1000,1008,310082771,153.02897099999998,69.557058,74.541843,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,encode,768,768,107682539,67.71674,31.589194,36.491989,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,decode,768,768,307682539,92.33112899999999,51.951034,58.254813999999996,False,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,encode,1152,896,108962923,111.86927999999999,49.895244999999996,55.8765,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,decode,1152,896,308962923,159.749337,71.468706,79.613143,True,True
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,encode,1024,992,109922795,111.159583,48.726274,58.066362,True,False
+NVIDIA GeForce RTX 4070 Ti SUPER,edge,False,wan_2.1_vae.safetensors,decode,1024,992,309922795,155.699607,72.371124,74.801326,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,True,Anima/qwen_image_vae.safetensors,encode,2040,2040,20403811,1466.825278,603.134726,631.110881,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,2040,2040,220403811,1390.2103889999999,676.66401,688.5174059999999,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1024,1024,10242795,186.103838,89.87050699999999,94.893824,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1024,1024,210242795,286.132505,133.884717,135.402082,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,2048,2048,20483819,998.860497,517.062685,512.9160069999999,False,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,2048,2048,220483819,1384.4143319999998,686.663093,687.483555,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,768,768,7682539,106.124977,50.363488999999994,57.423925,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,768,768,207682539,165.81710999999999,76.126329,90.227328,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,768,1000,10002539,135.584535,65.60318099999999,67.810157,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,768,1000,210002539,210.76318899999998,98.002163,104.071235,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1000,1000,10002771,176.298162,84.042613,89.206178,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1000,1000,210002771,272.100128,126.199525,132.824527,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1000,1008,10082771,179.24314099999998,85.76724899999999,96.50148,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1000,1008,210082771,276.298949,127.052843,131.776717,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1016,1016,10162787,183.32358,86.549246,93.249388,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1016,1016,210162787,282.878433,129.249424,134.512644,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1024,992,9922795,179.121499,87.07304099999999,93.159877,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1024,992,209922795,277.012065,128.180364,130.864778,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1152,896,8962923,181.393821,86.870239,92.921234,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1152,896,208962923,281.50768999999997,129.334175,137.18286,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1440,1440,14403211,407.213328,197.07868499999998,196.614175,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1440,1440,214403211,603.743627,280.706474,281.877744,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,encode,1760,1760,17603531,668.8054129999999,331.452716,340.30357899999996,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,Anima/qwen_image_vae.safetensors,decode,1760,1760,217603531,962.763284,458.705081,461.27862999999996,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,2040,2040,120403811,985.335035,502.98286399999995,508.837457,False,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,2040,2040,320403811,1372.0024409999999,671.7983049999999,678.398476,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1024,1024,110242795,185.191159,88.332163,94.4935,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1024,1024,310242795,284.081505,132.476853,138.14303999999998,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,2048,2048,120483819,988.442545,506.98423099999997,510.0922,False,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,2048,2048,320483819,1376.7276769999999,679.0793739999999,687.077532,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,768,768,107682539,106.612102,50.864734,54.322934,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,768,768,307682539,166.335095,76.990826,85.706153,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,768,1000,110002539,135.22694099999998,64.611752,71.215991,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,768,1000,310002539,209.990761,97.036784,103.573779,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1000,1000,110002771,176.14728,84.023923,87.710843,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1000,1000,310002771,272.177558,125.864632,132.01515,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1000,1008,110082771,177.234711,84.510297,90.668442,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1000,1008,310082771,274.114618,125.91045299999999,131.711476,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1016,1016,110162787,182.99221699999998,87.356954,91.45286999999999,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1016,1016,310162787,281.102496,129.660187,136.11025,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1024,992,109922795,179.0805,85.61294699999999,90.03046499999999,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1024,992,309922795,275.567922,127.43314699999999,130.636526,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1152,896,108962923,181.128949,87.434974,92.210777,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1152,896,308962923,278.921435,128.95532,138.10726,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1440,1440,114403211,405.42141999999996,194.215298,198.84661699999998,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1440,1440,314403211,601.2857829999999,278.202021,281.17123799999996,True,True
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,encode,1760,1760,117603531,668.575341,332.84227899999996,338.812004,True,False
+NVIDIA GeForce RTX 5060 Ti,encode,False,wan_2.1_vae.safetensors,decode,1760,1760,317603531,958.3457,457.831593,462.858945,True,True
+NVIDIA GeForce RTX 5060 Ti,decode,True,Anima/qwen_image_vae.safetensors,decode,1024,1024,210249905,831.243829,225.57737,284.405169,True,True
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,encode,1024,1024,10249905,186.063287,90.641024,94.107796,True,False
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,decode,768,768,207689649,165.319895,77.447161,91.291939,True,False
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,encode,768,768,7689649,105.755943,55.608188,55.072381,False,False
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,decode,2048,2048,220490929,1375.350214,680.87438,689.0065599999999,True,False
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,encode,2048,2048,20490929,988.8315389999999,507.74652799999996,515.718895,False,False
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,decode,1000,1008,210089881,274.022377,128.89654099999998,137.582834,True,False
+NVIDIA GeForce RTX 5060 Ti,decode,False,Anima/qwen_image_vae.safetensors,encode,1000,1008,10089881,177.057919,85.01731199999999,91.207297,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,True,Anima/qwen_image_vae.safetensors,encode,1024,1024,10242795,689.1928849999999,182.18642599999998,256.348122,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,decode,1024,1024,210242795,294.872634,131.443854,139.560924,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,encode,1000,1008,10082771,178.225437,88.354103,98.157426,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,decode,1000,1008,210082771,274.072111,128.475256,133.349942,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,encode,768,768,7682539,105.33155599999999,51.058676,58.326544,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,decode,768,768,207682539,165.2183,77.49659199999999,88.63784199999999,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,encode,1152,896,8962923,183.856381,90.21280999999999,93.540521,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,decode,1152,896,208962923,282.613944,130.838958,134.06592999999998,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,encode,1024,992,9922795,178.916013,85.866359,92.80512399999999,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,Anima/qwen_image_vae.safetensors,decode,1024,992,209922795,278.14313999999996,128.11083299999999,134.001579,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,encode,1024,1024,110242795,185.665449,87.302244,96.33402799999999,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,decode,1024,1024,310242795,284.619623,131.701457,137.15756,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,encode,1000,1008,110082771,178.008534,85.526337,90.119817,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,decode,1000,1008,310082771,273.984009,127.79378999999999,138.729075,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,encode,768,768,107682539,105.344597,53.178536,56.554705999999996,False,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,decode,768,768,307682539,165.343932,77.71365399999999,84.06737799999999,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,encode,1152,896,108962923,181.96020299999998,86.64284699999999,89.220618,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,decode,1152,896,308962923,279.690055,130.431554,132.795777,True,True
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,encode,1024,992,109922795,179.389199,87.060851,92.35338899999999,True,False
+NVIDIA GeForce RTX 5060 Ti,edge,False,wan_2.1_vae.safetensors,decode,1024,992,309922795,276.147621,128.74625799999998,132.718686,True,True

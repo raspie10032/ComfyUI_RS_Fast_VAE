@@ -1,4 +1,5 @@
 {
+  "mode": "auto",
   "workflow": {
     "1": {
       "class_type": "VAELoader",
@@ -9,8 +10,8 @@
     "2": {
       "class_type": "EmptyImage",
       "inputs": {
-        "width": 1000,
-        "height": 1000,
+        "width": 704,
+        "height": 1344,
         "batch_size": 1,
         "color": 5797267
       }
@@ -57,9 +58,9 @@
   ],
   "device": "cuda:0 NVIDIA GeForce RTX 5060 Ti : native",
   "boost_log": [
-    "[INFO] RS Fast VAE encode {'single': 1}",
-    "[INFO] RS Fast VAE decode {'single': 2}",
-    "[INFO] RS Fast VAE encode {'single': 1}",
-    "[INFO] RS Fast VAE decode {'single': 2}"
+    "RS Fast VAE encode {'single': 1}",
+    "RS Fast VAE decode {'single': 1}",
+    "RS Fast VAE encode {'single': 1}",
+    "RS Fast VAE decode {'single': 1}"
   ]
 }

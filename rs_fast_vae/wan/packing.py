@@ -38,7 +38,8 @@ def direct_pack(k, v):
         or not k.is_cuda
         or k.dtype != torch.bfloat16
         or v.dtype != k.dtype
-        or not 0 < n <= 65536
+        or n <= 0
+        or padded * max(k.stride(0), v.stride(0), 384) >= 2**31
         or k.stride(1) != 1
         or v.stride(1) != 1
         or k.stride(0) not in (384, 1152)

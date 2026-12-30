@@ -2,6 +2,7 @@
 
 import os
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
@@ -15,6 +16,7 @@ except ImportError:
 @unittest.skipIf(adapter is None, "Triton unavailable")
 class Native(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(torch.cuda, "is_available", return_value=False))
         self.guard = adapter.NativeWan()
         self.x = torch.zeros(1, dtype=torch.bfloat16)
 
@@ -37,14 +39,15 @@ class Native(unittest.TestCase):
 
     def test_first_and_repeated_inputs_are_always_recomputed(self):
         import weakref
-        from types import SimpleNamespace
 
         for mode in ("auto", "single"):
             self.guard = adapter.NativeWan()
             with (
                 patch.dict(os.environ, RS_FAST_VAE=mode),
                 patch.object(self.guard, "_eligible", return_value=True),
-                patch.object(adapter, "OnePass", return_value=object()) as launcher,
+                patch.object(
+                    adapter, "OnePass", return_value=SimpleNamespace(context=17)
+                ) as launcher,
                 patch.object(adapter, "_encode", side_effect=lambda m, x: x + m.w) as kernel,
             ):
                 model = SimpleNamespace(w=0)
@@ -66,7 +69,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="strict"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=object()),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
             patch.object(adapter, "_encode", return_value=-self.x) as kernel,
             self.assertLogs(adapter.log, level="ERROR"),
         ):
@@ -80,7 +83,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="auto"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=object()),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
             patch.object(adapter, "_encode", side_effect=[ValueError("unsupported"), out]),
             self.assertLogs(adapter.log, level="WARNING"),
         ):
@@ -95,7 +98,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="auto"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=object()),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
             patch.object(adapter, "_encode", side_effect=torch.cuda.OutOfMemoryError),
             self.assertRaises(torch.cuda.OutOfMemoryError),
         ):
@@ -106,7 +109,7 @@ class Native(unittest.TestCase):
         with (
             patch.dict(os.environ, RS_FAST_VAE="auto"),
             patch.object(self.guard, "_eligible", return_value=True),
-            patch.object(adapter, "OnePass", return_value=object()),
+            patch.object(adapter, "OnePass", return_value=SimpleNamespace(context=17)),
             patch.object(adapter, "_decode", return_value=self.x.clone()),
         ):
             y = self.guard.run(None, self.x, "decode", lambda x: self.fail("reference"))

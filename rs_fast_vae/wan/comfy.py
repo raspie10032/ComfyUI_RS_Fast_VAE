@@ -8,9 +8,9 @@ import torch
 import triton
 
 from .. import mode as get_mode
-from ..spatial import add_bias
+from ..plan import convolution_scope, order
 from ..torch_utils import same_bits
-from .aot import OnePass, use_kernels
+from .aot import OnePass, UnsupportedKernel, use_kernels
 from .attention import attention
 from .fast_ops import run as norm_act
 from .rgb import rgb_projection
@@ -19,24 +19,9 @@ from .stencil import pointwise, shortcut_projection, spatial_conv
 log = logging.getLogger(__name__)
 
 
-# Only cuDNN configurations exercised against the unmodified nodes.
-# This constant describes supported geometry, never a VAE or a past input.
-GEOMETRY = frozenset(
-    {
-        (768, 768),
-        (768, 1000),
-        (1000, 1000),
-        (1000, 1008),
-        (1016, 1016),
-        (1024, 992),
-        (1024, 1024),
-        (1152, 896),
-        (1440, 1440),
-        (1760, 1760),
-        (2040, 2040),
-        (2048, 2048),
-    }
-)
+def _valid_grid(h, w):
+    """Native cropped dimensions with three stride-2 stages and int32 offsets."""
+    return h >= 8 and w >= 8 and h % 8 == w % 8 == 0 and h * w * 96 < 2**31
 
 
 class NativeWan:
@@ -63,10 +48,9 @@ class NativeWan:
             return False
         import comfyui_version
 
-        return comfyui_version.__version__ == "0.49.3" and (
-            torch.cuda.get_device_capability(device),
-            torch.cuda.get_device_name(device),
-        ) in {((8, 9), "NVIDIA GeForce RTX 4070 Ti SUPER"), ((12, 0), "NVIDIA GeForce RTX 5060 Ti")}
+        return comfyui_version.__version__ == "0.49.3" and torch.cuda.get_device_capability(
+            device
+        ) in {(8, 9), (12, 0)}
 
     def prepare_placeholders(self, model, sd, dtype, device):
         """Skip casting only uninitialized placeholders about to be replaced by assign=True."""
@@ -139,18 +123,13 @@ class NativeWan:
             or pixels.shape[:3] != (1, 3, 1)
             or not pixels.is_contiguous(memory_format=torch.channels_last_3d)
             or pixels.numel() < 3 * 1440**2
-            or tuple(pixels.shape[-2:]) not in GEOMETRY
             or getattr(vae, "_rs_pixel_transform", None) is not vae.process_input
         ):
             return None
-        try:
-            if not self._supported_host(vae.device, vae.vae_dtype):
-                return None
-            probe = torch.empty_like(pixels, device=vae.device, dtype=vae.vae_dtype)
-            if not self._eligible(vae.first_stage_model, probe, "encode"):
-                return None
-        except (ImportError, AttributeError, ValueError, TypeError, RuntimeError):
-            return None
+        # The caller has checked the host. Leave model and kernel eligibility
+        # to run(), once all input rows are present. This is the same CPU
+        # transform and BF16 cast for the native fallback as for the fast path.
+        probe = torch.empty_like(pixels, device=vae.device, dtype=vae.vae_dtype)
         for first in range(0, pixels.size(-2), 128):
             rows = slice(first, first + 128)
             block = vae.process_input(pixels[..., rows, :]).to(vae.vae_dtype)
@@ -188,7 +167,9 @@ class NativeWan:
             return False
         scale = 1 if direction == "encode" else 8
         h, w = x.size(-2) * scale, x.size(-1) * scale
-        if (h, w) not in GEOMETRY:
+        # The native crop has already run. The three stride-2 stages must
+        # leave an integral, nonempty grid. Larger indices use PyTorch.
+        if not _valid_grid(h, w):
             return False
         import comfy.model_patcher as mp
         from comfy.ldm.modules.diffusionmodules.model import pytorch_attention
@@ -286,7 +267,7 @@ class NativeWan:
                     return False
         return True
 
-    def run(self, model, x, direction, original):
+    def run(self, model, x, direction, original, *, outer_check=False):
         mode = get_mode()
         try:
             supported = mode in ("single", "auto", "strict") and self._eligible(model, x, direction)
@@ -304,7 +285,8 @@ class NativeWan:
             return original(x)
         try:
             compute = _encode if direction == "encode" else _decode
-            with use_kernels(OnePass(x.device)):
+            dispatch = OnePass(x.device)
+            with use_kernels(dispatch), convolution_scope(dispatch.context):
                 out = compute(model, x)
         except torch.cuda.OutOfMemoryError:
             self.stats["oom"] += 1
@@ -313,7 +295,7 @@ class NativeWan:
             self.stats["errors"] += 1
             log.warning("RS Fast VAE failed. Retrying native %s: %s", direction, exc)
         else:
-            if mode == "strict":
+            if mode == "strict" and not outer_check:
                 ref = original(x)
                 self.stats["checks"] += 1
                 if not same_bits(out, ref):
@@ -338,10 +320,14 @@ def _norm(x, layer, bias=None, *, fresh=False):
     ):
         raise ValueError("unsupported RMS_norm")
     # ATen NCHW changes the channel reduction tree for narrower output vectors.
-    # Only the coarsest stage can hit this case for an 8-aligned input.
-    if x.size(1) != 384 and (x.size(-2) * x.size(-1)) % 4:
+    # Use ATen when the shape changes the reduction width or index type.
+    if (
+        (x.size(1) != 384 and (x.size(-2) * x.size(-1)) % 4)
+        or x.size(-2) * x.size(-1) < 128
+        or x.numel() * x.element_size() >= 2**31
+    ):
         if bias is not None:
-            x = add_bias(x, bias)
+            x = x + bias.view(1, -1, 1, 1, 1)
         return _last(torch.nn.functional.silu(layer(x.contiguous())))
     return norm_act(x, layer, bias=bias, nchw_reduction=True, fresh=fresh)
 
@@ -409,8 +395,7 @@ def _project(x, conv, norm=None, skip=None):
 
     comfy.ops.run_every_op()
     with _weights(conv, x) as (weight, bias):
-        ada = torch.cuda.get_device_capability(x.device) == (8, 9)
-        c, d, area = x.size(1), weight.size(0), x.size(-2) * x.size(-1)
+        c, d = x.size(1), weight.size(0)
         supported = (c, d) in ((96, 96), (192, 192), (384, 384), (96, 192), (192, 384))
         if (
             supported
@@ -420,63 +405,132 @@ def _project(x, conv, norm=None, skip=None):
             and conv.groups == 1
             and conv.dilation == (1, 1, 1)
         ):
-            residual = skip.squeeze(2) if skip is not None else None
-            hw = tuple(x.shape[-2:])
-            parts = 1
-            group = 32
-            if d == 384:
-                if ada:
-                    group = 32 if hw in ((192, 250), (220, 220)) else 64
-                    parts = 2 if c == 192 and hw == (192, 192) else 1
-                elif c == 384 and area < 250**2 and hw not in ((192, 250), (220, 220)):
-                    group = 64
-                    if hw != (96, 125):
-                        parts = 2 if area < 180**2 else 3
-            if (
-                (
-                    weight.size(0) == 96
-                    or (
-                        weight.size(0) == 192
-                        and torch.cuda.get_device_capability(x.device) == (12, 0)
-                    )
-                )
-                and norm is not None
-                and norm.channel_first
-                and norm.bias is None
-                and norm.scale == weight.size(0) ** 0.5
-                and x.size(-2) * x.size(-1) % 4 == 0
-            ):
-                y = spatial_conv(
-                    x.squeeze(2), weight[:, :, -1], bias, residual, group=group, gamma=norm.gamma
-                )
-                if residual is not None:
-                    return y[0].unsqueeze(2), y[1].unsqueeze(2)
-                return y.unsqueeze(2)
-            z = spatial_conv(
-                x.squeeze(2), weight[:, :, -1], bias, residual, group=group, parts=parts
-            ).unsqueeze(2)
-            return _norm(z, norm, fresh=True) if norm is not None else z
-        y = conv._conv_forward(x, weight, None, autopad="causal_zero")
-        if norm is not None:
-            return _norm(_last(y), norm, bias)
-        return add_bias(y, bias, skip)
+            choice = order(x, d)
+            if choice is not None:
+                group, parts = choice
+                residual = skip.squeeze(2) if skip is not None else None
+                try:
+                    if (
+                        (
+                            d == 96
+                            or (d == 192 and torch.cuda.get_device_capability(x.device) == (12, 0))
+                        )
+                        and norm is not None
+                        and norm.channel_first
+                        and norm.bias is None
+                        and norm.scale == d**0.5
+                        and x.size(-2) * x.size(-1) % 4 == 0
+                        and x.size(-2) * x.size(-1) >= 128
+                        and x.size(-2) * x.size(-1) * d * 2 < 2**31
+                    ):
+                        y = spatial_conv(
+                            x.squeeze(2),
+                            weight[:, :, -1],
+                            bias,
+                            residual,
+                            group=group,
+                            gamma=norm.gamma,
+                        )
+                        if residual is not None:
+                            return y[0].unsqueeze(2), y[1].unsqueeze(2)
+                        return y.unsqueeze(2)
+                    z = spatial_conv(
+                        x.squeeze(2), weight[:, :, -1], bias, residual, group=group, parts=parts
+                    ).unsqueeze(2)
+                except UnsupportedKernel:
+                    pass
+                else:
+                    return _post(z, skip, norm)
+        # Unknown reduction or missing kernel. Retain the original rank, input
+        # layout, BF16 bias boundary and residual, including dual-output blocks.
+        y = conv._conv_forward(x.contiguous(), weight, bias, autopad="causal_zero")
+        if skip is not None:
+            y.add_(skip)
+        return _post(_last(y), skip, norm)
+
+
+def _post(y, skip, norm):
+    if norm is None:
+        return y
+    z = _norm(y, norm, fresh=skip is None)
+    return z if skip is None else (y, z)
+
+
+def _full_wave(x, out_channels, *, projection=False):
+    # Native pointwise GEMMs can use split-K when there aren't enough tiles.
+    # This is an empirical occupancy guard, not an assertion of equivalence.
+    # Use strict mode to compare every result to the original node.
+    sm = torch.cuda.get_device_properties(x.device).multi_processor_count
+    pixels = x.size(-2) * x.size(-1)
+    if projection:
+        c = x.size(1)
+        if c == 16:
+            return True  # one K tile
+        if c == 32:
+            # Preserve the native reduction on small odd layouts.
+            return pixels % 2 == 0 or pixels // 64 >= sm
+        if c == 384:
+            # The attention output can have a singleton batch stride.
+            # Both projections can take a different reduction on partial tiles.
+            return (
+                pixels % 256 == 0
+                # A vector-aligned projection with enough channel tiles
+                # avoids a native 1x1 dispatch even at partial occupancy.
+                or (pixels % 16 == 0 and pixels >= sm * 48)
+                or (pixels % 2 == 0 and pixels <= 512)
+                or pixels // 128 >= sm
+            )
+    # Distinct Conv3d reductions occur even at equal areas. On the
+    # probed backends a narrow row may select split-K regardless of
+    # total occupancy. This is a local guard, not an image size limit.
+    if not projection and (x.size(1), out_channels) == (192, 384):
+        h, w = x.shape[-2:]
+        return w >= 24 and h % 2 == 0 and w % 2 == 0
+    if not projection and (x.size(1), out_channels) == (96, 192):
+        # Avoid the partial wave, where native split-K was observed.
+        return pixels <= sm * 64 or pixels // 128 >= sm
+    return pixels // 128 >= sm
 
 
 def _shortcut(x, conv):
+    if isinstance(conv, torch.nn.Identity):
+        return x
     if (
-        isinstance(conv, torch.nn.Identity)
-        or (x.size(1), conv.out_channels) not in ((96, 192), (192, 384))
-        or conv.kernel_size != (1, 1, 1)
-        or conv.stride != (1, 1, 1)
-        or conv.padding != (0, 0, 0)
-        or conv.groups != 1
+        (x.size(1), conv.out_channels) in ((96, 192), (192, 384))
+        and conv.kernel_size == conv.stride == conv.dilation == (1, 1, 1)
+        and conv.padding == (0, 0, 0)
+        and conv.groups == 1
+        and _full_wave(x, conv.out_channels)
     ):
-        return conv(x)
-    import comfy.ops
+        import comfy.ops
 
-    comfy.ops.run_every_op()
-    with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (weight, bias):
-        return shortcut_projection(x, weight, bias)
+        comfy.ops.run_every_op()
+        with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (weight, bias):
+            try:
+                return shortcut_projection(x, weight, bias)
+            except UnsupportedKernel:
+                pass
+    return _last(conv(x.contiguous()))
+
+
+def _point(x, conv, *, native_last=False):
+    if (
+        conv.groups == 1
+        and all(a == 1 for a in conv.kernel_size + conv.stride + conv.dilation)
+        and not any(conv.padding)
+        and _full_wave(x, conv.out_channels, projection=True)
+    ):
+        import comfy.ops
+
+        comfy.ops.run_every_op()
+        with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (weight, bias):
+            try:
+                if x.ndim == 5:
+                    return pointwise(_last(x).squeeze(2), weight, bias).unsqueeze(2)
+                return pointwise(x.contiguous(memory_format=torch.channels_last), weight, bias)
+            except UnsupportedKernel:
+                pass
+    return conv(x if native_last else x.contiguous())
 
 
 def _residual(x, module, activated=None, next_norm=None):
@@ -524,40 +578,18 @@ def _resample(x, layer):
             and x.size(1) == 2 * conv.out_channels
         ):
             stride = -2
-    # Keep the cuDNN channel reduction order, without probing the activation.
-    # Use native resampling on layouts outside the supported geometry.
-    ada = torch.cuda.get_device_capability(x.device) == (8, 9)
-    h, w = x.shape[-2:]
-    if stride is None:
-        return layer(original.contiguous())
-    parts = 3 if not ada and conv.out_channels == 384 and h * w < 250**2 else 1
-    group = 64 if (ada or parts > 1) and conv.out_channels == 384 else 32
-    if conv.out_channels == 192:
-        if stride == 2:
-            group = 32 if ada and (h * w == 384**2 or h >= 880) else 64
-        elif ada:
-            group = 64 if h <= 360 else 32
-        else:
-            group = 64 if h >= 360 else 32
-    comfy.ops.run_every_op()
-    with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (weight, bias):
-        return spatial_conv(x, weight, bias, stride=stride, group=group, parts=parts).unsqueeze(2)
-
-
-def _point(x, conv):
-    import comfy.ops
-
-    if (
-        conv.groups != 1
-        or any(a != 1 for a in conv.kernel_size + conv.stride + conv.dilation)
-        or any(conv.padding)
-    ):
-        return conv(x)
-    comfy.ops.run_every_op()
-    with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (w, b):
-        if x.ndim == 5:
-            return pointwise(_last(x).squeeze(2), w, b).unsqueeze(2)
-        return pointwise(x, w, b)
+    choice = order(x, conv.out_channels, stride) if stride is not None else None
+    if choice is not None:
+        group, parts = choice
+        comfy.ops.run_every_op()
+        with comfy.ops.CastBiasWeightContext(conv, x, offloadable=True) as (weight, bias):
+            try:
+                return spatial_conv(
+                    x, weight, bias, stride=stride, group=group, parts=parts
+                ).unsqueeze(2)
+            except UnsupportedKernel:
+                pass
+    return layer(original.contiguous())
 
 
 def _attention(x, layer):
@@ -565,12 +597,17 @@ def _attention(x, layer):
     # storage using the same reduction as the unmodified channel-first layer.
     from comfy.ldm.wan.vae import AttentionBlock
 
-    if type(layer) is not AttentionBlock or x.shape[2] != 1:
+    if (
+        type(layer) is not AttentionBlock
+        or x.shape[2] != 1
+        or x.size(-2) * x.size(-1) < 128
+        or x.numel() * x.element_size() >= 2**31
+    ):
         return layer(x.contiguous())
     x = _last(x)
     y = norm_act(x, layer.norm, act=False, nchw_reduction=True).squeeze(2)
     q, k, v = _point(y, layer.to_qkv).chunk(3, dim=1)
-    y = _point(attention(q, k, v, layer.optimized_attention), layer.proj)
+    y = _point(attention(q, k, v, layer.optimized_attention), layer.proj, native_last=True)
     return y.unsqueeze(2) + x
 
 
@@ -607,27 +644,34 @@ def _layers(x, layers):
 
 def _head(x, head):
     y = _norm(_last(x), head[0])
-    if head[2].out_channels == 3:
-        import comfy.ops
+    import comfy.ops
 
+    d = head[2].out_channels
+    choice = order(y, d)
+    if d in (3, 32) and choice is not None:
         comfy.ops.run_every_op()
         with comfy.ops.CastBiasWeightContext(head[2], y, offloadable=True) as (w, b):
-            return spatial_conv(y.squeeze(2), w[:, :, -1], b, group=32).unsqueeze(2)
-    if head[2].out_channels == 32:
-        import comfy.ops
-
-        comfy.ops.run_every_op()
-        with comfy.ops.CastBiasWeightContext(head[2], y, offloadable=True) as (w, b):
-            # Native head receives NCHW, unlike the residual activations.
-            group = 64 if torch.cuda.get_device_capability(y.device) == (8, 9) else 32
-            return spatial_conv(y.squeeze(2), w[:, :, -1], b, group=group).unsqueeze(2)
+            try:
+                return spatial_conv(
+                    y.squeeze(2), w[:, :, -1], b, group=choice[0], parts=choice[1]
+                ).unsqueeze(2)
+            except UnsupportedKernel:
+                pass
     return head[2](y.contiguous())
 
 
 def _input_projection(conv, pixels, norm):
     import comfy.ops
 
-    if pixels.is_contiguous(memory_format=torch.channels_last_3d):
+    # ComfyUI feeds the RGB plane in contiguous channels-first order.
+    # A three-channel FMA and a padded tensor-core tap differ after rounding.
+    expected = (16, 1) if torch.cuda.get_device_capability(pixels.device) == (8, 9) else (1, 1)
+    if (
+        pixels.is_contiguous(memory_format=torch.channels_last_3d)
+        and order(pixels, 96) == expected
+        and pixels.numel() // 3 >= 128
+        and pixels.numel() // 3 * 96 * pixels.element_size() < 2**31
+    ):
         comfy.ops.run_every_op()
         with comfy.ops.CastBiasWeightContext(conv, pixels, offloadable=True) as (weight, bias):
             packed = weight[:, :, -1].permute(1, 2, 3, 0).contiguous()
@@ -639,7 +683,7 @@ def _input_projection(conv, pixels, norm):
             ):
                 return rgb_projection(pixels, packed, bias, norm.gamma)
             return rgb_projection(pixels, packed, bias)
-    return _last(conv(pixels))
+    return _last(conv(pixels.contiguous()))
 
 
 def _encode(model, pixels):
@@ -655,9 +699,12 @@ def _decode(model, z):
     dec = model.decoder
     import comfy.ops
 
-    x = _point(_last(z), model.conv2)
-    comfy.ops.run_every_op()
-    with comfy.ops.CastBiasWeightContext(dec.conv1, x, offloadable=True) as (w, b):
-        x = spatial_conv(_last(x).squeeze(2), w[:, :, -1], b, group=16).unsqueeze(2)
+    x = _point(z, model.conv2)
+    if order(x, 384) == (16, 1):
+        comfy.ops.run_every_op()
+        with comfy.ops.CastBiasWeightContext(dec.conv1, x, offloadable=True) as (w, b):
+            x = spatial_conv(_last(x).squeeze(2), w[:, :, -1], b, group=16).unsqueeze(2)
+    else:
+        x = dec.conv1(x.contiguous())
     x = _layers(x, dec.middle)
     return _head(_layers(x, dec.upsamples), dec.head)

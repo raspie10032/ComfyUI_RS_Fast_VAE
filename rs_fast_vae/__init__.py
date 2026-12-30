@@ -1,39 +1,96 @@
-"""RS Fast VAE for ComfyUI."""
+"""RS Fast VAE for ComfyUI. Hardware-specific extensions are optional."""
 
 import logging
 import os
 
-__version__ = "0.1.0"
+from .providers import (
+    Offer,
+    register_mean2x2,
+    register_norm_silu,
+    register_normalizer,
+    register_residual_store,
+)
+from .providers import register as register_provider
+
+__all__ = [
+    "Offer",
+    "install",
+    "mode",
+    "register_provider",
+    "operator_scope",
+    "register_normalizer",
+    "register_norm_silu",
+    "register_mean2x2",
+    "register_residual_store",
+]
+
+__version__ = "0.1.1"
 
 
 def mode():
     return os.getenv("RS_FAST_VAE", "auto").strip().lower()
 
 
+def operator_scope(model):
+    """Opt in for one inference call on a plain PyTorch model, without ComfyUI."""
+    from .operators import operator_scope as scope
+
+    return scope(model)
+
+
 def install():
-    """Install once, only after checking the native ABI and CUDA dependencies."""
     log = logging.getLogger("rs_fast_vae")
-    if mode() not in {"auto", "single", "strict"}:
+    if mode() not in {"auto", "single", "portable", "strict"}:
         log.info("RS Fast VAE disabled by environment.")
         return False
     try:
-        import comfyui_version
-        import torch
+        from comfy import sd
 
-        if comfyui_version.__version__ != "0.49.3" or torch.__version__ != "2.14.0+cu130":
-            log.warning(
-                "RS Fast VAE inactive on ComfyUI %s / PyTorch %s. Using native VAE.",
-                comfyui_version.__version__,
-                torch.__version__,
-            )
-            return False
-        if not torch.cuda.is_available() or torch.version.hip:
-            log.info("RS Fast VAE requires CUDA. Using native VAE.")
-            return False
-        from cuda.bindings import driver  # noqa: F401
-
-        from . import integration
+        from . import portable
     except (ImportError, OSError) as exc:
         log.warning("RS Fast VAE inactive (%s). Using native VAE.", exc)
         return False
-    return integration.install()
+    if getattr(sd.VAE, "_rs_fast_vae_installed", False):
+        return True
+    if not portable.compatible(sd.VAE):
+        log.warning("RS Fast VAE inactive. Existing wrapper or incompatible VAE API.")
+        return False
+
+    # Keep a single entry point. A missing ABI or binary disables just this provider.
+    encode, decode = sd.VAE.encode, sd.VAE.decode
+    if not portable.install(sd.VAE):
+        return False
+    if mode() != "portable":
+        try:
+            import torch
+
+            if torch.cuda.is_available() and not torch.version.hip:
+                from cuda.bindings import driver  # noqa: F401
+
+                from .norm import mean2x2, move_planes, norm_silu, try_norm
+
+                register_normalizer("bf16-cuda", try_norm)
+                register_norm_silu("bf16-cuda", norm_silu)
+                register_mean2x2("bf16-cuda", mean2x2)
+                register_residual_store("bf16-cuda", move_planes)
+                from . import integration
+
+                integration.prepare(encode, decode)
+                from comfy import ops
+
+                from . import operators
+                from .point import narrow_output, project
+
+                conv3 = ops.disable_weight_init.Conv3d._conv_forward
+                if (
+                    conv3.__module__ == "comfy.ops"
+                    and not hasattr(conv3, "__wrapped__")
+                    and not getattr(ops, "NVIDIA_MEMORY_CONV_BUG_WORKAROUND", True)
+                    and torch.nn.Conv2d._conv_forward.__module__ == "torch.nn.modules.conv"
+                ):
+                    operators.register_point(
+                        project, narrow_output, torch.nn.Conv2d._conv_forward, conv3
+                    )
+        except Exception as exc:
+            log.info("RS Fast VAE optional Wan CUDA provider unavailable (%s).", exc)
+    return True

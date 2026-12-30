@@ -1,0 +1,200 @@
+[
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 17,
+    "w": 29,
+    "seed": 30802,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 16,
+    "w": 24,
+    "seed": 30803,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 40,
+    "w": 328,
+    "seed": 30804,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 40,
+    "w": 328,
+    "seed": 30805,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      5,
+      41
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 103,
+    "w": 193,
+    "seed": 30806,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 96,
+    "w": 192,
+    "seed": 30807,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      12,
+      24
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 408,
+    "w": 601,
+    "seed": 30808,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 408,
+    "w": 600,
+    "seed": 30809,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      51,
+      75
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 923,
+    "w": 1113,
+    "seed": 30810,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 920,
+    "w": 1112,
+    "seed": 30811,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      115,
+      139
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 168,
+    "w": 3000,
+    "seed": 30812,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 168,
+    "w": 3000,
+    "seed": 30813,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      21,
+      375
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 1032,
+    "w": 4096,
+    "seed": 30814,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 1032,
+    "w": 4096,
+    "seed": 30815,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      129,
+      512
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 1632,
+    "w": 2784,
+    "seed": 30816,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 1632,
+    "w": 2784,
+    "seed": 30817,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      204,
+      348
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 2017,
+    "w": 2163,
+    "seed": 30818,
+    "pixel_channels": 3
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 2016,
+    "w": 2160,
+    "seed": 30819,
+    "pixel_channels": 3,
+    "latent": [
+      16,
+      1,
+      252,
+      270
+    ]
+  }
+]

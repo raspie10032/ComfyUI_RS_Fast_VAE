@@ -1,0 +1,60 @@
+[
+  {
+    "model": "Anima/qwen_image_vae.safetensors",
+    "direction": "encode",
+    "h": 976,
+    "w": 1040,
+    "seed": 12867
+  },
+  {
+    "model": "Anima/qwen_image_vae.safetensors",
+    "direction": "decode",
+    "h": 976,
+    "w": 1040,
+    "seed": 12868,
+    "latent": [
+      16,
+      1,
+      122,
+      130
+    ]
+  },
+  {
+    "model": "flux2-vae.safetensors",
+    "direction": "encode",
+    "h": 976,
+    "w": 1040,
+    "seed": 12869
+  },
+  {
+    "model": "flux2-vae.safetensors",
+    "direction": "decode",
+    "h": 976,
+    "w": 1040,
+    "seed": 12870,
+    "latent": [
+      128,
+      61,
+      65
+    ]
+  },
+  {
+    "model": "ae.safetensors",
+    "direction": "encode",
+    "h": 976,
+    "w": 1040,
+    "seed": 12871
+  },
+  {
+    "model": "ae.safetensors",
+    "direction": "decode",
+    "h": 976,
+    "w": 1040,
+    "seed": 12872,
+    "latent": [
+      16,
+      122,
+      130
+    ]
+  }
+]

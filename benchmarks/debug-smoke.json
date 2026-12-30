@@ -1,0 +1,26 @@
+[
+  {
+    "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "last": false,
+    "elements": 9437184,
+    "bit_differences": 0
+  },
+  {
+    "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "last": true,
+    "elements": 3145728,
+    "bit_differences": 0
+  },
+  {
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "last": false,
+    "elements": 9437184,
+    "bit_differences": 0
+  },
+  {
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "last": true,
+    "elements": 3145728,
+    "bit_differences": 0
+  }
+]

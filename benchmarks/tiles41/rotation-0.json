@@ -1,0 +1,765 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "cases": [
+    {
+      "hw": [
+        171,
+        1040
+      ],
+      "channels": 96,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.21411199867725372,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.6387519836425781,
+        "diff": 0,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        171,
+        1040
+      ],
+      "channels": 96,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.21411199867725372,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.6385279893875122,
+        "diff": 0,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        171,
+        1040
+      ],
+      "channels": 96,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.43088001012802124,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.8171839714050293,
+        "diff": 1937,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        171,
+        1040
+      ],
+      "channels": 96,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.43088001012802124,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.809984028339386,
+        "diff": 1965,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        1040,
+        171
+      ],
+      "channels": 96,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.20582400262355804,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.6399999856948853,
+        "diff": 0,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        1040,
+        171
+      ],
+      "channels": 96,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.20582400262355804,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.6399999856948853,
+        "diff": 0,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        1040,
+        171
+      ],
+      "channels": 96,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.42080000042915344,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.8088319897651672,
+        "diff": 1936,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        1040,
+        171
+      ],
+      "channels": 96,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.42080000042915344,
+        "diff": null,
+        "values": 17072640
+      },
+      "rotate": {
+        "ms": 0.81004798412323,
+        "diff": 1970,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        61,
+        520
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.1013759970664978,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.26316800713539124,
+        "diff": 0,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        61,
+        520
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.1013759970664978,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.2572160065174103,
+        "diff": 0,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        61,
+        520
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.4403199851512909,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.6716799736022949,
+        "diff": 2308,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        61,
+        520
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.4403199851512909,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.6676480174064636,
+        "diff": 2391,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        520,
+        61
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.10320000350475311,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.26419198513031006,
+        "diff": 0,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        520,
+        61
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.10320000350475311,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.2579199969768524,
+        "diff": 0,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        520,
+        61
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.4955520033836365,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.596992015838623,
+        "diff": 2415,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        520,
+        61
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.4955520033836365,
+        "diff": null,
+        "values": 9135360
+      },
+      "rotate": {
+        "ms": 0.5908480286598206,
+        "diff": 2440,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        61,
+        130
+      ],
+      "channels": 576,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.077504001557827,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.130048006772995,
+        "diff": 0,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        61,
+        130
+      ],
+      "channels": 576,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.077504001557827,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.13100799918174744,
+        "diff": 0,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        61,
+        130
+      ],
+      "channels": 576,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.3635840117931366,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.4314559996128082,
+        "diff": 1535,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        61,
+        130
+      ],
+      "channels": 576,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.3635840117931366,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.43196800351142883,
+        "diff": 1667,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        130,
+        61
+      ],
+      "channels": 576,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.07577600330114365,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.13065600395202637,
+        "diff": 0,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        130,
+        61
+      ],
+      "channels": 576,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.07577600330114365,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.12969599664211273,
+        "diff": 0,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        130,
+        61
+      ],
+      "channels": 576,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.36454400420188904,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.430976003408432,
+        "diff": 1590,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        130,
+        61
+      ],
+      "channels": 576,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.36454400420188904,
+        "diff": null,
+        "values": 4567680
+      },
+      "rotate": {
+        "ms": 0.43212801218032837,
+        "diff": 1629,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        96,
+        768
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.3402239978313446,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 0.9011200070381165,
+        "diff": 0,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        96,
+        768
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.3402239978313446,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 0.8994879722595215,
+        "diff": 0,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        96,
+        768
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 1.0280959606170654,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 1.6128000020980835,
+        "diff": 3544,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        96,
+        768
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 1.0280959606170654,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 1.6198079586029053,
+        "diff": 3603,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        768,
+        96
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 0.342848002910614,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 0.898751974105835,
+        "diff": 0,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        768,
+        96
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 0.342848002910614,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 0.8970239758491516,
+        "diff": 0,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        768,
+        96
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 1.0618879795074463,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 1.6046080589294434,
+        "diff": 3574,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        768,
+        96
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 1.0618879795074463,
+        "diff": null,
+        "values": 21233664
+      },
+      "rotate": {
+        "ms": 1.6005120277404785,
+        "diff": 3644,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        488,
+        520
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 1.1519999504089355,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 3.2143359184265137,
+        "diff": 0,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        488,
+        520
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 1.1519999504089355,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 3.209280014038086,
+        "diff": 0,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        488,
+        520
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 3.5,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 5.549983978271484,
+        "diff": 12553,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        488,
+        520
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 3.5,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 5.467135906219482,
+        "diff": 12326,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        520,
+        488
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 1.143712043762207,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 3.21126389503479,
+        "diff": 0,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        520,
+        488
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 1.143712043762207,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 3.2040960788726807,
+        "diff": 0,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        520,
+        488
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": -1,
+      "regular": {
+        "ms": 3.41593599319458,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 5.4805121421813965,
+        "diff": 12701,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        520,
+        488
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "quarter_turn": 1,
+      "regular": {
+        "ms": 3.41593599319458,
+        "diff": null,
+        "values": 73082880
+      },
+      "rotate": {
+        "ms": 5.462687969207764,
+        "diff": 12483,
+        "values": 73082880
+      }
+    }
+  ]
+}

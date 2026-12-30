@@ -1,0 +1,54 @@
+[
+  {
+    "model": "qwen_image_2.1_vae_bf16.safetensors",
+    "direction": "decode",
+    "h": 1024,
+    "w": 2048,
+    "seed": 41100,
+    "pixel_channels": 4,
+    "latent": [
+      64,
+      64,
+      128
+    ]
+  },
+  {
+    "model": "qwen_image_2.1_vae_bf16.safetensors",
+    "direction": "decode",
+    "h": 2048,
+    "w": 1024,
+    "seed": 41101,
+    "pixel_channels": 4,
+    "latent": [
+      64,
+      128,
+      64
+    ]
+  },
+  {
+    "model": "qwen_image_2.1_vae_bf16.safetensors",
+    "direction": "decode",
+    "h": 2048,
+    "w": 1024,
+    "seed": 41102,
+    "pixel_channels": 4,
+    "latent": [
+      64,
+      128,
+      64
+    ]
+  },
+  {
+    "model": "qwen_image_2.1_vae_bf16.safetensors",
+    "direction": "decode",
+    "h": 1024,
+    "w": 2048,
+    "seed": 41103,
+    "pixel_channels": 4,
+    "latent": [
+      64,
+      64,
+      128
+    ]
+  }
+]

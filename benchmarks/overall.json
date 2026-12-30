@@ -1,0 +1,387 @@
+{
+  "goal": "Every individual node must take at most half the stock time and return identical bits. Native-only calls fail.",
+  "universal": "FAIL",
+  "measured": {
+    "pairs": 326,
+    "bit_matches": 326,
+    "hits": 140,
+    "native_only": 11,
+    "slower": 31,
+    "observed_minimum_x": 0.5870121697071568,
+    "observed_maximum_x": 9.608157195769774,
+    "minimum_node_x": 0.7935608073190147,
+    "maximum_node_x": 2.926045906180623
+  },
+  "by_mode": {
+    "auto": {
+      "pairs": 318,
+      "bit_matches": 318,
+      "hits": 140,
+      "native_only": 10,
+      "slower": 25,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.926045906180623
+    },
+    "portable": {
+      "pairs": 8,
+      "bit_matches": 8,
+      "hits": 0,
+      "native_only": 1,
+      "slower": 6,
+      "observed_minimum_x": 0.8840808913631527,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 0.8840808913631527,
+      "maximum_node_x": 1.2318284618502824
+    }
+  },
+  "by_suite": {
+    "chunked-all": {
+      "pairs": 2,
+      "bit_matches": 2,
+      "hits": 0,
+      "native_only": 1,
+      "slower": 0,
+      "observed_minimum_x": 1.2318284618502824,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 1.2318284618502824,
+      "maximum_node_x": 1.2318284618502824
+    },
+    "native-decode": {
+      "pairs": 16,
+      "bit_matches": 16,
+      "hits": 4,
+      "native_only": 0,
+      "slower": 0,
+      "observed_minimum_x": 1.4158448331916835,
+      "observed_maximum_x": 2.922745152356918,
+      "minimum_node_x": 1.4158448331916835,
+      "maximum_node_x": 2.922745152356918
+    },
+    "native-edge": {
+      "pairs": 40,
+      "bit_matches": 40,
+      "hits": 21,
+      "native_only": 0,
+      "slower": 0,
+      "observed_minimum_x": 1.4186823324274394,
+      "observed_maximum_x": 2.688503741018239,
+      "minimum_node_x": 1.4186823324274394,
+      "maximum_node_x": 2.688503741018239
+    },
+    "native-encode": {
+      "pairs": 96,
+      "bit_matches": 96,
+      "hits": 61,
+      "native_only": 0,
+      "slower": 0,
+      "observed_minimum_x": 1.568150136377547,
+      "observed_maximum_x": 2.3241958301777403,
+      "minimum_node_x": 1.568150136377547,
+      "maximum_node_x": 2.3241958301777403
+    },
+    "no-kernels-all": {
+      "pairs": 6,
+      "bit_matches": 6,
+      "hits": 0,
+      "native_only": 0,
+      "slower": 6,
+      "observed_minimum_x": 0.8840808913631527,
+      "observed_maximum_x": 0.9980316203598638,
+      "minimum_node_x": 0.8840808913631527,
+      "maximum_node_x": 0.9980316203598638
+    },
+    "operator-all": {
+      "pairs": 30,
+      "bit_matches": 30,
+      "hits": 6,
+      "native_only": 10,
+      "slower": 18,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 2.6686688799288314,
+      "minimum_node_x": 0.8527368914507257,
+      "maximum_node_x": 2.6686688799288314
+    },
+    "qwen21-all": {
+      "pairs": 24,
+      "bit_matches": 24,
+      "hits": 0,
+      "native_only": 0,
+      "slower": 0,
+      "observed_minimum_x": 1.146972894281588,
+      "observed_maximum_x": 1.5630700728335856,
+      "minimum_node_x": 1.146972894281588,
+      "maximum_node_x": 1.5630700728335856
+    },
+    "sizes-extreme": {
+      "pairs": 36,
+      "bit_matches": 36,
+      "hits": 12,
+      "native_only": 0,
+      "slower": 2,
+      "observed_minimum_x": 0.8484367077638351,
+      "observed_maximum_x": 2.3015209902746223,
+      "minimum_node_x": 0.8484367077638351,
+      "maximum_node_x": 2.3015209902746223
+    },
+    "sizes-mixed": {
+      "pairs": 76,
+      "bit_matches": 76,
+      "hits": 36,
+      "native_only": 0,
+      "slower": 5,
+      "observed_minimum_x": 0.7935608073190147,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "by_model": {
+    "Anima/qwen_image_vae.safetensors": {
+      "pairs": 94,
+      "bit_matches": 94,
+      "hits": 50,
+      "native_only": 0,
+      "slower": 2,
+      "observed_minimum_x": 0.9125969014733611,
+      "observed_maximum_x": 2.922745152356918,
+      "minimum_node_x": 0.9125969014733611,
+      "maximum_node_x": 2.922745152356918
+    },
+    "ae.safetensors": {
+      "pairs": 12,
+      "bit_matches": 12,
+      "hits": 0,
+      "native_only": 6,
+      "slower": 10,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 1.9878236797168471,
+      "minimum_node_x": 0.9683667918220008,
+      "maximum_node_x": 1.9878236797168471
+    },
+    "flux2-vae.safetensors": {
+      "pairs": 16,
+      "bit_matches": 16,
+      "hits": 1,
+      "native_only": 2,
+      "slower": 12,
+      "observed_minimum_x": 0.7935608073190147,
+      "observed_maximum_x": 2.378094085889481,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.378094085889481
+    },
+    "minimax_h3_image_vae_fp16.safetensors": {
+      "pairs": 2,
+      "bit_matches": 2,
+      "hits": 0,
+      "native_only": 1,
+      "slower": 0,
+      "observed_minimum_x": 1.2318284618502824,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 1.2318284618502824,
+      "maximum_node_x": 1.2318284618502824
+    },
+    "qwen_image_2.1_vae_bf16.safetensors": {
+      "pairs": 32,
+      "bit_matches": 32,
+      "hits": 0,
+      "native_only": 0,
+      "slower": 0,
+      "observed_minimum_x": 1.0348896700981556,
+      "observed_maximum_x": 1.799367121141408,
+      "minimum_node_x": 1.0348896700981556,
+      "maximum_node_x": 1.799367121141408
+    },
+    "wan_2.1_vae.safetensors": {
+      "pairs": 170,
+      "bit_matches": 170,
+      "hits": 89,
+      "native_only": 2,
+      "slower": 7,
+      "observed_minimum_x": 0.7974767393699834,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7974767393699834,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "by_device": {
+    "NVIDIA GeForce RTX 4070 Ti SUPER": {
+      "pairs": 158,
+      "bit_matches": 158,
+      "hits": 77,
+      "native_only": 3,
+      "slower": 11,
+      "observed_minimum_x": 0.7974767393699834,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 0.7974767393699834,
+      "maximum_node_x": 2.374015456540037
+    },
+    "NVIDIA GeForce RTX 5060 Ti": {
+      "pairs": 162,
+      "bit_matches": 162,
+      "hits": 63,
+      "native_only": 2,
+      "slower": 14,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.926045906180623
+    },
+    "cpu": {
+      "pairs": 6,
+      "bit_matches": 6,
+      "hits": 0,
+      "native_only": 6,
+      "slower": 6,
+      "observed_minimum_x": 0.8137532825975509,
+      "observed_maximum_x": 0.9689399838630414,
+      "minimum_node_x": null,
+      "maximum_node_x": null
+    }
+  },
+  "by_direction": {
+    "decode": {
+      "pairs": 159,
+      "bit_matches": 159,
+      "hits": 87,
+      "native_only": 4,
+      "slower": 17,
+      "observed_minimum_x": 0.7935608073190147,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.922745152356918
+    },
+    "encode": {
+      "pairs": 167,
+      "bit_matches": 167,
+      "hits": 53,
+      "native_only": 7,
+      "slower": 14,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.8484367077638351,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "by_selection": {
+    "io": {
+      "pairs": 4,
+      "bit_matches": 4,
+      "hits": 0,
+      "native_only": 0,
+      "slower": 3,
+      "observed_minimum_x": 0.9683667918220008,
+      "observed_maximum_x": 1.9878236797168471,
+      "minimum_node_x": 0.9683667918220008,
+      "maximum_node_x": 1.9878236797168471
+    },
+    "native": {
+      "pairs": 10,
+      "bit_matches": 10,
+      "hits": 0,
+      "native_only": 10,
+      "slower": 9,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 1.2950018049078655,
+      "minimum_node_x": null,
+      "maximum_node_x": null
+    },
+    "operators": {
+      "pairs": 52,
+      "bit_matches": 52,
+      "hits": 1,
+      "native_only": 1,
+      "slower": 14,
+      "observed_minimum_x": 0.7935608073190147,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.378094085889481
+    },
+    "wan-cuda": {
+      "pairs": 260,
+      "bit_matches": 260,
+      "hits": 139,
+      "native_only": 0,
+      "slower": 5,
+      "observed_minimum_x": 0.7974767393699834,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7974767393699834,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "by_path": {
+    "io": {
+      "pairs": 5,
+      "bit_matches": 5,
+      "hits": 0,
+      "native_only": 0,
+      "slower": 4,
+      "observed_minimum_x": 0.9683667918220008,
+      "observed_maximum_x": 1.9878236797168471,
+      "minimum_node_x": 0.9683667918220008,
+      "maximum_node_x": 1.9878236797168471
+    },
+    "native": {
+      "pairs": 11,
+      "bit_matches": 11,
+      "hits": 0,
+      "native_only": 11,
+      "slower": 9,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": null,
+      "maximum_node_x": null
+    },
+    "operators": {
+      "pairs": 50,
+      "bit_matches": 50,
+      "hits": 1,
+      "native_only": 0,
+      "slower": 13,
+      "observed_minimum_x": 0.7935608073190147,
+      "observed_maximum_x": 2.378094085889481,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.378094085889481
+    },
+    "wan-cuda": {
+      "pairs": 260,
+      "bit_matches": 260,
+      "hits": 139,
+      "native_only": 0,
+      "slower": 5,
+      "observed_minimum_x": 0.7974767393699834,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7974767393699834,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "by_process_start": {
+    "False": {
+      "pairs": 309,
+      "bit_matches": 309,
+      "hits": 134,
+      "native_only": 10,
+      "slower": 27,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 9.608157195769774,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.378094085889481
+    },
+    "True": {
+      "pairs": 17,
+      "bit_matches": 17,
+      "hits": 6,
+      "native_only": 1,
+      "slower": 4,
+      "observed_minimum_x": 0.8361657920136853,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.8484367077638351,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "missing": [
+    "Wan 8x8 encode failed in native SDPA (strideM) on both devices. No speed ratio.",
+    "Additional providers, GPU architectures, weights and inputs remain unverified."
+  ]
+}

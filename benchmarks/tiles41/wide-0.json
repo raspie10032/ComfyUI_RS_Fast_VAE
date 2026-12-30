@@ -1,0 +1,693 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "cases": [
+    {
+      "channels": 1024,
+      "n": 132,
+      "last": false,
+      "parts": 16,
+      "diff": 0,
+      "values": 135168
+    },
+    {
+      "channels": 1024,
+      "n": 132,
+      "last": true,
+      "parts": 16,
+      "diff": 0,
+      "values": 135168
+    },
+    {
+      "channels": 1024,
+      "n": 4096,
+      "last": false,
+      "parts": 16,
+      "diff": 0,
+      "values": 4194304
+    },
+    {
+      "channels": 1024,
+      "n": 4096,
+      "last": true,
+      "parts": 16,
+      "diff": 0,
+      "values": 4194304
+    },
+    {
+      "channels": 1024,
+      "n": 6880,
+      "last": false,
+      "parts": 15,
+      "diff": 0,
+      "values": 7045120
+    },
+    {
+      "channels": 1024,
+      "n": 6880,
+      "last": true,
+      "parts": 15,
+      "diff": 0,
+      "values": 7045120
+    },
+    {
+      "channels": 1024,
+      "n": 15860,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 16240640
+    },
+    {
+      "channels": 1024,
+      "n": 15860,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 16240640
+    },
+    {
+      "channels": 1024,
+      "n": 16384,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 16777216
+    },
+    {
+      "channels": 1024,
+      "n": 16384,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 16777216
+    },
+    {
+      "channels": 1024,
+      "n": 65536,
+      "last": false,
+      "parts": 2,
+      "diff": 0,
+      "values": 67108864
+    },
+    {
+      "channels": 1024,
+      "n": 65536,
+      "last": true,
+      "parts": 2,
+      "diff": 0,
+      "values": 67108864
+    },
+    {
+      "channels": 1152,
+      "n": 128,
+      "last": false,
+      "parts": 18,
+      "diff": 0,
+      "values": 147456
+    },
+    {
+      "channels": 1152,
+      "n": 128,
+      "last": true,
+      "parts": 18,
+      "diff": 0,
+      "values": 147456
+    },
+    {
+      "channels": 1152,
+      "n": 132,
+      "last": false,
+      "parts": 18,
+      "diff": 0,
+      "values": 152064
+    },
+    {
+      "channels": 1152,
+      "n": 132,
+      "last": true,
+      "parts": 18,
+      "diff": 0,
+      "values": 152064
+    },
+    {
+      "channels": 1152,
+      "n": 260,
+      "last": false,
+      "parts": 18,
+      "diff": 0,
+      "values": 299520
+    },
+    {
+      "channels": 1152,
+      "n": 260,
+      "last": true,
+      "parts": 18,
+      "diff": 0,
+      "values": 299520
+    },
+    {
+      "channels": 1152,
+      "n": 704,
+      "last": false,
+      "parts": 18,
+      "diff": 0,
+      "values": 811008
+    },
+    {
+      "channels": 1152,
+      "n": 704,
+      "last": true,
+      "parts": 18,
+      "diff": 0,
+      "values": 811008
+    },
+    {
+      "channels": 1152,
+      "n": 3072,
+      "last": false,
+      "parts": 18,
+      "diff": 0,
+      "values": 3538944
+    },
+    {
+      "channels": 1152,
+      "n": 3072,
+      "last": true,
+      "parts": 18,
+      "diff": 0,
+      "values": 3538944
+    },
+    {
+      "channels": 1152,
+      "n": 4096,
+      "last": false,
+      "parts": 18,
+      "diff": 0,
+      "values": 4718592
+    },
+    {
+      "channels": 1152,
+      "n": 4096,
+      "last": true,
+      "parts": 18,
+      "diff": 0,
+      "values": 4718592
+    },
+    {
+      "channels": 1152,
+      "n": 6880,
+      "last": false,
+      "parts": 15,
+      "diff": 0,
+      "values": 7925760
+    },
+    {
+      "channels": 1152,
+      "n": 6880,
+      "last": true,
+      "parts": 15,
+      "diff": 0,
+      "values": 7925760
+    },
+    {
+      "channels": 1152,
+      "n": 7680,
+      "last": false,
+      "parts": 14,
+      "diff": 0,
+      "values": 8847360
+    },
+    {
+      "channels": 1152,
+      "n": 7680,
+      "last": true,
+      "parts": 14,
+      "diff": 0,
+      "values": 8847360
+    },
+    {
+      "channels": 1152,
+      "n": 15860,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 18270720
+    },
+    {
+      "channels": 1152,
+      "n": 15860,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 18270720
+    },
+    {
+      "channels": 1152,
+      "n": 16896,
+      "last": false,
+      "parts": 6,
+      "diff": 0,
+      "values": 19464192
+    },
+    {
+      "channels": 1152,
+      "n": 16896,
+      "last": true,
+      "parts": 6,
+      "diff": 0,
+      "values": 19464192
+    },
+    {
+      "channels": 1152,
+      "n": 14336,
+      "last": false,
+      "parts": 8,
+      "diff": 0,
+      "values": 16515072
+    },
+    {
+      "channels": 1152,
+      "n": 14336,
+      "last": true,
+      "parts": 8,
+      "diff": 0,
+      "values": 16515072
+    },
+    {
+      "channels": 1152,
+      "n": 13824,
+      "last": false,
+      "parts": 8,
+      "diff": 0,
+      "values": 15925248
+    },
+    {
+      "channels": 1152,
+      "n": 13824,
+      "last": true,
+      "parts": 8,
+      "diff": 0,
+      "values": 15925248
+    },
+    {
+      "channels": 1152,
+      "n": 8448,
+      "last": false,
+      "parts": 12,
+      "diff": 0,
+      "values": 9732096
+    },
+    {
+      "channels": 1152,
+      "n": 8448,
+      "last": true,
+      "parts": 12,
+      "diff": 0,
+      "values": 9732096
+    },
+    {
+      "channels": 1152,
+      "n": 16384,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 18874368
+    },
+    {
+      "channels": 1152,
+      "n": 16384,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 18874368
+    },
+    {
+      "channels": 1152,
+      "n": 65536,
+      "last": false,
+      "parts": 2,
+      "diff": 0,
+      "values": 75497472
+    },
+    {
+      "channels": 1152,
+      "n": 65536,
+      "last": true,
+      "parts": 2,
+      "diff": 0,
+      "values": 75497472
+    },
+    {
+      "channels": 1152,
+      "n": 71680,
+      "last": false,
+      "parts": 2,
+      "diff": 0,
+      "values": 82575360
+    },
+    {
+      "channels": 1152,
+      "n": 71680,
+      "last": true,
+      "parts": 2,
+      "diff": 0,
+      "values": 82575360
+    },
+    {
+      "channels": 1152,
+      "n": 102400,
+      "last": false,
+      "parts": 1,
+      "diff": 0,
+      "values": 117964800
+    },
+    {
+      "channels": 1152,
+      "n": 102400,
+      "last": true,
+      "parts": 1,
+      "diff": 0,
+      "values": 117964800
+    },
+    {
+      "channels": 1152,
+      "n": 113320,
+      "last": false,
+      "parts": 1,
+      "diff": 0,
+      "values": 130544640
+    },
+    {
+      "channels": 1152,
+      "n": 113320,
+      "last": true,
+      "parts": 1,
+      "diff": 0,
+      "values": 130544640
+    },
+    {
+      "channels": 1152,
+      "n": 161280,
+      "last": false,
+      "parts": 1,
+      "diff": 0,
+      "values": 185794560
+    },
+    {
+      "channels": 1152,
+      "n": 161280,
+      "last": true,
+      "parts": 1,
+      "diff": 0,
+      "values": 185794560
+    },
+    {
+      "channels": 1408,
+      "n": 132,
+      "last": false,
+      "parts": 22,
+      "diff": 0,
+      "values": 185856
+    },
+    {
+      "channels": 1408,
+      "n": 132,
+      "last": true,
+      "parts": 22,
+      "diff": 0,
+      "values": 185856
+    },
+    {
+      "channels": 1408,
+      "n": 4096,
+      "last": false,
+      "parts": 22,
+      "diff": 0,
+      "values": 5767168
+    },
+    {
+      "channels": 1408,
+      "n": 4096,
+      "last": true,
+      "parts": 22,
+      "diff": 0,
+      "values": 5767168
+    },
+    {
+      "channels": 1408,
+      "n": 6880,
+      "last": false,
+      "parts": 15,
+      "diff": 0,
+      "values": 9687040
+    },
+    {
+      "channels": 1408,
+      "n": 6880,
+      "last": true,
+      "parts": 15,
+      "diff": 0,
+      "values": 9687040
+    },
+    {
+      "channels": 1408,
+      "n": 15860,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 22330880
+    },
+    {
+      "channels": 1408,
+      "n": 15860,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 22330880
+    },
+    {
+      "channels": 1408,
+      "n": 16384,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 23068672
+    },
+    {
+      "channels": 1408,
+      "n": 16384,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 23068672
+    },
+    {
+      "channels": 1408,
+      "n": 65536,
+      "last": false,
+      "parts": 2,
+      "diff": 0,
+      "values": 92274688
+    },
+    {
+      "channels": 1408,
+      "n": 65536,
+      "last": true,
+      "parts": 2,
+      "diff": 0,
+      "values": 92274688
+    },
+    {
+      "channels": 1536,
+      "n": 132,
+      "last": false,
+      "parts": 24,
+      "diff": 0,
+      "values": 202752
+    },
+    {
+      "channels": 1536,
+      "n": 132,
+      "last": true,
+      "parts": 24,
+      "diff": 0,
+      "values": 202752
+    },
+    {
+      "channels": 1536,
+      "n": 4096,
+      "last": false,
+      "parts": 24,
+      "diff": 0,
+      "values": 6291456
+    },
+    {
+      "channels": 1536,
+      "n": 4096,
+      "last": true,
+      "parts": 24,
+      "diff": 0,
+      "values": 6291456
+    },
+    {
+      "channels": 1536,
+      "n": 6880,
+      "last": false,
+      "parts": 15,
+      "diff": 0,
+      "values": 10567680
+    },
+    {
+      "channels": 1536,
+      "n": 6880,
+      "last": true,
+      "parts": 15,
+      "diff": 0,
+      "values": 10567680
+    },
+    {
+      "channels": 1536,
+      "n": 15860,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 24360960
+    },
+    {
+      "channels": 1536,
+      "n": 15860,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 24360960
+    },
+    {
+      "channels": 1536,
+      "n": 16384,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 25165824
+    },
+    {
+      "channels": 1536,
+      "n": 16384,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 25165824
+    },
+    {
+      "channels": 1536,
+      "n": 65536,
+      "last": false,
+      "parts": 2,
+      "diff": 0,
+      "values": 100663296
+    },
+    {
+      "channels": 1536,
+      "n": 65536,
+      "last": true,
+      "parts": 2,
+      "diff": 0,
+      "values": 100663296
+    },
+    {
+      "channels": 2048,
+      "n": 132,
+      "last": false,
+      "parts": 32,
+      "diff": 0,
+      "values": 270336
+    },
+    {
+      "channels": 2048,
+      "n": 132,
+      "last": true,
+      "parts": 32,
+      "diff": 0,
+      "values": 270336
+    },
+    {
+      "channels": 2048,
+      "n": 4096,
+      "last": false,
+      "parts": 25,
+      "diff": 0,
+      "values": 8388608
+    },
+    {
+      "channels": 2048,
+      "n": 4096,
+      "last": true,
+      "parts": 25,
+      "diff": 0,
+      "values": 8388608
+    },
+    {
+      "channels": 2048,
+      "n": 6880,
+      "last": false,
+      "parts": 15,
+      "diff": 0,
+      "values": 14090240
+    },
+    {
+      "channels": 2048,
+      "n": 6880,
+      "last": true,
+      "parts": 15,
+      "diff": 0,
+      "values": 14090240
+    },
+    {
+      "channels": 2048,
+      "n": 15860,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 32481280
+    },
+    {
+      "channels": 2048,
+      "n": 15860,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 32481280
+    },
+    {
+      "channels": 2048,
+      "n": 16384,
+      "last": false,
+      "parts": 7,
+      "diff": 0,
+      "values": 33554432
+    },
+    {
+      "channels": 2048,
+      "n": 16384,
+      "last": true,
+      "parts": 7,
+      "diff": 0,
+      "values": 33554432
+    },
+    {
+      "channels": 2048,
+      "n": 65536,
+      "last": false,
+      "parts": 2,
+      "diff": 0,
+      "values": 134217728
+    },
+    {
+      "channels": 2048,
+      "n": 65536,
+      "last": true,
+      "parts": 2,
+      "diff": 0,
+      "values": 134217728
+    }
+  ]
+}

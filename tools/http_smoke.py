@@ -1,3 +1,4 @@
+import ast
 import json
 import os
 import socket
@@ -9,6 +10,15 @@ import urllib.request
 from pathlib import Path
 
 root = Path.cwd()
+setting = os.getenv("RS_TEST_MODE", "auto")
+if setting not in ("auto", "portable", "strict"):
+    raise ValueError("RS_TEST_MODE must be auto, portable or strict")
+model = os.getenv("RS_TEST_MODEL", "Anima/qwen_image_vae.safetensors")
+width = int(os.getenv("RS_TEST_WIDTH", "1000"))
+height = int(os.getenv("RS_TEST_HEIGHT", "1000"))
+expected = os.getenv("RS_TEST_EXPECT", "single" if setting == "auto" else "portable")
+if expected not in ("single", "portable"):
+    raise ValueError("RS_TEST_EXPECT must be single or portable")
 if not __debug__:
     raise RuntimeError("Run the smoke test without -O")
 if any((root / f"queue-smoke.{ext}").exists() for ext in ("json", "log")):
@@ -45,6 +55,23 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
         "--database-url",
         "sqlite:///" + tmp + "/db.sqlite",
     ]
+    if os.getenv("RS_TEST_CHECKOUT") == "1":
+        # Validate the selected checkout in isolation before installing it.
+        custom = Path(tmp) / "custom_nodes"
+        custom.mkdir()
+        (custom / "ComfyUI_RS_Fast_VAE").symlink_to(
+            Path(__file__).resolve().parents[1], target_is_directory=True
+        )
+        (Path(tmp) / "models").symlink_to(
+            Path(os.environ["C"]) / "models", target_is_directory=True
+        )
+        args.extend(["--base-directory", tmp])
+    if os.environ.get("RS_EXTRA_VAE"):
+        config = Path(tmp) / "extra-vae.yaml"
+        config.write_text(
+            json.dumps({"local": {"vae": str(Path(os.environ["RS_EXTRA_VAE"]).resolve())}})
+        )
+        args.extend(["--extra-model-paths-config", str(config)])
     if os.getenv("RS_TEST_NATIVE_ALLOCATOR") == "1":
         args.append("--disable-cuda-malloc")
     for part in ["input", "output", "temp", "user"]:
@@ -57,7 +84,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
             cwd=os.environ["C"],
             stdout=f,
             stderr=subprocess.STDOUT,
-            env={**os.environ, "RS_FAST_VAE_LOG": "1", "RS_FAST_VAE": "auto"},
+            env={**os.environ, "RS_FAST_VAE_LOG": "1", "RS_FAST_VAE": setting},
         )
         try:
             for _ in range(180):
@@ -70,14 +97,13 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
                     time.sleep(0.25)
             else:
                 raise RuntimeError("server timed out")
-            model = "Anima/qwen_image_vae.safetensors"
             good = []
             for color in [0x808080, 0x587593]:
                 workflow = {
                     "1": dict(class_type="VAELoader", inputs={"vae_name": model}),
                     "2": dict(
                         class_type="EmptyImage",
-                        inputs={"width": 1000, "height": 1000, "batch_size": 1, "color": color},
+                        inputs={"width": width, "height": height, "batch_size": 1, "color": color},
                     ),
                     "3": dict(class_type="VAEEncode", inputs={"pixels": ["2", 0], "vae": ["1", 0]}),
                     "4": dict(
@@ -108,18 +134,29 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
                 pr.kill()
                 pr.wait()
     lines = [
-        line
+        line[line.index("RS Fast VAE") :]
         for line in (root / "queue-smoke.log").read_text().splitlines()
         if "RS Fast VAE encode " in line or "RS Fast VAE decode " in line
     ]
     print(lines)
-    assert [line[line.index("RS Fast VAE") :] for line in lines] == [
-        "RS Fast VAE encode {'single': 1}",
-        "RS Fast VAE decode {'single': 2}",
-    ] * 2, lines
+    assert len(lines) == 4, lines
+    for line, op in zip(lines, ["encode", "decode"] * 2, strict=True):
+        counters = ast.literal_eval(line.split("RS Fast VAE " + op + " ", 1)[1])
+        assert counters.get(expected) == 1 and not (
+            set(counters) & {"errors", "bypass", "oom", "mismatch"}
+        ), line
+        assert counters.get("checks", 0) == int(setting == "strict"), line
+        if expected == "portable":
+            assert any(
+                name not in ("checks", "portable", "omitted_weight_bytes") and count > 0
+                for name, count in counters.items()
+            ), line
+        if setting == "portable":
+            assert "norm_fused" not in counters, line
     (root / "queue-smoke.json").write_text(
         json.dumps(
             dict(
+                mode=setting,
                 workflow=workflow,
                 successful_colors=good,
                 device=env["devices"][0]["name"],

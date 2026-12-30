@@ -1,0 +1,697 @@
+{
+  "env": {
+    "scope": "ComfyUI.get_output_data+cleanup",
+    "commit": "a75193d3fb7218b5bc53d8be6f2542a6cbcc5def",
+    "comfy": "0.49.3",
+    "batch": 1,
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "allocator": "cudaMallocAsync",
+    "threads": 4,
+    "dynamic": true,
+    "torch": "2.14.0+cu130",
+    "cudnn": 92400,
+    "triton": "3.8.0",
+    "flags": [
+      "--disable-all-custom-nodes",
+      "--cache-none"
+    ],
+    "device_type": "cuda",
+    "hip": null,
+    "cuda": "13.0",
+    "cpu_flag": false,
+    "harness": "7e02285367da2486b484542f8455b51818c4e43f75d273ef79e18151f2c78505",
+    "weights": {
+      "wan_2.1_vae.safetensors": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+    }
+  },
+  "mode": "stock",
+  "implementation": {
+    "comfy.sd": "d7536198e4a774b8f1e8683e81052e8b55c4b9165ff55749c00b3207596394b4",
+    "comfy.ops": "dadb088382236a9755258439e51daf709887e3cc1ea6956f1680b29894c246aa",
+    "comfy.model_management": "c365695f924ca67765ab629d63ec7d3ef581b086ba7ee57aa02ea65b3fdf7302",
+    "comfy.ldm.wan.vae": "b18fdd6d95d9c7093fbc8f2c831dfb36322aa1951c2dd17d32733dac53d689e4",
+    "comfy.ldm.models.autoencoder": "24b5a9126539733ef15f36e0d723abde8a8fb3319184083970b385ab918404f0",
+    "comfy.ldm.modules.diffusionmodules.model": "8d91e0b5a37e9cf7fdab5eb9866f5abbb566aac666e2d28c273da92fc2353f26",
+    "nodes": "93159c34df49767b5d5fd284188118bbbc34ff554f818ea6653b4de77016e05b",
+    "execution": "7c834ee05ccda4fb48c4e2c13dddc9f07ca2d855b9e455515a587dbd5305a6b6"
+  },
+  "results": [
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 17,
+      "w": 29,
+      "seed": 30802,
+      "input_hash": "38975b4b0787c82b26f71a174f7c195d2614f0fcb9fa27fff789ef9cb8302cc1",
+      "output_hash": "2e4428070d870d9ca25979f816eca3bd78f9636c24000d6868ae924a9613e1be",
+      "output_shape": [
+        1,
+        16,
+        1,
+        2,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 290.189276,
+      "loader_ms": 56.773073,
+      "node_ms": 233.416203,
+      "peak_mib": 5.8033037185668945,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        17,
+        29,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 16,
+      "w": 24,
+      "seed": 30803,
+      "input_hash": "7f15b7b04df5e1ed9104982c9e3f85a05fb4d8c1d92699e91725dc248071aa10",
+      "output_hash": "4a0d8438bf257b092891538f77c9893b9c974743bb06ef829d7f9c60aa63cdcd",
+      "output_shape": [
+        1,
+        16,
+        24,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 131.487391,
+      "loader_ms": 72.53576699999999,
+      "node_ms": 58.951623999999995,
+      "peak_mib": 5.8058671951293945,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        2,
+        3
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        2,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 40,
+      "w": 328,
+      "seed": 30804,
+      "input_hash": "04a8402d101bc73618e72c677be8ae9e3b1e7768bb7b35d8728b69b111dcf1d3",
+      "output_hash": "7524e3bc390e48cce3d4e2746787f08a5fc18bf4169d934c8a6cac8813ae2dcb",
+      "output_shape": [
+        1,
+        16,
+        1,
+        5,
+        41
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 115.831578,
+      "loader_ms": 68.866781,
+      "node_ms": 46.964797,
+      "peak_mib": 12.463064193725586,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        40,
+        328,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 40,
+      "w": 328,
+      "seed": 30805,
+      "input_hash": "510510ee0a0a307f1de6e4b955964084a001f419b754cd25d6ad9b83deb863b9",
+      "output_hash": "75415f9ff0c41fb9786c3c96bc64b115fa3c239eb70d86dd005eea0cc99e9c92",
+      "output_shape": [
+        1,
+        40,
+        328,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 113.08298099999999,
+      "loader_ms": 76.803218,
+      "node_ms": 36.279762999999996,
+      "peak_mib": 16.154165267944336,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        5,
+        41
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        5,
+        41
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 103,
+      "w": 193,
+      "seed": 30806,
+      "input_hash": "25a1958f65b0eb9c336d4a1caceb6c7d9082bc352e74484f54b8e44dfaeee1ed",
+      "output_hash": "00b4c2f4ad9e218af241accc038ffe0b192230400ac51eca96611900cd4e2505",
+      "output_shape": [
+        1,
+        16,
+        1,
+        12,
+        24
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 107.099533,
+      "loader_ms": 79.470714,
+      "node_ms": 27.628819,
+      "peak_mib": 17.356740951538086,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        103,
+        193,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 96,
+      "w": 192,
+      "seed": 30807,
+      "input_hash": "41f6edb5c5be6b4cc6eccf905ab88b28906f462b2d848fb68223ffa11d82f680",
+      "output_hash": "d1768846bca0443f7200e4112debdd7c54cf3c426779d93fe39b2c6bdfab3227",
+      "output_shape": [
+        1,
+        96,
+        192,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 117.05126,
+      "loader_ms": 82.19521999999999,
+      "node_ms": 34.85604,
+      "peak_mib": 22.542287826538086,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        12,
+        24
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        12,
+        24
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 408,
+      "w": 601,
+      "seed": 30808,
+      "input_hash": "526477f806cf473c3ce4ad5159c8936959920b85e59f3884355e9e1aa01e90c1",
+      "output_hash": "f14134c88072d8260471d1360f96903444f5f24d9e25b3a061c939e02150b509",
+      "output_shape": [
+        1,
+        16,
+        1,
+        51,
+        75
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 122.34489099999999,
+      "loader_ms": 77.627226,
+      "node_ms": 44.717665,
+      "peak_mib": 225.8981227874756,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        408,
+        601,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 408,
+      "w": 600,
+      "seed": 30809,
+      "input_hash": "7dd9dd2c1b1e0475b8e9e53a1483c81bd51204493acf97b5210658106b48a962",
+      "output_hash": "1401234d70ce09a97c60ecd3f13e473fbf29c09ad0164146a76191a3328f5b66",
+      "output_shape": [
+        1,
+        408,
+        600,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 132.50483,
+      "loader_ms": 75.980569,
+      "node_ms": 56.524260999999996,
+      "peak_mib": 294.76866722106934,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        51,
+        75
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        51,
+        75
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 923,
+      "w": 1113,
+      "seed": 30810,
+      "input_hash": "6987f5b4794485cd1f19e38cd2ee44cfdab1da1f68f79590a8ecdcb86a64c114",
+      "output_hash": "ff2f8aa795802435bd056a871784120a44740ccfae1524d4ee8549a037fce5d8",
+      "output_shape": [
+        1,
+        16,
+        1,
+        115,
+        139
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 192.560575,
+      "loader_ms": 77.339433,
+      "node_ms": 115.221142,
+      "peak_mib": 942.8512477874756,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        923,
+        1113,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 920,
+      "w": 1112,
+      "seed": 30811,
+      "input_hash": "fc2c9de9389b7b65968ae648ade986418ce1f75f4894030101805de9f8a45ad3",
+      "output_hash": "1ab19b7c5c9e3c029c3b5cc671a26514188e30af7df8d26102a80996a697b052",
+      "output_shape": [
+        1,
+        920,
+        1112,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 240.467972,
+      "loader_ms": 75.838039,
+      "node_ms": 164.629933,
+      "peak_mib": 1230.6671047210693,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        115,
+        139
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        115,
+        139
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 168,
+      "w": 3000,
+      "seed": 30812,
+      "input_hash": "66774eabb8122a53afab4d65feacd9f9da4b393358afad5bd2701747c6379d0f",
+      "output_hash": "56ff64e5dc9fb456caab939c9058b8eeafde85734e61b89c9f7ae15a64d2c6d4",
+      "output_shape": [
+        1,
+        16,
+        1,
+        21,
+        375
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 139.65018,
+      "loader_ms": 75.727308,
+      "node_ms": 63.922872,
+      "peak_mib": 464.6859645843506,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        168,
+        3000,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 168,
+      "w": 3000,
+      "seed": 30813,
+      "input_hash": "f93c873eac022c6bf32ea2489ee076337ec2845576c79e5c6df648b23f720c56",
+      "output_hash": "c73e55e4b1c3c5a594a011e6fdff2a213abf333a2b700a13de62b60d38f6b8e6",
+      "output_shape": [
+        1,
+        168,
+        3000,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 166.539131,
+      "loader_ms": 77.49714399999999,
+      "node_ms": 89.04198699999999,
+      "peak_mib": 606.4782619476318,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        21,
+        375
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        21,
+        375
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1032,
+      "w": 4096,
+      "seed": 30814,
+      "input_hash": "ba01323bc3f74097f5a470389c1655335f6acecc0b9f79feec23b8815db98f64",
+      "output_hash": "10d3a8480240d7d223686d37596463fc8fbe75ee083d857a316601f2b94414de",
+      "output_shape": [
+        1,
+        16,
+        1,
+        129,
+        512
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 617.529723,
+      "loader_ms": 76.572526,
+      "node_ms": 540.957197,
+      "peak_mib": 3894.563772201538,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        1032,
+        4096,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1032,
+      "w": 4096,
+      "seed": 30815,
+      "input_hash": "822980be8d8b7efac2c1c4ddd53e50f569b8726a2b4ddc9ddfbc563bf1a9b104",
+      "output_hash": "c21c526f1b8341e186682fb763de48587481ad45368c9a59c70f0bb19c5d90f0",
+      "output_shape": [
+        1,
+        1032,
+        4096,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 809.861946,
+      "loader_ms": 97.052065,
+      "node_ms": 712.809881,
+      "peak_mib": 5083.782522201538,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        129,
+        512
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        129,
+        512
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 1632,
+      "w": 2784,
+      "seed": 30816,
+      "input_hash": "cd10c736b5f5bf2e73e8a9607068078c172fbb44aefffb6122541c58fe14dd6a",
+      "output_hash": "643a9daa71b92bcab62ba3b5d703c4dcd5976f6d0a97d20ed4a362abd948efae",
+      "output_shape": [
+        1,
+        16,
+        1,
+        204,
+        348
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 668.4130279999999,
+      "loader_ms": 75.494305,
+      "node_ms": 592.918723,
+      "peak_mib": 4186.061819076538,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        1632,
+        2784,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 1632,
+      "w": 2784,
+      "seed": 30817,
+      "input_hash": "2aa5976cec8352b8ca7b696890f2b02f896d85df7d690a04dade167320dddac5",
+      "output_hash": "fec2c83e3d6ec91bbc6b8a6f64c850bc607ccc07e6d3446e1319c9c827ca82d5",
+      "output_shape": [
+        1,
+        1632,
+        2784,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 855.123926,
+      "loader_ms": 75.25380299999999,
+      "node_ms": 779.8701229999999,
+      "peak_mib": 5464.299123764038,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        204,
+        348
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        204,
+        348
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "encode",
+      "h": 2017,
+      "w": 2163,
+      "seed": 30818,
+      "input_hash": "e29ec964b9ac23475990675d3cd7a91512277f965a740ebf66ce103066bba37b",
+      "output_hash": "cc0d53718f1dde618656849904eb9e8eaca450b00db7a21f48b84c67214bb99f",
+      "output_shape": [
+        1,
+        16,
+        1,
+        252,
+        270
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 636.74163,
+      "loader_ms": 73.724668,
+      "node_ms": 563.0169619999999,
+      "peak_mib": 4012.012014389038,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        2017,
+        2163,
+        3
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    },
+    {
+      "model": "wan_2.1_vae.safetensors",
+      "direction": "decode",
+      "h": 2016,
+      "w": 2160,
+      "seed": 30819,
+      "input_hash": "c8f23ad4d0f285339f3e7e72a7261aae2f3c1d9e2736e5aeeda801c7b3eccb36",
+      "output_hash": "baf91a46ac4fe832090ea3ee67d22dc99fa6d5a801c584c2af5dab639c4cd644",
+      "output_shape": [
+        1,
+        2016,
+        2160,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.bfloat16",
+      "stats": {},
+      "total_ms": 827.926512,
+      "loader_ms": 81.62770499999999,
+      "node_ms": 746.298807,
+      "peak_mib": 5237.097463607788,
+      "pixel_channels": 3,
+      "batch": 1,
+      "latent": [
+        16,
+        1,
+        252,
+        270
+      ],
+      "input_shape": [
+        1,
+        16,
+        1,
+        252,
+        270
+      ],
+      "architecture": "comfy.ldm.wan.vae.WanVAE",
+      "released": true
+    }
+  ]
+}

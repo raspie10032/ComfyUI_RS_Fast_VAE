@@ -1,0 +1,16 @@
+{
+  "goal": "Every VAE node >= 2x ComfyUI with identical output bits",
+  "scope": "Qwen Image 2.1 RGB / RGBA",
+  "universal": "FAIL",
+  "measured": {
+    "pairs": 24,
+    "bit_matches": 24,
+    "hits": 0,
+    "native_only": 0,
+    "slower": 0,
+    "observed_minimum_x": 1.2434376968822713,
+    "observed_maximum_x": 1.6341091256355114,
+    "minimum_node_x": 1.2434376968822713,
+    "maximum_node_x": 1.6341091256355114
+  }
+}

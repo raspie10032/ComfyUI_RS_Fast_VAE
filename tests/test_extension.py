@@ -56,7 +56,7 @@ class ExtensionTests(unittest.TestCase):
                 expected.add(metadata["file"])
             expected.update(f"sm{sm}-attention-{bits}.cubin" for bits in flags)
         self.assertEqual({p.name for p in KERNELS.glob("*.cubin")}, expected)
-        self.assertEqual(len(expected), 145)
+        self.assertEqual(len(expected), 158)
         self.assertTrue((KERNELS / "attention.cu").is_file())
         for name in expected:
             raw = (KERNELS / name).read_bytes()
@@ -69,5 +69,25 @@ class ExtensionTests(unittest.TestCase):
         manifest = json.loads(
             (ROOT / "benchmarks" / "queue" / "final-encode-single-0.json").read_text()
         )["package"]
+        receipt = json.loads((ROOT / "benchmarks" / "debug-paths.json").read_text())
+        self.assertEqual(len(receipt), 4)
+        for key, item in receipt.items():
+            self.assertEqual(manifest[key], item["measured"])
+            self.assertNotEqual(item["measured"], item["packaged"])
+        current = json.loads((ROOT / "benchmarks/fusion39/qwen21-0/single.json").read_text())[
+            "package"
+        ]
+        tiles = json.loads((ROOT / "benchmarks/tiles41/qwen21-0/single.json").read_text())[
+            "package"
+        ]
         for f in KERNELS.glob("*.cubin"):
-            self.assertEqual(hashlib.sha256(f.read_bytes()).hexdigest(), manifest["wan/" + f.name])
+            key = "wan/" + f.name
+            actual = hashlib.sha256(f.read_bytes()).hexdigest()
+            self.assertEqual(actual, tiles[key], key)
+            if key in {f"wan/sm120-{i:03d}.cubin" for i in range(79, 86)}:
+                continue
+            self.assertEqual(actual, current[key], key)
+            if key in ("wan/sm89-067.cubin", "wan/sm120-078.cubin"):
+                continue
+            expected = receipt[key]["packaged"] if key in receipt else manifest[key]
+            self.assertEqual(hashlib.sha256(f.read_bytes()).hexdigest(), expected, key)

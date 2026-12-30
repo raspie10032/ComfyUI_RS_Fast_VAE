@@ -1,67 +1,51 @@
-# RS Fast VAE for ComfyUI
+# RS Fast VAE 0.1.1
 
-[한국어](README.ko.md) · [Benchmark data and method](benchmarks/README.md) · [Source and build notes](tools/README.md)
+[한국어](README.ko.md) · [Installation ZIP and release notes](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.1.1) · [Measurements](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.1.1/benchmarks/memory42)
 
-An experimental accelerator for **single-image Wan 2.1 and Qwen Image VAEs**, including the Qwen Image VAE used by Anima. Install it as a ComfyUI extension and keep using the standard **VAE Encode** and **VAE Decode** nodes. There are no new nodes to wire up.
+RS Fast VAE accelerates ComfyUI’s built-in **VAE Encode** and **VAE Decode** for single images. Keep the same workflow and VAE weights. There is no extra node to connect. The extension installs in memory, leaves ComfyUI source files alone and does not reuse images, latents or weights across queues.
 
-**Check compatibility first.** Version 0.1.0 targets two tested GPU models and a specific ComfyUI/PyTorch build. Other configurations continue through ComfyUI. A successful import alone does not mean a particular call was accelerated.
+**0.1.1 adds Qwen Image 2.1 support** and removes the fixed list of image sizes. It streams rows between decoder layers, avoids a full-resolution temporary buffer and can skip a padding copy in the encoder. Small transfers use the compute stream with cudaMallocAsync to reduce peak memory across repeated jobs.
 
-## Results for this extension
+## Install or update
 
-All **152 of 152** measured output hashes matched the unmodified ComfyUI nodes. **138 of 152** calls reached at least 2× speed. The slowest pair measured 1.495×. **The goal of 2× on every call remains unmet.** Normal mode computes once and does not verify every input.
+Choose one installation method. Restart ComfyUI after installing or updating. Keep only one copy under `custom_nodes`.
 
-| GPU | Native node | ≥2× with matching bits | Minimum speedup | Peak allocated VRAM saved |
-|---|---|---:|---:|---:|
-| RTX 4070 Ti SUPER | Encode | 27/28 | 1.721× | 39.7% |
-| RTX 4070 Ti SUPER | Decode | 24/28 | 1.495× | 53.3% |
-| RTX 5060 Ti | Encode | 23/28 | 1.902× | 39.7% |
-| RTX 5060 Ti | Decode | 28/28 | 2.016× | 53.3% |
-
-The table covers 112 primary pairs. Another 36 of 40 pairs reached 2× while both GPUs were busy. Each call used a freshly loaded VAE, a synthetic input, and one standard node invocation. Timings include transfers and synchronization. Loader time is excluded. The stock runs were saved separately and matched by input, weights, core and runtime. Each pair represents a single observation. [Inspect all timings, including the misses.](benchmarks/queue.csv)
-
-## Compatibility
-
-| Component | Accelerated configuration |
-|---|---|
-| ComfyUI | 0.49.3, [a75193d](https://github.com/Comfy-Org/ComfyUI/commit/a75193d3fb7218b5bc53d8be6f2542a6cbcc5def), unmodified `comfy/sd.py` and `comfy/ldm/wan/vae.py`, dynamic VRAM |
-| Hardware | NVIDIA GeForce RTX 4070 Ti SUPER or RTX 5060 Ti. The guard checks the GPU name and compute capability. |
-| Runtime | Linux tested, PyTorch `2.14.0+cu130`, Triton `3.8.0`, cuDNN version code `92400`, CUDA Python bindings (tested with `cuda-bindings 13.3.1`) |
-| VAE | Native WanVAE with 16 latent channels, BF16, batch 1, one frame, default PyTorch VAE attention, CPU output |
-| Layout | RGB input for encode, single-frame 5D latent for decode. Default processing, no seamless tiling, custom layer hooks or VAE patches. |
-
-Validated **height × width** in pixels, in the order shown:
-
-```text
-768×768    768×1000    1000×1000   1000×1008
-1016×1016  1024×992    1024×1024   1152×896
-1440×1440  1760×1760   2040×2040   2048×2048
-```
-
-Other orientations and sizes, multi-frame video, tiled calls, other VAEs and text encoders have no accelerated kernels here. The checks use model structure. Only the two checkpoint hashes in the [reference file](tools/native_reference.json) were tested. Treat different weights as unverified.
-
-## Install
-
-Use the Python environment that runs ComfyUI. Check the table before installing. Avoid changing a working PyTorch stack just to try this experimental version.
+- **ComfyUI Manager** — Search for **RS Fast VAE** (`comfyui-rs-fast-vae`) once the [Registry listing](https://registry.comfy.org/nodes/comfyui-rs-fast-vae) is available.
+- **Manual installation** — Extract the [installation ZIP](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/download/v0.1.1/ComfyUI_RS_Fast_VAE-0.1.1.zip) into `ComfyUI/custom_nodes`. The resulting path should be `custom_nodes/ComfyUI_RS_Fast_VAE/__init__.py`. Move any old manual installation outside that directory first.
+- **Git** — Run the following from the ComfyUI directory. For an existing clone, use `git -C custom_nodes/ComfyUI_RS_Fast_VAE pull --ff-only` instead.
 
 ```bash
-cd /path/to/ComfyUI
 git clone https://github.com/raspie10032/ComfyUI_RS_Fast_VAE.git custom_nodes/ComfyUI_RS_Fast_VAE
 ```
 
-Restart ComfyUI. A compatible installation logs `RS Fast VAE installed in memory`. Set `RS_FAST_VAE_LOG=1` before starting ComfyUI to see actual dispatch. A rising `single` counter on the VAE means the optimized path returned an output. `bypass` or `errors` indicate fallback. Unmatched calls can also go directly to the stock method without a counter. The extension never edits core files. If a previous RS Codec Boost core patch is present, restore those two files to their original version first, preserving unrelated edits.
+Use the existing ComfyUI Python environment (Python 3.11+). No model weights or replacement PyTorch packages are installed. If an older RS Codec Boost core patch is present, revert only that patch first.
 
-| Setting | Behavior |
+## Check which route ran
+
+Look for `RS Fast VAE installed in memory` in the startup log. Set environment variables before starting ComfyUI.
+
+| Setting | Effect |
 |---|---|
-| `RS_FAST_VAE=auto` (default) | One accelerated pass for eligible calls. `single` is an alias. |
-| `RS_FAST_VAE=strict` | Compute both paths at the model boundary, compare bits and always return the native model result. This uses extra time and memory. |
-| `RS_FAST_VAE=off` | Skip hook installation at startup. |
+| `RS_FAST_VAE_LOG=1` | Show the route and counters for each call. `operators`, `io` and `wan-cuda` are optimization paths. `native` or `bypass` uses ComfyUI’s original call. |
+| `RS_FAST_VAE=auto` | Default. Estimate costs from the current input and available operations. No calibration run. |
+| `RS_FAST_VAE=strict` | For eligible calls that select an optimization, compare the result with the original call and return the original output. This costs extra time and memory. |
+| `RS_FAST_VAE=portable` | Request the common PyTorch path without the optional Wan CUDA provider. |
+| `RS_FAST_VAE=off` | Disable the extension at startup. |
 
-To uninstall, move the extension directory outside `custom_nodes` and restart ComfyUI. No model files are bundled or downloaded. No additional background service is required.
+A route selection is an estimate. Timing varies by GPU, image size, runtime and load. For a clean baseline, disable the extension and restart. To uninstall, use Manager or move the extension out of `custom_nodes` and restart.
 
-## What changes
+## Scope
 
-The extension wraps ComfyUI's VAE constructor, image encode/decode methods and WanVAE dtype transfer in memory. It skips redundant placeholder conversion when the weights will be replaced, reduces single-frame convolution work, fuses parts of the spatial path and shortens buffer lifetimes. Precompiled CUDA kernels ship with their [sources](rs_fast_vae/wan) and [build tools](tools). GPU program handles and manifests can persist. The extension keeps no input, output, model weight or prior verification cache across calls.
+- Single-image inference, batch 1. The router checks operations, shape, model state and runtime capabilities. Native cropping, layout restrictions and safe index limits still apply. Multi-frame video, SD 1.5 and SDXL four-channel VAEs, training and text encoding are outside the target.
+- Portable paths can operate without Triton. The optional kernels have narrower requirements. Wan 2.1 and the Qwen Image VAE often used with Anima can select the specialized 16-channel route. The 64-channel Qwen Image 2.1 VAE uses the operator path. The extension may leave some optimizations inactive if another wrapper is present.
+- Tested on Linux, [ComfyUI 0.49.3](https://github.com/Comfy-Org/ComfyUI/commit/a75193d3fb7218b5bc53d8be6f2542a6cbcc5def), PyTorch `2.14.0+cu130`, cuDNN `92400`, Triton `3.8.0`, CUDA Python bindings and BF16 on RTX 4070 Ti SUPER and RTX 5060 Ti. Some kernels require these exact library versions and SM 89 or SM 120. Other environments may get only partial acceleration or retain the native path. Speed and bitwise equality are not guaranteed on untested inputs.
 
-## License
+## Results against native ComfyUI
 
-GPL-3.0-only. See [LICENSE](LICENSE) and [attributions](THIRD_PARTY_NOTICES.md).
+The [dev42 dataset](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/memory42/comparison.csv) covers Qwen Image 2.1 at 1024×1024, 1040×976, 1440×1440 and 2048×2048 on both GPUs. Each trial loaded a fresh VAE and ran one native node with a synthetic input. Ratios use **native node time divided by accelerated node time**. Loader time and forced unload are excluded. The release adds compatibility checks for two PyTorch APIs and changes the version label. These numbers come from the archived build.
+
+- **24/24** outputs matched byte for byte. Median **1.459×**, range **1.287–1.631×**. None reached 2×. All eight extra irregular inputs matched, but the first 1219×737 encode was slower on both GPUs.
+- In a [separate memory study](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/memory42/vram.csv) on the RTX 5060 Ti at 2048×2048, sampled peak process memory for repeated decode fell from **6,028 to 2,740 MiB** (54.5%). Repeated RGB and RGBA encode fell from **4,076 to 3,540 MiB** (13.2%). Sampling at roughly 70 ms can miss short peaks.
+- The older dev38 study recorded regressions relative to 0.1.0 on some [Wan and Anima cases](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/previous-152.csv). That full matrix was not repeated for this release. The release package passed two Anima workflow checks and two Qwen Image 2.1 strict-mode checks.
+
+[Build and verification](tools/README.md) · [Source and full benchmark archive](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.1.1) · [GPL-3.0-only](LICENSE) · [Acknowledgments](THIRD_PARTY_NOTICES.md)

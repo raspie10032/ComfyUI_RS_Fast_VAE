@@ -1,0 +1,77 @@
+{
+  "goal": "ComfyUI VAE node >= 2x for each case and bit match",
+  "verdict": "FAIL",
+  "registered": {
+    "pairs": 24,
+    "bit_matches": 24,
+    "hits": 0,
+    "native_only": 0,
+    "slower": 3,
+    "observed_minimum_x": 0.7365551061880781,
+    "observed_maximum_x": 1.6191986083267151,
+    "minimum_node_x": 0.7365551061880781,
+    "maximum_node_x": 1.6191986083267151
+  },
+  "diagnostics": {
+    "wide": {
+      "cases": 172,
+      "differences": 0,
+      "values": 5490677760
+    },
+    "kernel": {
+      "cases": 43,
+      "differences": 0,
+      "values": 670309632
+    },
+    "transpose_1x1": {
+      "cases": 20,
+      "matches": 20,
+      "mismatched_values": 0,
+      "faster": 0,
+      "median_time_ratio": 1.7936238281781622
+    },
+    "transpose_3x3": {
+      "cases": 20,
+      "matches": 0,
+      "mismatched_values": 61844,
+      "faster": 1,
+      "median_time_ratio": 1.2327553831782714
+    },
+    "rotate_1x1": {
+      "cases": 20,
+      "matches": 20,
+      "mismatched_values": 0,
+      "faster": 0,
+      "median_time_ratio": 2.632620439262502
+    },
+    "rotate_3x3": {
+      "cases": 20,
+      "matches": 0,
+      "mismatched_values": 88211,
+      "faster": 0,
+      "median_time_ratio": 1.5437374341752235
+    },
+    "node_rotation": {
+      "seed": 41103,
+      "counterclockwise_differences": 8356047,
+      "clockwise_differences": 8355186,
+      "rgba_values": 8388608
+    },
+    "tile_order": {
+      "cases": 14,
+      "differences": 0
+    }
+  },
+  "extra": {
+    "matches": 8,
+    "pairs": 8
+  },
+  "rectangles": {
+    "matches": 12,
+    "pairs": 12
+  },
+  "repeats": {
+    "matches": 16,
+    "pairs": 16
+  }
+}

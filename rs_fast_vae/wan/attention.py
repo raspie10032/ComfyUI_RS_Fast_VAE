@@ -85,6 +85,23 @@ def _launch(q, k, v, fn, *, direct=False):
     return y
 
 
+def _efficient_selected(q, k, v):
+    """Use the native SDPA dispatcher's decision, without executing attention."""
+    try:
+        import comfy.ops as ops
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        # ComfyUI's pytorch_attention creates contiguous [1, 1, HW, C].
+        # _fused_sdp_choice reads only shape/stride/device/dtype. Describe those
+        # layouts over the actual storage without copying three projection planes.
+        n = q.shape[-2] * q.shape[-1]
+        args = [a.as_strided((1, 1, n, 384), (n * 384, n * 384, 384, 1)) for a in (q, k, v)]
+        with sdpa_kernel(ops.SDPA_BACKEND_PRIORITY, set_priority=True):
+            return torch._fused_sdp_choice(*args) == int(SDPBackend.EFFICIENT_ATTENTION)
+    except (ImportError, AttributeError, TypeError, ValueError, RuntimeError):
+        return False
+
+
 def attention(q, k, v, original):
     from comfy.ldm.modules.diffusionmodules.model import pytorch_attention
 
@@ -96,7 +113,11 @@ def attention(q, k, v, original):
         or q.dtype != torch.bfloat16
         or any(t.shape != q.shape or t.device != q.device or t.dtype != q.dtype for t in (k, v))
         or not torch.backends.cuda.mem_efficient_sdp_enabled()
-        or not 8192 <= q.size(2) * q.size(3) <= 65536
+        # Native SDPA is cheaper on short sequences. All kernel addressing
+        # uses signed 32-bit offsets, including the rounded-up packing tile.
+        or q.size(2) * q.size(3) < 8192
+        or (q.size(2) * q.size(3) + 127) // 128 * 128 * 1152 >= 2**31
+        or not _efficient_selected(q, k, v)
     ):
         return original(q, k, v)
     major, minor = torch.cuda.get_device_capability(q.device)

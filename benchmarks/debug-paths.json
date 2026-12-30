@@ -1,0 +1,22 @@
+{
+  "wan/sm120-076.cubin": {
+    "changed_debug_bytes": 182,
+    "measured": "2b8336f7a0799c65359ec646bd5b290e0c2cd4834e1217efc6b3569f11ccb5fb",
+    "packaged": "55a64bb852e237c237aba365d79a4226629b83a404e16120308434435e5e83db"
+  },
+  "wan/sm120-077.cubin": {
+    "changed_debug_bytes": 182,
+    "measured": "98a2bafd03279111f1c27e204d486fe3163d4ff557911b39076171acb5686ec2",
+    "packaged": "f6de6933442d60bcbf744b29fad0c2c044c5b292c652c52c36434b6900a714e2"
+  },
+  "wan/sm89-065.cubin": {
+    "changed_debug_bytes": 91,
+    "measured": "f70dd94b415078db51d177ae82aabd9494577682676c20d5289df665770f716a",
+    "packaged": "5e429ea347de608aeb62c00629953ca3d4fe5e6616fd4786573fe0903ed7c016"
+  },
+  "wan/sm89-066.cubin": {
+    "changed_debug_bytes": 91,
+    "measured": "c8e38714b1a1685e3a652395f09363edfbc93b5e666fc862a2aea4a62e5ef6c5",
+    "packaged": "5f2837478bd8d721c7f137e06c42436bc17c70db09de20cbfee267bc9f3ede5d"
+  }
+}

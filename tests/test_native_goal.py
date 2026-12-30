@@ -11,6 +11,7 @@ spec.loader.exec_module(goal)
 
 class Goal(unittest.TestCase):
     def setUp(self):
+        self.enterContext(goal.historical_dev38())
         self.case = goal.plan("encode")[0]
         self.a, self.b = [
             json.loads((goal.BASE / "queue" / name).read_text())["results"][0]
@@ -41,6 +42,15 @@ class Goal(unittest.TestCase):
         ):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 goal.pair(self.a, dict(self.b, **{key: value}), self.case)
+
+    def test_debug_receipt_requires_exact_hashes(self):
+        current = goal.package_hashes()
+        old = json.loads((goal.BASE / "queue/final-encode-single-0.json").read_text())["package"]
+        self.assertEqual(goal.packaged_hashes(old), current)
+        self.assertEqual(goal.packaged_hashes(current), current)
+        for key in ("wan/sm89-065.cubin", "wan/sm120-077.cubin", "operators.py"):
+            self.assertNotEqual(goal.packaged_hashes({**old, key: "a" * 64}), current)
+            self.assertNotEqual(goal.packaged_hashes({**current, key: "b" * 64}), current)
 
     def test_mismatch_is_failure(self):
         self.b["output_hash"] = "0" * 64

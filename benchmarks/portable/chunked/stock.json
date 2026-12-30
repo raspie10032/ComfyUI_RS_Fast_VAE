@@ -1,0 +1,112 @@
+{
+  "env": {
+    "scope": "ComfyUI.get_output_data+cleanup",
+    "commit": "a75193d3fb7218b5bc53d8be6f2542a6cbcc5def",
+    "comfy": "0.49.3",
+    "batch": 1,
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "allocator": "cudaMallocAsync",
+    "threads": 4,
+    "dynamic": true,
+    "torch": "2.14.0+cu130",
+    "cudnn": 92400,
+    "triton": "3.8.0",
+    "flags": [
+      "--disable-all-custom-nodes",
+      "--cache-none"
+    ],
+    "device_type": "cuda",
+    "hip": null,
+    "cuda": "13.0",
+    "cpu_flag": false,
+    "harness": "8835da4a011ca89e8834724e66d69e41966ee8fc28bd583c4bd66aac08370199",
+    "weights": {
+      "minimax_h3_image_vae_fp16.safetensors": "d80e9c2e5cfc9844869961ff5a58c9a9e52182df6bfb30b26018dd7f348721af"
+    }
+  },
+  "mode": "stock",
+  "implementation": {
+    "comfy.sd": "d7536198e4a774b8f1e8683e81052e8b55c4b9165ff55749c00b3207596394b4",
+    "comfy.ops": "dadb088382236a9755258439e51daf709887e3cc1ea6956f1680b29894c246aa",
+    "comfy.model_management": "c365695f924ca67765ab629d63ec7d3ef581b086ba7ee57aa02ea65b3fdf7302",
+    "comfy.ldm.wan.vae": "b18fdd6d95d9c7093fbc8f2c831dfb36322aa1951c2dd17d32733dac53d689e4",
+    "comfy.ldm.models.autoencoder": "24b5a9126539733ef15f36e0d723abde8a8fb3319184083970b385ab918404f0",
+    "comfy.ldm.modules.diffusionmodules.model": "8d91e0b5a37e9cf7fdab5eb9866f5abbb566aac666e2d28c273da92fc2353f26",
+    "nodes": "93159c34df49767b5d5fd284188118bbbc34ff554f818ea6653b4de77016e05b",
+    "execution": "7c834ee05ccda4fb48c4e2c13dddc9f07ca2d855b9e455515a587dbd5305a6b6",
+    "comfy.ldm.minimax.vae": "fd32db0e1fd277fac561c6232323afc53957ed6eb48cc50eca18730a0a6bb0d1"
+  },
+  "results": [
+    {
+      "model": "minimax_h3_image_vae_fp16.safetensors",
+      "direction": "encode",
+      "h": 832,
+      "w": 1216,
+      "seed": 21133,
+      "input_hash": "bf0d403ece363f2c393f3faea3ee093d6970945871cca304194e2c6390261754",
+      "output_hash": "7f1a64a3b01cf055d23fd52a177ea5f04d192075f99a48c48a7b59fdcd9b4983",
+      "output_shape": [
+        1,
+        24,
+        1,
+        52,
+        76
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.float16",
+      "stats": {},
+      "total_ms": 1320.681112,
+      "loader_ms": 60.157858999999995,
+      "node_ms": 1260.5232529999998,
+      "peak_mib": 71.1117057800293,
+      "batch": 1,
+      "latent": null,
+      "input_shape": [
+        1,
+        832,
+        1216,
+        3
+      ],
+      "architecture": "comfy.ldm.minimax.vae.MiniMaxH3ImageVAE",
+      "released": true
+    },
+    {
+      "model": "minimax_h3_image_vae_fp16.safetensors",
+      "direction": "decode",
+      "h": 832,
+      "w": 1216,
+      "seed": 21134,
+      "input_hash": "9613aac11d37d3449cddd587f7999cefc48e67df0b858d3239f5f9df97288a60",
+      "output_hash": "805c2ced06eaf598cd76d42d52f786559081f187bbcb4f33cfbc5a64bc732fbb",
+      "output_shape": [
+        1,
+        832,
+        1216,
+        3
+      ],
+      "output_dtype": "torch.float32",
+      "dtype": "torch.float16",
+      "stats": {},
+      "total_ms": 2126.4323799999997,
+      "loader_ms": 76.074694,
+      "node_ms": 2050.357686,
+      "peak_mib": 47.82279586791992,
+      "batch": 1,
+      "latent": [
+        24,
+        1,
+        52,
+        76
+      ],
+      "input_shape": [
+        1,
+        24,
+        1,
+        52,
+        76
+      ],
+      "architecture": "comfy.ldm.minimax.vae.MiniMaxH3ImageVAE",
+      "released": true
+    }
+  ]
+}

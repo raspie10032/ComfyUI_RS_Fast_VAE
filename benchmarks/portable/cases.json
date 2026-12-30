@@ -1,0 +1,118 @@
+[
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 832,
+    "w": 1216,
+    "seed": 11259
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 832,
+    "w": 1216,
+    "seed": 11260,
+    "latent": [
+      16,
+      1,
+      104,
+      152
+    ]
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "encode",
+    "h": 1216,
+    "w": 832,
+    "seed": 11643
+  },
+  {
+    "model": "wan_2.1_vae.safetensors",
+    "direction": "decode",
+    "h": 1216,
+    "w": 832,
+    "seed": 11644,
+    "latent": [
+      16,
+      1,
+      152,
+      104
+    ]
+  },
+  {
+    "model": "flux2-vae.safetensors",
+    "direction": "encode",
+    "h": 832,
+    "w": 1216,
+    "seed": 11269
+  },
+  {
+    "model": "flux2-vae.safetensors",
+    "direction": "decode",
+    "h": 832,
+    "w": 1216,
+    "seed": 11270,
+    "latent": [
+      128,
+      52,
+      76
+    ]
+  },
+  {
+    "model": "flux2-vae.safetensors",
+    "direction": "encode",
+    "h": 1216,
+    "w": 832,
+    "seed": 11653
+  },
+  {
+    "model": "flux2-vae.safetensors",
+    "direction": "decode",
+    "h": 1216,
+    "w": 832,
+    "seed": 11654,
+    "latent": [
+      128,
+      76,
+      52
+    ]
+  },
+  {
+    "model": "ae.safetensors",
+    "direction": "encode",
+    "h": 832,
+    "w": 1216,
+    "seed": 11279
+  },
+  {
+    "model": "ae.safetensors",
+    "direction": "decode",
+    "h": 832,
+    "w": 1216,
+    "seed": 11280,
+    "latent": [
+      16,
+      104,
+      152
+    ]
+  },
+  {
+    "model": "ae.safetensors",
+    "direction": "encode",
+    "h": 1216,
+    "w": 832,
+    "seed": 11663
+  },
+  {
+    "model": "ae.safetensors",
+    "direction": "decode",
+    "h": 1216,
+    "w": 832,
+    "seed": 11664,
+    "latent": [
+      16,
+      152,
+      104
+    ]
+  }
+]

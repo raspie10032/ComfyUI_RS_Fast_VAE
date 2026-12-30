@@ -1,0 +1,17 @@
+series,index,seed,bit_match,node_ms
+diagnostic,0,150018,True,423.68560199999996
+diagnostic,1,150019,True,2561.820688
+diagnostic,2,150020,True,567.6678969999999
+diagnostic,3,150021,True,561.235775
+diagnostic,4,150018,True,269.12152499999996
+diagnostic,5,150019,True,2189.085532
+diagnostic,6,150020,True,579.763955
+diagnostic,7,150021,True,556.598019
+monitored,0,150018,True,415.298201
+monitored,1,150019,True,2561.0737209999998
+monitored,2,150020,True,565.027792
+monitored,3,150021,True,553.077675
+monitored,4,150018,True,274.294625
+monitored,5,150019,True,3115.401418
+monitored,6,150020,True,1101.3771629999999
+monitored,7,150021,True,1057.266662

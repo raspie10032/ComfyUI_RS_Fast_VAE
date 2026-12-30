@@ -454,5 +454,65 @@
     "name": "_value",
     "shared": 0,
     "threads": 128
+  },
+  "[\"conv_up\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",288],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",64]],{\"enable_fp_fusion\":false,\"num_stages\":3,\"num_warps\":4}]": {
+    "file": "sm120-084.cubin",
+    "name": "conv_up",
+    "shared": 32768,
+    "threads": 128
+  },
+  "[\"conv_up\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",576],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",64]],{\"enable_fp_fusion\":false,\"num_stages\":3,\"num_warps\":4}]": {
+    "file": "sm120-085.cubin",
+    "name": "conv_up",
+    "shared": 32768,
+    "threads": 128
+  },
+  "[\"interleaved\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",1152],[\"constexpr\",576],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",3]],{\"enable_fp_fusion\":false,\"num_stages\":3,\"num_warps\":4}]": {
+    "file": "sm120-083.cubin",
+    "name": "interleaved",
+    "shared": 32768,
+    "threads": 128
+  },
+  "[\"interleaved\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",576],[\"constexpr\",288],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",3]],{\"enable_fp_fusion\":false,\"num_stages\":3,\"num_warps\":4}]": {
+    "file": "sm120-080.cubin",
+    "name": "interleaved",
+    "shared": 32768,
+    "threads": 128
+  },
+  "[\"interleaved\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",576],[\"constexpr\",576],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",2]],{\"enable_fp_fusion\":false,\"num_stages\":3,\"num_warps\":4}]": {
+    "file": "sm120-081.cubin",
+    "name": "interleaved",
+    "shared": 32768,
+    "threads": 128
+  },
+  "[\"interleaved\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",576],[\"constexpr\",576],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",64],[\"constexpr\",3]],{\"enable_fp_fusion\":false,\"num_stages\":3,\"num_warps\":4}]": {
+    "file": "sm120-082.cubin",
+    "name": "interleaved",
+    "shared": 32768,
+    "threads": 128
+  },
+  "[\"project_channels\",[\"*bf16\",\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",\"i32\",\"i32\",\"i32\",[\"constexpr\",false],[\"constexpr\",128],[\"constexpr\",64],[\"constexpr\",32]],{\"enable_fp_fusion\":false,\"num_warps\":4}]": {
+    "file": "sm120-076.cubin",
+    "name": "project_channels",
+    "shared": 12288,
+    "threads": 128
+  },
+  "[\"project_channels\",[\"*bf16\",\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",\"i32\",\"i32\",\"i32\",[\"constexpr\",true],[\"constexpr\",128],[\"constexpr\",64],[\"constexpr\",32]],{\"enable_fp_fusion\":false,\"num_warps\":4}]": {
+    "file": "sm120-077.cubin",
+    "name": "project_channels",
+    "shared": 12288,
+    "threads": 128
+  },
+  "[\"project_store\",[\"*bf16\",\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",\"i32\",\"i32\",\"i32\",\"*bf16\",\"*bf16\",\"i32\",[\"constexpr\",128],[\"constexpr\",64],[\"constexpr\",32]],{\"enable_fp_fusion\":false,\"num_warps\":4}]": {
+    "file": "sm120-078.cubin",
+    "name": "project_store",
+    "shared": 16384,
+    "threads": 128
+  },
+  "[\"split_conv\",[\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",[\"constexpr\",288],[\"constexpr\",288],[\"constexpr\",64],[\"constexpr\",64]],{\"enable_fp_fusion\":false,\"num_stages\":1,\"num_warps\":4}]": {
+    "file": "sm120-079.cubin",
+    "name": "split_conv",
+    "shared": 16384,
+    "threads": 128
   }
 }

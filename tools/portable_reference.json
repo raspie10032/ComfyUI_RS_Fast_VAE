@@ -1,0 +1,45 @@
+{
+  "weights": {
+    "wan_2.1_vae.safetensors": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+    "flux2-vae.safetensors": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+    "ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+  },
+  "architecture": {
+    "wan_2.1_vae.safetensors": "comfy.ldm.wan.vae.WanVAE",
+    "flux2-vae.safetensors": "comfy.ldm.models.autoencoder.AutoencoderKL",
+    "ae.safetensors": "comfy.ldm.models.autoencoder.AutoencodingEngine"
+  },
+  "gpu_dtype": {
+    "wan_2.1_vae.safetensors": "torch.bfloat16",
+    "flux2-vae.safetensors": "torch.float16",
+    "ae.safetensors": "torch.bfloat16"
+  },
+  "archived_stock": [
+    "1f469684cd36cfdd00c55e9699d2d6a572ae4ddec8e55de62c3f3288a3a76e1e",
+    "a864bb7ff6f610f1ac036670a9e91782397227a14c86a07bcefe14277e8a100d",
+    "2f486be7da1697c83871f29e021d19d327ee98edbff042e1515d8684c31e083b",
+    "66ce243247e7ec4b9e7500a33db43fe23bd46395c10dbf4bc6d904b2d1d25b39",
+    "e72f8c60bb9b4dff0aba9e85e8ef69bca757f3e03b4fc2b70d0fbad3b8314c66"
+  ],
+  "core": {
+    "comfy.sd": "d7536198e4a774b8f1e8683e81052e8b55c4b9165ff55749c00b3207596394b4",
+    "comfy.ops": "dadb088382236a9755258439e51daf709887e3cc1ea6956f1680b29894c246aa",
+    "comfy.model_management": "c365695f924ca67765ab629d63ec7d3ef581b086ba7ee57aa02ea65b3fdf7302",
+    "comfy.ldm.wan.vae": "b18fdd6d95d9c7093fbc8f2c831dfb36322aa1951c2dd17d32733dac53d689e4",
+    "comfy.ldm.models.autoencoder": "24b5a9126539733ef15f36e0d723abde8a8fb3319184083970b385ab918404f0",
+    "comfy.ldm.modules.diffusionmodules.model": "8d91e0b5a37e9cf7fdab5eb9866f5abbb566aac666e2d28c273da92fc2353f26",
+    "nodes": "93159c34df49767b5d5fd284188118bbbc34ff554f818ea6653b4de77016e05b",
+    "execution": "7c834ee05ccda4fb48c4e2c13dddc9f07ca2d855b9e455515a587dbd5305a6b6"
+  },
+  "qwen21": {
+    "qwen_image_2.1_vae_bf16.safetensors": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"
+  },
+  "stock_with_route_logging_update": {
+    "portable/qwen21-0/stock.json": "08268a3af231d5ef9bc92caa7d52ff89a9650f820ccbaf441278abf6ff519fae",
+    "portable/qwen21-1/stock.json": "c86be98facbfe21d120ab107491b6011436e534ce189b51569ac9ed55195f1c2",
+    "sizes/extreme-0/stock.json": "764f9650274c24defbbaad9a0cd6675d25709db773dca35c32fdf9a8bb52de0a",
+    "sizes/extreme-1/stock.json": "2cd31eb3608f002b89e100b04b3cd05fbd85e6f5b105de98d779c20428dc7699",
+    "sizes/mixed-0/stock.json": "dd99d62a62d4e8e1e5d75b396d676ab0a9329d7ba6c9b16e13f8d24d26623a79",
+    "sizes/mixed-1/stock.json": "cb47217bb5fefdc742968394760d4a124a5ed6d5768b6bbbdf83becb8999eac4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "goal": "All stock ComfyUI VAE node pairs >= 2x with bitwise identical output",
+  "registered": {
+    "pairs": 24,
+    "bit_matches": 24,
+    "hits": 0,
+    "native_only": 0,
+    "slower": 0,
+    "observed_minimum_x": 1.2866255615505755,
+    "observed_maximum_x": 1.6307114243847296,
+    "minimum_node_x": 1.2866255615505755,
+    "maximum_node_x": 1.6307114243847296
+  },
+  "verdict": "FAIL",
+  "diagnostic_extra_matches": 8,
+  "diagnostic_memory_matches": 9
+}

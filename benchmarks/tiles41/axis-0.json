@@ -1,0 +1,365 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "cases": [
+    {
+      "hw": [
+        171,
+        1040
+      ],
+      "channels": 96,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.2088959962129593,
+        "diff": null,
+        "values": 17072640
+      },
+      "transpose": {
+        "ms": 0.43721601366996765,
+        "diff": 0,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        171,
+        1040
+      ],
+      "channels": 96,
+      "kernel": 3,
+      "regular": {
+        "ms": 0.4042559862136841,
+        "diff": null,
+        "values": 17072640
+      },
+      "transpose": {
+        "ms": 0.605184018611908,
+        "diff": 1419,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        1040,
+        171
+      ],
+      "channels": 96,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.2099200040102005,
+        "diff": null,
+        "values": 17072640
+      },
+      "transpose": {
+        "ms": 0.44041600823402405,
+        "diff": 0,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        1040,
+        171
+      ],
+      "channels": 96,
+      "kernel": 3,
+      "regular": {
+        "ms": 0.3929919898509979,
+        "diff": null,
+        "values": 17072640
+      },
+      "transpose": {
+        "ms": 0.6031039953231812,
+        "diff": 1357,
+        "values": 17072640
+      }
+    },
+    {
+      "hw": [
+        61,
+        520
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.11052799969911575,
+        "diff": null,
+        "values": 9135360
+      },
+      "transpose": {
+        "ms": 0.22015999257564545,
+        "diff": 0,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        61,
+        520
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "regular": {
+        "ms": 0.4433920085430145,
+        "diff": null,
+        "values": 9135360
+      },
+      "transpose": {
+        "ms": 0.5877439975738525,
+        "diff": 2006,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        520,
+        61
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.11683200299739838,
+        "diff": null,
+        "values": 9135360
+      },
+      "transpose": {
+        "ms": 0.2303999960422516,
+        "diff": 0,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        520,
+        61
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "regular": {
+        "ms": 0.5004159808158875,
+        "diff": null,
+        "values": 9135360
+      },
+      "transpose": {
+        "ms": 0.5099200010299683,
+        "diff": 1983,
+        "values": 9135360
+      }
+    },
+    {
+      "hw": [
+        61,
+        130
+      ],
+      "channels": 576,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.07884799689054489,
+        "diff": null,
+        "values": 4567680
+      },
+      "transpose": {
+        "ms": 0.10444799810647964,
+        "diff": 0,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        61,
+        130
+      ],
+      "channels": 576,
+      "kernel": 3,
+      "regular": {
+        "ms": 0.3686400055885315,
+        "diff": null,
+        "values": 4567680
+      },
+      "transpose": {
+        "ms": 0.3983359932899475,
+        "diff": 1075,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        130,
+        61
+      ],
+      "channels": 576,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.07680000364780426,
+        "diff": null,
+        "values": 4567680
+      },
+      "transpose": {
+        "ms": 0.10649599879980087,
+        "diff": 0,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        130,
+        61
+      ],
+      "channels": 576,
+      "kernel": 3,
+      "regular": {
+        "ms": 0.37164801359176636,
+        "diff": null,
+        "values": 4567680
+      },
+      "transpose": {
+        "ms": 0.4015679955482483,
+        "diff": 1119,
+        "values": 4567680
+      }
+    },
+    {
+      "hw": [
+        96,
+        768
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.3409920036792755,
+        "diff": null,
+        "values": 21233664
+      },
+      "transpose": {
+        "ms": 0.6123520135879517,
+        "diff": 0,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        96,
+        768
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "regular": {
+        "ms": 1.0432319641113281,
+        "diff": null,
+        "values": 21233664
+      },
+      "transpose": {
+        "ms": 1.3323839902877808,
+        "diff": 2556,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        768,
+        96
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "regular": {
+        "ms": 0.34140801429748535,
+        "diff": null,
+        "values": 21233664
+      },
+      "transpose": {
+        "ms": 0.6116160154342651,
+        "diff": 0,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        768,
+        96
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "regular": {
+        "ms": 1.059999942779541,
+        "diff": null,
+        "values": 21233664
+      },
+      "transpose": {
+        "ms": 1.3137919902801514,
+        "diff": 2571,
+        "values": 21233664
+      }
+    },
+    {
+      "hw": [
+        488,
+        520
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "regular": {
+        "ms": 1.134592056274414,
+        "diff": null,
+        "values": 73082880
+      },
+      "transpose": {
+        "ms": 2.20467209815979,
+        "diff": 0,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        488,
+        520
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "regular": {
+        "ms": 3.4242560863494873,
+        "diff": null,
+        "values": 73082880
+      },
+      "transpose": {
+        "ms": 4.511744022369385,
+        "diff": 9019,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        520,
+        488
+      ],
+      "channels": 288,
+      "kernel": 1,
+      "regular": {
+        "ms": 1.1274240016937256,
+        "diff": null,
+        "values": 73082880
+      },
+      "transpose": {
+        "ms": 2.2107200622558594,
+        "diff": 0,
+        "values": 73082880
+      }
+    },
+    {
+      "hw": [
+        520,
+        488
+      ],
+      "channels": 288,
+      "kernel": 3,
+      "regular": {
+        "ms": 3.44268798828125,
+        "diff": null,
+        "values": 73082880
+      },
+      "transpose": {
+        "ms": 4.523007869720459,
+        "diff": 9083,
+        "values": 73082880
+      }
+    }
+  ]
+}

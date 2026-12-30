@@ -69,6 +69,10 @@ def _module(context, sm, key):
         raise
 
 
+class UnsupportedKernel(KeyError):
+    """A legal operation that was not built for this instruction set."""
+
+
 class OnePass:
     def __init__(self, device):
         from cuda.bindings import driver as d
@@ -81,6 +85,8 @@ class OnePass:
 
     def __call__(self, fn, grid, args, options):
         key, desc = layout(fn, args, options)
+        if key not in _manifest(self.sm):
+            raise UnsupportedKernel(key)
         _, function, shared, threads = _module(self.context, self.sm, key)
         params = []
         for arg, kind in zip(args, desc, strict=True):

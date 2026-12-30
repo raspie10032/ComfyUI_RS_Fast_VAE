@@ -1,0 +1,40 @@
+{
+  "goal": "Every node at least twice as fast as native ComfyUI with identical output bits",
+  "universal": "FAIL",
+  "measured": {
+    "pairs": 112,
+    "bit_matches": 112,
+    "hits": 48,
+    "native_only": 0,
+    "slower": 7,
+    "observed_minimum_x": 0.7935608073190147,
+    "observed_maximum_x": 2.926045906180623,
+    "minimum_node_x": 0.7935608073190147,
+    "maximum_node_x": 2.926045906180623
+  },
+  "devices": {
+    "NVIDIA GeForce RTX 4070 Ti SUPER": {
+      "pairs": 56,
+      "bit_matches": 56,
+      "hits": 25,
+      "native_only": 0,
+      "slower": 5,
+      "observed_minimum_x": 0.7974767393699834,
+      "observed_maximum_x": 2.35356370364978,
+      "minimum_node_x": 0.7974767393699834,
+      "maximum_node_x": 2.35356370364978
+    },
+    "NVIDIA GeForce RTX 5060 Ti": {
+      "pairs": 56,
+      "bit_matches": 56,
+      "hits": 23,
+      "native_only": 0,
+      "slower": 2,
+      "observed_minimum_x": 0.7935608073190147,
+      "observed_maximum_x": 2.926045906180623,
+      "minimum_node_x": 0.7935608073190147,
+      "maximum_node_x": 2.926045906180623
+    }
+  },
+  "native_error": "Wan 8x8 encode on each GPU raised strideM before returning an output. No ratio. 8x8 decode not included."
+}

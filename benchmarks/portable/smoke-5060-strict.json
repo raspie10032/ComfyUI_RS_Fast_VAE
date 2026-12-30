@@ -1,0 +1,66 @@
+{
+  "mode": "strict",
+  "workflow": {
+    "1": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan_2.1_vae.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "EmptyImage",
+      "inputs": {
+        "width": 1216,
+        "height": 832,
+        "batch_size": 1,
+        "color": 5797267
+      }
+    },
+    "3": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "2",
+          0
+        ],
+        "vae": [
+          "1",
+          0
+        ]
+      }
+    },
+    "4": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "3",
+          0
+        ],
+        "vae": [
+          "1",
+          0
+        ]
+      }
+    },
+    "5": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "4",
+          0
+        ]
+      }
+    }
+  },
+  "successful_colors": [
+    8421504,
+    5797267
+  ],
+  "device": "cuda:0 NVIDIA GeForce RTX 5060 Ti : native",
+  "boost_log": [
+    "RS Fast VAE encode {'single': 1, 'checks': 1}",
+    "RS Fast VAE decode {'single': 1, 'checks': 1}",
+    "RS Fast VAE encode {'single': 1, 'checks': 1}",
+    "RS Fast VAE decode {'single': 1, 'checks': 1}"
+  ]
+}

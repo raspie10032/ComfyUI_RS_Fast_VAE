@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 import torch
 import triton
+from clean_debug import clean_debug
 from triton.backends.compiler import GPUTarget
 from triton.compiler import ASTSource
 
@@ -49,7 +50,7 @@ def build(fn, grid, args, opts):
     ] + ["u64", "u64"]
     assert abi == expected, (abi, expected)
     file = f"sm{sm}-{len(manifest):03d}.cubin"
-    (dest / file).write_bytes(binary.asm["cubin"])
+    (dest / file).write_bytes(clean_debug(binary.asm["cubin"]))
     manifest[key] = dict(file=file, name=meta.name, threads=32 * meta.num_warps, shared=meta.shared)
     print(file, fn.__name__, flush=True)
 
@@ -128,4 +129,38 @@ def enumerate_calls():
 
 with aot.use_kernels(build):
     enumerate_calls()
+    from rs_fast_vae.point import dispatch
+
+    for last in [False, True]:
+        dispatch(
+            build, buf(1, 768, 32, 32), buf(768, 768, 1, 1), buf(768), buf(1, 768, 32, 32), last
+        )
+    from rs_fast_vae.point import dispatch_store
+
+    dispatch_store(
+        build,
+        buf(1, 288, 1, 32, 32),
+        buf(144, 288, 1, 1, 1),
+        buf(144),
+        buf(1, 144, 1, 32, 32),
+        buf(1, 144, 1, 32, 32),
+        buf(144),
+        0,
+    )
+if sm == 120:
+    from rs_fast_vae.direct import SPLITS
+    from rs_fast_vae.direct import dispatch as direct_dispatch
+
+    for c, d, parts in sorted(SPLITS):
+        direct_dispatch(
+            build, buf(1, c, 1, 32, 32), buf(d, c, 1, 3, 3), buf(1, d, 1, 32, 32), False, parts
+        )
+    for channels in (288, 576):
+        direct_dispatch(
+            build,
+            buf(1, channels, 32, 32),
+            buf(channels, channels, 3, 3),
+            buf(1, channels, 64, 64),
+            True,
+        )
 (dest / f"sm{sm}.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")

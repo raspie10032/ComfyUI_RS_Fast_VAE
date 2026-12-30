@@ -388,5 +388,23 @@
     "name": "_shortcut",
     "shared": 24576,
     "threads": 128
+  },
+  "[\"project_channels\",[\"*bf16\",\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",\"i32\",\"i32\",\"i32\",[\"constexpr\",false],[\"constexpr\",128],[\"constexpr\",64],[\"constexpr\",32]],{\"enable_fp_fusion\":false,\"num_warps\":4}]": {
+    "file": "sm89-065.cubin",
+    "name": "project_channels",
+    "shared": 16384,
+    "threads": 128
+  },
+  "[\"project_channels\",[\"*bf16\",\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",\"i32\",\"i32\",\"i32\",[\"constexpr\",true],[\"constexpr\",128],[\"constexpr\",64],[\"constexpr\",32]],{\"enable_fp_fusion\":false,\"num_warps\":4}]": {
+    "file": "sm89-066.cubin",
+    "name": "project_channels",
+    "shared": 16384,
+    "threads": 128
+  },
+  "[\"project_store\",[\"*bf16\",\"*bf16\",\"*bf16\",\"*bf16\",\"i32\",\"i32\",\"i32\",\"i32\",\"i32\",\"*bf16\",\"*bf16\",\"i32\",[\"constexpr\",128],[\"constexpr\",64],[\"constexpr\",32]],{\"enable_fp_fusion\":false,\"num_warps\":4}]": {
+    "file": "sm89-067.cubin",
+    "name": "project_store",
+    "shared": 16384,
+    "threads": 128
   }
 }

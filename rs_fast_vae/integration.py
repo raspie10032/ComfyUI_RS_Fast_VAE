@@ -6,7 +6,6 @@ GPL-3.0). All other paths, including tiled retries, stay with the original metho
 
 import hashlib
 import logging
-import os
 import threading
 from functools import wraps
 from pathlib import Path
@@ -17,8 +16,9 @@ import torch
 from comfy import sd
 from comfy.ldm.wan import vae as wan
 
-from . import mode
-from .wan.comfy import GEOMETRY, NativeWan
+from . import mode, providers
+from .torch_utils import encoder_input
+from .wan.comfy import NativeWan, _valid_grid
 
 log = logging.getLogger("rs_fast_vae")
 _loading = threading.local()
@@ -65,13 +65,9 @@ def _eligible(vae, value, direction, method):
     ):
         return False
     if direction == "encode":
-        if value.ndim != 4 or value.shape[3] != 3 or tuple(value.shape[1:3]) not in GEOMETRY:
+        if value.ndim != 4 or value.shape[3] != 3 or not vae.crop_input:
             return False
-    elif (
-        value.ndim != 5
-        or value.shape[1:3] != (16, 1)
-        or (value.shape[3] * 8, value.shape[4] * 8) not in GEOMETRY
-    ):
+    elif value.ndim != 5 or value.shape[1:3] != (16, 1):
         return False
     return NativeWan._supported_host(vae.device, vae.vae_dtype)
 
@@ -79,17 +75,22 @@ def _eligible(vae, value, direction, method):
 def _encode(vae, pixels):
     model = vae.first_stage_model
     guard = model._rs_fast_vae
-    x = vae.vae_encode_crop_pixels(pixels).movedim(-1, 1).unsqueeze(2)
+    x = encoder_input(vae, pixels)
     with mm.cuda_device_context(vae.device):
         required = vae.memory_used_encode(x.shape, vae.vae_dtype)
         mm.load_models_gpu([vae.patcher], memory_required=required, force_full_load=False)
         staged = guard.stage_pixels(vae, x)
         if staged is None:
             staged = vae.process_input(x).to(vae.vae_dtype).to(vae.device)
-        output = guard.run(model, staged, "encode", model.encode)
-        output = output.to(vae.output_device).to(dtype=vae.vae_output_dtype())
-        # Keep the native contiguous output layout and storage ownership.
-        samples = output.clone(memory_format=torch.contiguous_format)
+        output = guard.run(model, staged, "encode", model.encode, outer_check=True)
+        # This path only runs with CPU output. A device copy already gives
+        # the caller fresh storage. Keep the native cast on the destination.
+        moved = output.to(vae.output_device)
+        samples = moved.to(dtype=vae.vae_output_dtype())
+        if samples is output:
+            samples = output.clone(memory_format=torch.contiguous_format)
+        else:
+            samples = samples.contiguous()
     return vae.format_encoded(samples) if vae.format_encoded is not None else samples
 
 
@@ -100,7 +101,7 @@ def _decode(vae, samples):
         with prefetch.pause_malloc_graph():
             mm.load_models_gpu([vae.patcher], memory_required=required, force_full_load=False)
         latent = samples.to(device=vae.device, dtype=vae.vae_dtype)
-        decoded = model._rs_fast_vae.run(model, latent, "decode", model.decode)
+        decoded = model._rs_fast_vae.run(model, latent, "decode", model.decode, outer_check=True)
         pixels = decoded.to(
             device=vae.output_device,
             dtype=vae.vae_output_dtype(),
@@ -112,56 +113,40 @@ def _decode(vae, samples):
     return pixels.movedim(1, -1)
 
 
-def _invoke(vae, value, direction, method, original, compute):
-    try:
-        supported = _eligible(vae, value, direction, method)
-    except (AttributeError, TypeError, ValueError, RuntimeError, ImportError):
-        supported = False
-    if supported:
-        try:
-            result = compute(vae, value)
-        except Exception as exc:
-            mm.raise_non_oom(exc)
-            log.warning("RS Fast VAE ran out of memory. Retrying via native %s.", direction)
-        else:
-            if os.getenv("RS_FAST_VAE_LOG") == "1":
-                log.info(
-                    "RS Fast VAE %s %s", direction, dict(vae.first_stage_model._rs_fast_vae.stats)
-                )
-            return result
-        # Drop the exception traceback, including its GPU allocations, before retry.
-        mm.soft_empty_cache()
-    return original(vae, value)
-
-
-def install():
+def prepare(original_encode, original_decode):
     VAE, Wan = sd.VAE, wan.WanVAE
-    if getattr(VAE, "_rs_fast_vae_installed", False):
-        return True
-    init, encode, decode, move = VAE.__init__, VAE.encode, VAE.decode, Wan.to
+    init, encode, decode, move = VAE.__init__, original_encode, original_decode, Wan.to
     wan_encode, wan_decode = Wan.encode, Wan.decode
     if hasattr(Wan, "_encode_native") or hasattr(Wan, "_decode_native"):
-        log.warning("RS Fast VAE inactive. Remove the legacy RS Codec Boost core patches first.")
-        return False
+        log.warning(
+            "RS Fast VAE optional Wan kernels disabled. Remove the legacy RS Codec Boost core patches first."
+        )
+        return None
     if not (
         _matches(sd, _SD, init, encode, decode)
         and _matches(wan, _WAN, Wan.__init__, wan_encode, wan_decode)
         and move is torch.nn.Module.to
     ):
-        log.warning("RS Fast VAE inactive. Unexpected core revision or another VAE wrapper.")
-        return False
+        log.warning(
+            "RS Fast VAE optional Wan kernels disabled. Unexpected core revision or another VAE wrapper."
+        )
+        return None
     devices = [
         i
         for i in range(torch.cuda.device_count())
         if NativeWan._supported_host(torch.device("cuda", i), torch.bfloat16)
     ]
     if not devices:
-        log.info("RS Fast VAE inactive. No supported GPU/runtime configuration.")
-        return False
+        log.info(
+            "RS Fast VAE optional Wan kernels disabled. No supported GPU/runtime configuration."
+        )
+        return None
 
     @wraps(init)
     def initialize(self, sd=None, *args, **kwargs):
         # The original constructor still owns model detection and state loading.
+        if type(self) is not VAE or mode() not in ("single", "auto", "strict"):
+            return init(self, sd, *args, **kwargs)
         previous = getattr(_loading, "current", None)
         _loading.current = (self, sd)
         try:
@@ -196,18 +181,47 @@ def install():
                 NativeWan().prepare_placeholders(model, state, owner.vae_dtype, owner.device)
         return move(model, *args, **kwargs)
 
-    @wraps(encode)
-    def encode_one(self, pixel_samples):
-        return _invoke(self, pixel_samples, "encode", wan_encode, encode, _encode)
+    def select(vae, value, direction):
+        method = wan_encode if direction == "encode" else wan_decode
+        if not _eligible(vae, value, direction, method):
+            return None
 
-    @wraps(decode)
-    def decode_one(self, samples_in, vae_options=None):
-        if vae_options is not None:
-            return decode(self, samples_in, vae_options)
-        return _invoke(self, samples_in, "decode", wan_decode, decode, _decode)
+        def run(owner, x, stats):
+            guard = owner.first_stage_model._rs_fast_vae
+            before = guard.stats.copy()
+            out = (_encode if direction == "encode" else _decode)(owner, x)
+            stats.update(guard.stats - before)
+            return out
 
-    Wan.to = move_wan
-    VAE.__init__, VAE.encode, VAE.decode = initialize, encode_one, decode_one
-    VAE._rs_fast_vae_installed = True
-    log.info("RS Fast VAE installed in memory on CUDA devices %s (%s).", devices, mode())
-    return True
+        # One frame, three spatial stages. The live-plane path can avoid
+        # transferring two of three temporal taps, plus full-size intermediates.
+        # Price only a viable grid. The common path remains available for
+        # a provider-specific index limit or a non-integral native crop.
+        if direction == "encode":
+            h, w = (length // 8 * 8 for length in value.shape[1:3])
+        else:
+            h, w = value.size(-2) * 8, value.size(-1) * 8
+        if not _valid_grid(h, w):
+            return None
+        area = h * w
+        channels = vae.first_stage_model.dim
+        # Estimate across all levels, not just the first feature map.
+        # This folds in the extra 3x3 + activation fusions and attention.
+        spatial_us = area * channels * (240 if direction == "encode" else 352) / 400_000
+        return providers.Offer(run, spatial_us + 4200)
+
+    # The common adapter is already installed. Undo both optional changes on failure.
+    inherited = "to" not in vars(Wan)
+    try:
+        Wan.to = move_wan
+        VAE.__init__ = initialize
+        providers.register("wan-cuda", select)
+    except Exception:
+        VAE.__init__ = init
+        if inherited:
+            del Wan.to
+        else:
+            Wan.to = move
+        raise
+    log.info("RS Fast VAE optional Wan CUDA kernels on devices %s.", devices)
+    return select

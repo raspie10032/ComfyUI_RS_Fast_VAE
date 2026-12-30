@@ -48,10 +48,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 192.50129199999998,
-      "loader_ms": 10.314866,
-      "node_ms": 182.18642599999998,
+      "total_ms": 271.891545,
+      "loader_ms": 15.543422999999999,
+      "node_ms": 256.348122,
       "peak_mib": 582.3764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -73,10 +74,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 140.212106,
-      "loader_ms": 8.768252,
-      "node_ms": 131.443854,
+      "total_ms": 151.94009499999999,
+      "loader_ms": 12.379171,
+      "node_ms": 139.560924,
       "peak_mib": 588.8764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -99,10 +101,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 97.770861,
-      "loader_ms": 9.416758,
-      "node_ms": 88.354103,
+      "total_ms": 110.209845,
+      "loader_ms": 12.052418999999999,
+      "node_ms": 98.157426,
       "peak_mib": 559.8551998138428,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -124,10 +127,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 137.79903199999998,
-      "loader_ms": 9.323775999999999,
-      "node_ms": 128.475256,
+      "total_ms": 144.772835,
+      "loader_ms": 11.422893,
+      "node_ms": 133.349942,
       "peak_mib": 566.1036739349365,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -150,10 +154,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 59.674735999999996,
-      "loader_ms": 8.61606,
-      "node_ms": 51.058676,
+      "total_ms": 68.612325,
+      "loader_ms": 10.285781,
+      "node_ms": 58.326544,
       "peak_mib": 327.7514400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -175,10 +180,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 89.19585099999999,
-      "loader_ms": 11.699259,
-      "node_ms": 77.49659199999999,
+      "total_ms": 99.25495699999999,
+      "loader_ms": 10.617115,
+      "node_ms": 88.63784199999999,
       "peak_mib": 331.4076900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -201,10 +207,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 101.93982899999999,
-      "loader_ms": 11.727019,
-      "node_ms": 90.21280999999999,
+      "total_ms": 105.21832599999999,
+      "loader_ms": 11.677805,
+      "node_ms": 93.540521,
       "peak_mib": 573.2826900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -226,10 +233,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 139.854652,
-      "loader_ms": 9.015694,
-      "node_ms": 130.838958,
+      "total_ms": 144.425412,
+      "loader_ms": 10.359482,
+      "node_ms": 134.06592999999998,
       "peak_mib": 579.6811275482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -252,10 +260,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 95.28007699999999,
-      "loader_ms": 9.413718,
-      "node_ms": 85.866359,
+      "total_ms": 103.087595,
+      "loader_ms": 10.282471,
+      "node_ms": 92.80512399999999,
       "peak_mib": 564.1889400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -277,10 +286,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 137.062516,
-      "loader_ms": 8.951683,
-      "node_ms": 128.11083299999999,
+      "total_ms": 145.33843,
+      "loader_ms": 11.336851,
+      "node_ms": 134.001579,
       "peak_mib": 570.4858150482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -303,10 +313,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 96.30277699999999,
-      "loader_ms": 9.000532999999999,
-      "node_ms": 87.302244,
+      "total_ms": 106.96941299999999,
+      "loader_ms": 10.635385,
+      "node_ms": 96.33402799999999,
       "peak_mib": 582.3764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -328,10 +339,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 140.188495,
-      "loader_ms": 8.487038,
-      "node_ms": 131.701457,
+      "total_ms": 148.212709,
+      "loader_ms": 11.055149,
+      "node_ms": 137.15756,
       "peak_mib": 588.8764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -354,10 +366,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 94.78174299999999,
-      "loader_ms": 9.255405999999999,
-      "node_ms": 85.526337,
+      "total_ms": 99.79883199999999,
+      "loader_ms": 9.679015,
+      "node_ms": 90.119817,
       "peak_mib": 559.8551998138428,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -379,10 +392,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 136.36646,
-      "loader_ms": 8.57267,
-      "node_ms": 127.79378999999999,
+      "total_ms": 149.480831,
+      "loader_ms": 10.751756,
+      "node_ms": 138.729075,
       "peak_mib": 566.1036739349365,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -405,10 +419,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 61.934506999999996,
-      "loader_ms": 8.755970999999999,
-      "node_ms": 53.178536,
+      "total_ms": 65.915778,
+      "loader_ms": 9.361072,
+      "node_ms": 56.554705999999996,
       "peak_mib": 327.7514400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -430,10 +445,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 86.458215,
-      "loader_ms": 8.744561,
-      "node_ms": 77.71365399999999,
+      "total_ms": 93.41617,
+      "loader_ms": 9.348792,
+      "node_ms": 84.06737799999999,
       "peak_mib": 331.4076900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -456,10 +472,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 95.77981199999999,
-      "loader_ms": 9.136965,
-      "node_ms": 86.64284699999999,
+      "total_ms": 100.319037,
+      "loader_ms": 11.098419,
+      "node_ms": 89.220618,
       "peak_mib": 573.2826900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -481,10 +498,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 139.65673999999999,
-      "loader_ms": 9.225185999999999,
-      "node_ms": 130.431554,
+      "total_ms": 145.197219,
+      "loader_ms": 12.401442,
+      "node_ms": 132.795777,
       "peak_mib": 579.6811275482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -507,10 +525,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 95.857343,
-      "loader_ms": 8.796491999999999,
-      "node_ms": 87.060851,
+      "total_ms": 104.58201899999999,
+      "loader_ms": 12.228629999999999,
+      "node_ms": 92.35338899999999,
       "peak_mib": 564.1889400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -532,25 +551,39 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 137.93336399999998,
-      "loader_ms": 9.187106,
-      "node_ms": 128.74625799999998,
+      "total_ms": 141.775585,
+      "loader_ms": 9.056899,
+      "node_ms": 132.718686,
       "peak_mib": 570.4858150482178,
+      "selected_route": "wan-cuda",
       "released": true
     }
   ],
   "package": {
-    "__init__.py": "807cd8d3cec0c3aeb8fd1e2aef18edeb4f5097f9199b288336eba01e4b88d9b5",
-    "integration.py": "b410c744032b026bc60a5f82cb676e803587a76ed2755b3c9443851e94e03b05",
+    "__init__.py": "63eccc8e1050c35db393f654480977045feead6258b9d16fc3590c9ada3a5081",
+    "chain.py": "fde4c99cc1b6c62ba0c296e89518fab5438bc54bbdfe1c93c2fd1156da10d38f",
+    "integration.py": "9ec20167380469c418d62b4fbbdcdb97a017d11b67f714b672df254bcd49716d",
+    "norm-sm120.cubin": "7d68c29d6cd0031dc5287444a2644578f42a2252ba611051b83a7ceb6426ec65",
+    "norm-sm89.cubin": "32b8d0d6475f69c4f2a85b59742c1523c62a9a32a16ad912fa560d78ca89aaf5",
+    "norm.cu": "9e57a41e7f02c7506ea6cd086d9c6bf7de620e52cc9cfbc2ffdb4b9413ee645c",
+    "norm.py": "bb7b2a7252ee0932a314117b2958e7fcf572bae668efd977c266efa23063acc1",
+    "operators.py": "3e428b88ab1adf31ab62c334a2ed2c7ff781d205323aa8cfdf4af010db13bce5",
+    "plan.py": "27110d497de4cf6d2468e584cb8ccf040db6d13e1d7d663457b7f546dc83b241",
+    "point.py": "51ed9b150516ab7a41cef9d193850328b06e06ff42933319065c0a3406e2c6d4",
+    "portable.py": "884838eb5c42df8ac2285377e6a3f803273855432bcecf3ce7037820cee94b4c",
+    "providers.py": "dfa203de810d4f43f59cb9238f3201ef5040f9c5dcae5e4d1ff2925c68db91a2",
+    "rearrange.py": "da795f53a09e26c234e7dfaacca8fc967d124af7f870ee1585be8bd9012c9271",
+    "routing.py": "589f0e2e9104aeaa3e32c387b75ee74f3f84b88e706f1d75141606f31f29a857",
     "spatial.py": "5bf305133f691151cf62bb9c5747586427120eb19f34f6bffd1667b2bf0bf1f7",
-    "torch_utils.py": "19366ac98ef3bc9a04d33d2e1c395f5fb8e934212df2dbf5397bc0f7eaeca877",
+    "strips.py": "2bd1bf5318569a37c0bafd21eca6a30c327dfe3971a9d95a23ff2126fe4e1b6f",
+    "torch_utils.py": "2cd17ceb1a6403557f57b931aad36d1aaacff9bc272fadca78485b20af41c407",
     "wan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "wan/aot.py": "e2bb20792023cc438f7dab060b9258416f86c569ed91881f1f127af5c2b312aa",
+    "wan/aot.py": "f24cd3d44278929be8e7988b1d3cecc89f6d7ed68760fd8bfb1247142b50470b",
     "wan/attention.cu": "22f7a7ed36fa93a81b21d4ce4d24c5ac36525472224796c37a4dee6d8d6f4bd5",
-    "wan/attention.py": "beb0defc0553d56e2ff534534e8537c1accf0e53b5cd9016f736caf278305913",
-    "wan/comfy.py": "b8c9d5a22bed9735ded2317898f3d465720428280dd6c1fd323611c24651e688",
+    "wan/attention.py": "335c78bc92fe24fb260eaa6337b9188a091156d669b420f17265aaefe4cbaedf",
+    "wan/comfy.py": "367909fb72e667db09de1b416ee1db5c07c302e0825bafd98b4edeb7f19b7868",
     "wan/fast_ops.py": "5e7ec6ff60b750e30000a7dbc14e554d7b68acea797777e788e69a02503c6944",
-    "wan/packing.py": "8d0a6b7cdf1215330003e7cda11a5f49a3db9e2b50e8855ab3f6b21672bf5c43",
+    "wan/packing.py": "3ac94e77a493bd86a972edc08689d9041c50e4c991bb6cac5fb2c4877e52bae2",
     "wan/rgb.py": "46e07ac6aa6889bd720e86af7a038bace7406914fb2a0a37e7507efc78b77541",
     "wan/sm120-000.cubin": "d54318329672ec63e4b1d0652a7d97ef47b05974328d3394b2c2db73998ef7da",
     "wan/sm120-001.cubin": "685be988a57688eee8497875a0b50e7878e27d22aa528f09da5eaf607bbba8d8",
@@ -628,10 +661,12 @@
     "wan/sm120-073.cubin": "dac98c44514e2d0353480e699836aa5c5396ba93469e7a12f9b7845060d6ad74",
     "wan/sm120-074.cubin": "79709bdeabe9c071518f3d9cf6de80502e998ed0ad5287586fc1f194a917f36e",
     "wan/sm120-075.cubin": "07a667f440b9fae789611bc19a397ba8bf450ca887aaec4ecf256f3a4970ee8b",
+    "wan/sm120-076.cubin": "2b8336f7a0799c65359ec646bd5b290e0c2cd4834e1217efc6b3569f11ccb5fb",
+    "wan/sm120-077.cubin": "98a2bafd03279111f1c27e204d486fe3163d4ff557911b39076171acb5686ec2",
     "wan/sm120-attention-00.cubin": "a8d17b3edb9b846fedb44cc71b6579803d91a36fdbf9d3d491bdc32299c19b9a",
     "wan/sm120-attention-01.cubin": "fdc9d126fd80ffbcc8f9265e284b5f13abcf6cdd894115ea3dc26406e9c246f9",
     "wan/sm120-attention-10.cubin": "d16ff9dcc3738afa0bfe8ba077be4cfb460ed712fe6ee0783062f3544e0778c6",
-    "wan/sm120.json": "3ac2e045a84f927daec5c802410358ada86cfa8f1a284e34ba3d725ea33bea2e",
+    "wan/sm120.json": "5a3a80822db66bcefd0dabd3072b1fb790d33c450c551957de2db06e22aa42fa",
     "wan/sm89-000.cubin": "5766cf73948a563249e7ff8784f9cb98f8275f3a0bef4b85d830514a192901af",
     "wan/sm89-001.cubin": "98c366a2b4c5eb58d2f66ade87f97ad1cc9fb6a8b2fcf5973c513a7858c82f35",
     "wan/sm89-002.cubin": "2c6afc029229a1c9645f31c81348382a78997877c4474acb82a75067d7601f07",
@@ -697,8 +732,10 @@
     "wan/sm89-062.cubin": "1091fa3abf6e92116b7c4a6f7c0042e38d7af4a2d36d994c7f1c3e211b28cb3c",
     "wan/sm89-063.cubin": "04458fcd89254daf611a037676f8b5a2630ee8860201a59d3d174009627252e8",
     "wan/sm89-064.cubin": "4d60c1ee13d0c10cc1f92c5dec5944f2cc60e5402aa4cfb7caaf6b603d0d65b3",
+    "wan/sm89-065.cubin": "f70dd94b415078db51d177ae82aabd9494577682676c20d5289df665770f716a",
+    "wan/sm89-066.cubin": "c8e38714b1a1685e3a652395f09363edfbc93b5e666fc862a2aea4a62e5ef6c5",
     "wan/sm89-attention-00.cubin": "24e6051b1b07d1b5a9a7fc1d6bb2b32863b2f23e43f7167f221761daba636544",
-    "wan/sm89.json": "e3ec976e639983085b5010d1f5a36fb080cfb37395d934e34e37d3b114931285",
+    "wan/sm89.json": "8e33d2a48955b415d7a3692236fda4f7dd30e91fc263da61fb58163298d03f62",
     "wan/stencil.py": "f313a755eb79a3ab45b0d43c9017754c54d7b69282efadfc8ac8e6141b65c245",
     "../__init__.py": "02afc3182b9c5431e3943607245ccc15c2f06c3e7bc0da5edead9cce247b1369"
   }

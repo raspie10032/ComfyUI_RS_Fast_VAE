@@ -1,0 +1,66 @@
+{
+  "mode": "auto",
+  "workflow": {
+    "1": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "EmptyImage",
+      "inputs": {
+        "width": 1040,
+        "height": 976,
+        "batch_size": 1,
+        "color": 5797267
+      }
+    },
+    "3": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "2",
+          0
+        ],
+        "vae": [
+          "1",
+          0
+        ]
+      }
+    },
+    "4": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "3",
+          0
+        ],
+        "vae": [
+          "1",
+          0
+        ]
+      }
+    },
+    "5": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "4",
+          0
+        ]
+      }
+    }
+  },
+  "successful_colors": [
+    8421504,
+    5797267
+  ],
+  "device": "cuda:0 NVIDIA GeForce RTX 4070 Ti SUPER : cudaMallocAsync",
+  "boost_log": [
+    "RS Fast VAE encode {'norm_silu': 48, 'direct_transfer_bytes': 157461568, 'residual_store': 13, 'mean2x2': 1, 'point_projection': 6, 'norm_fused': 6, 'zero_pad_avoided': 1, 'output_copies_avoided': 1, 'portable': 1}",
+    "RS Fast VAE decode {'point_projection': 34, 'direct_transfer_bytes': 506068704, 'norm_silu': 143, 'norm_fused': 13, 'broadcast_expand': 7, 'residual_out': 6, 'residual_store': 66, 'output_copies_avoided': 1, 'portable': 1}",
+    "RS Fast VAE encode {'norm_silu': 48, 'direct_transfer_bytes': 157461568, 'residual_store': 13, 'mean2x2': 1, 'point_projection': 6, 'norm_fused': 6, 'zero_pad_avoided': 1, 'output_copies_avoided': 1, 'portable': 1}",
+    "RS Fast VAE decode {'point_projection': 34, 'direct_transfer_bytes': 506068704, 'norm_silu': 143, 'norm_fused': 13, 'broadcast_expand': 7, 'residual_out': 6, 'residual_store': 66, 'output_copies_avoided': 1, 'portable': 1}"
+  ]
+}

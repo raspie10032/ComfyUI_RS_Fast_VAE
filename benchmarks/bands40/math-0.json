@@ -1,0 +1,307 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "torch": "2.14.0+cu130",
+  "cases": [
+    {
+      "op": "residual_head",
+      "channels": 64,
+      "width": 132,
+      "values": 143616,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 64,
+      "width": 2048,
+      "values": 2228224,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 80,
+      "width": 132,
+      "values": 179520,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 80,
+      "width": 2048,
+      "values": 2785280,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 96,
+      "width": 132,
+      "values": 215424,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 96,
+      "width": 2048,
+      "values": 3342336,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 112,
+      "width": 132,
+      "values": 251328,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 112,
+      "width": 2048,
+      "values": 3899392,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 128,
+      "width": 132,
+      "values": 287232,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 128,
+      "width": 2048,
+      "values": 4456448,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 128,
+      "width": 2048,
+      "height": 4129,
+      "values": 8650752,
+      "diff": 0,
+      "compact_diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 144,
+      "width": 132,
+      "values": 323136,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 144,
+      "width": 2048,
+      "values": 5013504,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 160,
+      "width": 132,
+      "values": 359040,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 160,
+      "width": 2048,
+      "values": 5570560,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 160,
+      "width": 2048,
+      "height": 3298,
+      "values": 10813440,
+      "diff": 0,
+      "compact_diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 176,
+      "width": 132,
+      "values": 394944,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 176,
+      "width": 2048,
+      "values": 6127616,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 192,
+      "width": 132,
+      "values": 430848,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 192,
+      "width": 2048,
+      "values": 6684672,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 192,
+      "width": 2048,
+      "height": 2745,
+      "values": 12976128,
+      "diff": 0,
+      "compact_diff": 112
+    },
+    {
+      "op": "residual_head",
+      "channels": 208,
+      "width": 132,
+      "values": 466752,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 208,
+      "width": 2048,
+      "values": 7241728,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 224,
+      "width": 132,
+      "values": 502656,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 224,
+      "width": 2048,
+      "values": 7798784,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 224,
+      "width": 2048,
+      "height": 2352,
+      "values": 15138816,
+      "diff": 0,
+      "compact_diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 240,
+      "width": 132,
+      "values": 538560,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 240,
+      "width": 2048,
+      "values": 8355840,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 256,
+      "width": 132,
+      "values": 574464,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 256,
+      "width": 2048,
+      "values": 8912896,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 256,
+      "width": 2048,
+      "height": 2057,
+      "values": 17301504,
+      "diff": 0,
+      "compact_diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 272,
+      "width": 132,
+      "values": 610368,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 272,
+      "width": 2048,
+      "values": 9469952,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 288,
+      "width": 132,
+      "values": 646272,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 288,
+      "width": 2048,
+      "values": 10027008,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 288,
+      "width": 2048,
+      "height": 1827,
+      "values": 19464192,
+      "diff": 0,
+      "compact_diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 304,
+      "width": 132,
+      "values": 682176,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 304,
+      "width": 2048,
+      "values": 10584064,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 320,
+      "width": 132,
+      "values": 718080,
+      "diff": 0
+    },
+    {
+      "op": "residual_head",
+      "channels": 320,
+      "width": 2048,
+      "values": 11141120,
+      "diff": 0
+    },
+    {
+      "op": "split_plane_act",
+      "channels": 320,
+      "width": 2048,
+      "height": 1644,
+      "values": 21626880,
+      "diff": 0,
+      "compact_diff": 248
+    }
+  ]
+}

@@ -48,10 +48,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 614.443802,
-      "loader_ms": 11.309076,
-      "node_ms": 603.134726,
+      "total_ms": 645.596234,
+      "loader_ms": 14.485353,
+      "node_ms": 631.110881,
       "peak_mib": 2310.2244625091553,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -73,10 +74,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 685.829286,
-      "loader_ms": 9.165276,
-      "node_ms": 676.66401,
+      "total_ms": 699.7796969999999,
+      "loader_ms": 11.262291,
+      "node_ms": 688.5174059999999,
       "peak_mib": 2336.021734237671,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -99,10 +101,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 100.383445,
-      "loader_ms": 10.512938,
-      "node_ms": 89.87050699999999,
+      "total_ms": 107.239876,
+      "loader_ms": 12.346052,
+      "node_ms": 94.893824,
       "peak_mib": 582.3764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -124,10 +127,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 143.44215599999998,
-      "loader_ms": 9.557438999999999,
-      "node_ms": 133.884717,
+      "total_ms": 144.68406299999998,
+      "loader_ms": 9.281981,
+      "node_ms": 135.402082,
       "peak_mib": 588.8764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -150,10 +154,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 527.510102,
-      "loader_ms": 10.447417,
-      "node_ms": 517.062685,
+      "total_ms": 524.172658,
+      "loader_ms": 11.256651,
+      "node_ms": 512.9160069999999,
       "peak_mib": 2328.376440048218,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -175,10 +180,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 695.706868,
-      "loader_ms": 9.043775,
-      "node_ms": 686.663093,
+      "total_ms": 697.0380289999999,
+      "loader_ms": 9.554473999999999,
+      "node_ms": 687.483555,
       "peak_mib": 2354.376440048218,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -201,10 +207,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 60.315112,
-      "loader_ms": 9.951623,
-      "node_ms": 50.363488999999994,
+      "total_ms": 68.588145,
+      "loader_ms": 11.16422,
+      "node_ms": 57.423925,
       "peak_mib": 327.7514400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -226,10 +233,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 85.336775,
-      "loader_ms": 9.210446,
-      "node_ms": 76.126329,
+      "total_ms": 99.55044,
+      "loader_ms": 9.323112,
+      "node_ms": 90.227328,
       "peak_mib": 331.4076900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -252,10 +260,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 74.93462699999999,
-      "loader_ms": 9.331446,
-      "node_ms": 65.60318099999999,
+      "total_ms": 79.390552,
+      "loader_ms": 11.580395,
+      "node_ms": 67.810157,
       "peak_mib": 426.6459712982178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -277,10 +286,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 107.330929,
-      "loader_ms": 9.328766,
-      "node_ms": 98.002163,
+      "total_ms": 113.488407,
+      "loader_ms": 9.417171999999999,
+      "node_ms": 104.071235,
       "peak_mib": 431.4067134857178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -303,10 +313,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 93.831064,
-      "loader_ms": 9.788451,
-      "node_ms": 84.042613,
+      "total_ms": 99.857632,
+      "loader_ms": 10.651454,
+      "node_ms": 89.206178,
       "peak_mib": 555.4148921966553,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -328,10 +339,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 136.142697,
-      "loader_ms": 9.943171999999999,
-      "node_ms": 126.199525,
+      "total_ms": 142.894226,
+      "loader_ms": 10.069699,
+      "node_ms": 132.824527,
       "peak_mib": 561.6137752532959,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -354,10 +366,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 95.075856,
-      "loader_ms": 9.308607,
-      "node_ms": 85.76724899999999,
+      "total_ms": 109.98324199999999,
+      "loader_ms": 13.481762,
+      "node_ms": 96.50148,
       "peak_mib": 559.8551998138428,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -379,10 +392,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 135.97457599999998,
-      "loader_ms": 8.921733,
-      "node_ms": 127.052843,
+      "total_ms": 144.806355,
+      "loader_ms": 13.029638,
+      "node_ms": 131.776717,
       "peak_mib": 566.1036739349365,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -405,10 +419,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 95.77551199999999,
-      "loader_ms": 9.226265999999999,
-      "node_ms": 86.549246,
+      "total_ms": 104.606179,
+      "loader_ms": 11.356791,
+      "node_ms": 93.249388,
       "peak_mib": 573.3182125091553,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -430,10 +445,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 138.276848,
-      "loader_ms": 9.027424,
-      "node_ms": 129.249424,
+      "total_ms": 145.80012499999998,
+      "loader_ms": 11.287481,
+      "node_ms": 134.512644,
       "peak_mib": 579.7170467376709,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -456,10 +472,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 96.367808,
-      "loader_ms": 9.294767,
-      "node_ms": 87.07304099999999,
+      "total_ms": 105.719281,
+      "loader_ms": 12.559403999999999,
+      "node_ms": 93.159877,
       "peak_mib": 564.1889400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -481,10 +498,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 137.02632599999998,
-      "loader_ms": 8.845962,
-      "node_ms": 128.180364,
+      "total_ms": 141.2912,
+      "loader_ms": 10.426421999999999,
+      "node_ms": 130.864778,
       "peak_mib": 570.4858150482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -507,10 +525,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 96.36168699999999,
-      "loader_ms": 9.491448,
-      "node_ms": 86.870239,
+      "total_ms": 103.12169399999999,
+      "loader_ms": 10.20046,
+      "node_ms": 92.921234,
       "peak_mib": 573.2826900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -532,10 +551,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 138.272428,
-      "loader_ms": 8.938253,
-      "node_ms": 129.334175,
+      "total_ms": 148.42594,
+      "loader_ms": 11.243079999999999,
+      "node_ms": 137.18286,
       "peak_mib": 579.6811275482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -558,10 +578,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 207.25196,
-      "loader_ms": 10.173275,
-      "node_ms": 197.07868499999998,
+      "total_ms": 208.073038,
+      "loader_ms": 11.458863,
+      "node_ms": 196.614175,
       "peak_mib": 1151.3041744232178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -583,10 +604,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 289.592117,
-      "loader_ms": 8.885643,
-      "node_ms": 280.706474,
+      "total_ms": 295.250296,
+      "loader_ms": 13.372551999999999,
+      "node_ms": 281.877744,
       "peak_mib": 1164.1581783294678,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -609,10 +631,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 341.922684,
-      "loader_ms": 10.469968,
-      "node_ms": 331.452716,
+      "total_ms": 351.396768,
+      "loader_ms": 11.093188999999999,
+      "node_ms": 340.30357899999996,
       "peak_mib": 1719.6635494232178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -634,10 +657,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 467.952547,
-      "loader_ms": 9.247466,
-      "node_ms": 458.705081,
+      "total_ms": 472.622522,
+      "loader_ms": 11.343892,
+      "node_ms": 461.27862999999996,
       "peak_mib": 1738.8652095794678,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -660,10 +684,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 512.7104039999999,
-      "loader_ms": 9.72754,
-      "node_ms": 502.98286399999995,
+      "total_ms": 521.866395,
+      "loader_ms": 13.028938,
+      "node_ms": 508.837457,
       "peak_mib": 2310.2244625091553,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -685,10 +710,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 680.659458,
-      "loader_ms": 8.861153,
-      "node_ms": 671.7983049999999,
+      "total_ms": 687.7787979999999,
+      "loader_ms": 9.380322,
+      "node_ms": 678.398476,
       "peak_mib": 2336.021734237671,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -711,10 +737,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 97.155345,
-      "loader_ms": 8.823182,
-      "node_ms": 88.332163,
+      "total_ms": 106.04504399999999,
+      "loader_ms": 11.551544,
+      "node_ms": 94.4935,
       "peak_mib": 582.3764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -736,10 +763,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 140.92053199999998,
-      "loader_ms": 8.443679,
-      "node_ms": 132.476853,
+      "total_ms": 147.00823699999998,
+      "loader_ms": 8.865197,
+      "node_ms": 138.14303999999998,
       "peak_mib": 588.8764400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -762,10 +790,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 516.666211,
-      "loader_ms": 9.68198,
-      "node_ms": 506.98423099999997,
+      "total_ms": 524.1669479999999,
+      "loader_ms": 14.074748,
+      "node_ms": 510.0922,
       "peak_mib": 2328.376440048218,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -787,10 +816,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 687.631174,
-      "loader_ms": 8.5518,
-      "node_ms": 679.0793739999999,
+      "total_ms": 697.151221,
+      "loader_ms": 10.073689,
+      "node_ms": 687.077532,
       "peak_mib": 2354.376440048218,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -813,10 +843,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 59.724706,
-      "loader_ms": 8.859971999999999,
-      "node_ms": 50.864734,
+      "total_ms": 63.201952,
+      "loader_ms": 8.879018,
+      "node_ms": 54.322934,
       "peak_mib": 327.7514400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -838,10 +869,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 85.436345,
-      "loader_ms": 8.445518999999999,
-      "node_ms": 76.990826,
+      "total_ms": 94.696311,
+      "loader_ms": 8.990158,
+      "node_ms": 85.706153,
       "peak_mib": 331.4076900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -864,10 +896,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 73.486285,
-      "loader_ms": 8.874533,
-      "node_ms": 64.611752,
+      "total_ms": 82.693334,
+      "loader_ms": 11.477343,
+      "node_ms": 71.215991,
       "peak_mib": 426.6459712982178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -889,10 +922,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 105.39817199999999,
-      "loader_ms": 8.361388,
-      "node_ms": 97.036784,
+      "total_ms": 112.589688,
+      "loader_ms": 9.015908999999999,
+      "node_ms": 103.573779,
       "peak_mib": 431.4067134857178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -915,10 +949,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 93.109327,
-      "loader_ms": 9.085403999999999,
-      "node_ms": 84.023923,
+      "total_ms": 97.858873,
+      "loader_ms": 10.14803,
+      "node_ms": 87.710843,
       "peak_mib": 555.4148921966553,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -940,10 +975,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 134.568543,
-      "loader_ms": 8.703911,
-      "node_ms": 125.864632,
+      "total_ms": 141.573193,
+      "loader_ms": 9.558043,
+      "node_ms": 132.01515,
       "peak_mib": 561.6137752532959,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -966,10 +1002,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 93.192658,
-      "loader_ms": 8.682361,
-      "node_ms": 84.510297,
+      "total_ms": 99.892473,
+      "loader_ms": 9.224031,
+      "node_ms": 90.668442,
       "peak_mib": 559.8551998138428,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -991,10 +1028,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 134.604594,
-      "loader_ms": 8.694141,
-      "node_ms": 125.91045299999999,
+      "total_ms": 142.126838,
+      "loader_ms": 10.415362,
+      "node_ms": 131.711476,
       "peak_mib": 566.1036739349365,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1017,10 +1055,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 96.035404,
-      "loader_ms": 8.67845,
-      "node_ms": 87.356954,
+      "total_ms": 102.433529,
+      "loader_ms": 10.980659,
+      "node_ms": 91.45286999999999,
       "peak_mib": 573.3182125091553,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1042,10 +1081,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 138.210287,
-      "loader_ms": 8.5501,
-      "node_ms": 129.660187,
+      "total_ms": 146.63759299999998,
+      "loader_ms": 10.527343,
+      "node_ms": 136.11025,
       "peak_mib": 579.7170467376709,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1068,10 +1108,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 94.31370799999999,
-      "loader_ms": 8.700761,
-      "node_ms": 85.61294699999999,
+      "total_ms": 102.933813,
+      "loader_ms": 12.903348,
+      "node_ms": 90.03046499999999,
       "peak_mib": 564.1889400482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1093,10 +1134,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 135.901696,
-      "loader_ms": 8.468549,
-      "node_ms": 127.43314699999999,
+      "total_ms": 139.494853,
+      "loader_ms": 8.858327,
+      "node_ms": 130.636526,
       "peak_mib": 570.4858150482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1119,10 +1161,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 96.200116,
-      "loader_ms": 8.765141999999999,
-      "node_ms": 87.434974,
+      "total_ms": 102.586089,
+      "loader_ms": 10.375312,
+      "node_ms": 92.210777,
       "peak_mib": 573.2826900482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1144,10 +1187,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 137.556381,
-      "loader_ms": 8.601061,
-      "node_ms": 128.95532,
+      "total_ms": 149.35744,
+      "loader_ms": 11.25018,
+      "node_ms": 138.10726,
       "peak_mib": 579.6811275482178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1170,10 +1214,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 203.15218099999998,
-      "loader_ms": 8.936883,
-      "node_ms": 194.215298,
+      "total_ms": 210.54096199999998,
+      "loader_ms": 11.694345,
+      "node_ms": 198.84661699999998,
       "peak_mib": 1151.3041744232178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1195,10 +1240,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 286.64894899999996,
-      "loader_ms": 8.446928,
-      "node_ms": 278.202021,
+      "total_ms": 291.145066,
+      "loader_ms": 9.973828,
+      "node_ms": 281.17123799999996,
       "peak_mib": 1164.1581783294678,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1221,10 +1267,11 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 342.413398,
-      "loader_ms": 9.571119,
-      "node_ms": 332.84227899999996,
+      "total_ms": 351.63221,
+      "loader_ms": 12.820205999999999,
+      "node_ms": 338.812004,
       "peak_mib": 1719.6635494232178,
+      "selected_route": "wan-cuda",
       "released": true
     },
     {
@@ -1246,25 +1293,39 @@
       "stats": {
         "single": 1
       },
-      "total_ms": 466.731336,
-      "loader_ms": 8.899742999999999,
-      "node_ms": 457.831593,
+      "total_ms": 471.95721399999996,
+      "loader_ms": 9.098269,
+      "node_ms": 462.858945,
       "peak_mib": 1738.8652095794678,
+      "selected_route": "wan-cuda",
       "released": true
     }
   ],
   "package": {
-    "__init__.py": "807cd8d3cec0c3aeb8fd1e2aef18edeb4f5097f9199b288336eba01e4b88d9b5",
-    "integration.py": "b410c744032b026bc60a5f82cb676e803587a76ed2755b3c9443851e94e03b05",
+    "__init__.py": "63eccc8e1050c35db393f654480977045feead6258b9d16fc3590c9ada3a5081",
+    "chain.py": "fde4c99cc1b6c62ba0c296e89518fab5438bc54bbdfe1c93c2fd1156da10d38f",
+    "integration.py": "9ec20167380469c418d62b4fbbdcdb97a017d11b67f714b672df254bcd49716d",
+    "norm-sm120.cubin": "7d68c29d6cd0031dc5287444a2644578f42a2252ba611051b83a7ceb6426ec65",
+    "norm-sm89.cubin": "32b8d0d6475f69c4f2a85b59742c1523c62a9a32a16ad912fa560d78ca89aaf5",
+    "norm.cu": "9e57a41e7f02c7506ea6cd086d9c6bf7de620e52cc9cfbc2ffdb4b9413ee645c",
+    "norm.py": "bb7b2a7252ee0932a314117b2958e7fcf572bae668efd977c266efa23063acc1",
+    "operators.py": "3e428b88ab1adf31ab62c334a2ed2c7ff781d205323aa8cfdf4af010db13bce5",
+    "plan.py": "27110d497de4cf6d2468e584cb8ccf040db6d13e1d7d663457b7f546dc83b241",
+    "point.py": "51ed9b150516ab7a41cef9d193850328b06e06ff42933319065c0a3406e2c6d4",
+    "portable.py": "884838eb5c42df8ac2285377e6a3f803273855432bcecf3ce7037820cee94b4c",
+    "providers.py": "dfa203de810d4f43f59cb9238f3201ef5040f9c5dcae5e4d1ff2925c68db91a2",
+    "rearrange.py": "da795f53a09e26c234e7dfaacca8fc967d124af7f870ee1585be8bd9012c9271",
+    "routing.py": "589f0e2e9104aeaa3e32c387b75ee74f3f84b88e706f1d75141606f31f29a857",
     "spatial.py": "5bf305133f691151cf62bb9c5747586427120eb19f34f6bffd1667b2bf0bf1f7",
-    "torch_utils.py": "19366ac98ef3bc9a04d33d2e1c395f5fb8e934212df2dbf5397bc0f7eaeca877",
+    "strips.py": "2bd1bf5318569a37c0bafd21eca6a30c327dfe3971a9d95a23ff2126fe4e1b6f",
+    "torch_utils.py": "2cd17ceb1a6403557f57b931aad36d1aaacff9bc272fadca78485b20af41c407",
     "wan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "wan/aot.py": "e2bb20792023cc438f7dab060b9258416f86c569ed91881f1f127af5c2b312aa",
+    "wan/aot.py": "f24cd3d44278929be8e7988b1d3cecc89f6d7ed68760fd8bfb1247142b50470b",
     "wan/attention.cu": "22f7a7ed36fa93a81b21d4ce4d24c5ac36525472224796c37a4dee6d8d6f4bd5",
-    "wan/attention.py": "beb0defc0553d56e2ff534534e8537c1accf0e53b5cd9016f736caf278305913",
-    "wan/comfy.py": "b8c9d5a22bed9735ded2317898f3d465720428280dd6c1fd323611c24651e688",
+    "wan/attention.py": "335c78bc92fe24fb260eaa6337b9188a091156d669b420f17265aaefe4cbaedf",
+    "wan/comfy.py": "367909fb72e667db09de1b416ee1db5c07c302e0825bafd98b4edeb7f19b7868",
     "wan/fast_ops.py": "5e7ec6ff60b750e30000a7dbc14e554d7b68acea797777e788e69a02503c6944",
-    "wan/packing.py": "8d0a6b7cdf1215330003e7cda11a5f49a3db9e2b50e8855ab3f6b21672bf5c43",
+    "wan/packing.py": "3ac94e77a493bd86a972edc08689d9041c50e4c991bb6cac5fb2c4877e52bae2",
     "wan/rgb.py": "46e07ac6aa6889bd720e86af7a038bace7406914fb2a0a37e7507efc78b77541",
     "wan/sm120-000.cubin": "d54318329672ec63e4b1d0652a7d97ef47b05974328d3394b2c2db73998ef7da",
     "wan/sm120-001.cubin": "685be988a57688eee8497875a0b50e7878e27d22aa528f09da5eaf607bbba8d8",
@@ -1342,10 +1403,12 @@
     "wan/sm120-073.cubin": "dac98c44514e2d0353480e699836aa5c5396ba93469e7a12f9b7845060d6ad74",
     "wan/sm120-074.cubin": "79709bdeabe9c071518f3d9cf6de80502e998ed0ad5287586fc1f194a917f36e",
     "wan/sm120-075.cubin": "07a667f440b9fae789611bc19a397ba8bf450ca887aaec4ecf256f3a4970ee8b",
+    "wan/sm120-076.cubin": "2b8336f7a0799c65359ec646bd5b290e0c2cd4834e1217efc6b3569f11ccb5fb",
+    "wan/sm120-077.cubin": "98a2bafd03279111f1c27e204d486fe3163d4ff557911b39076171acb5686ec2",
     "wan/sm120-attention-00.cubin": "a8d17b3edb9b846fedb44cc71b6579803d91a36fdbf9d3d491bdc32299c19b9a",
     "wan/sm120-attention-01.cubin": "fdc9d126fd80ffbcc8f9265e284b5f13abcf6cdd894115ea3dc26406e9c246f9",
     "wan/sm120-attention-10.cubin": "d16ff9dcc3738afa0bfe8ba077be4cfb460ed712fe6ee0783062f3544e0778c6",
-    "wan/sm120.json": "3ac2e045a84f927daec5c802410358ada86cfa8f1a284e34ba3d725ea33bea2e",
+    "wan/sm120.json": "5a3a80822db66bcefd0dabd3072b1fb790d33c450c551957de2db06e22aa42fa",
     "wan/sm89-000.cubin": "5766cf73948a563249e7ff8784f9cb98f8275f3a0bef4b85d830514a192901af",
     "wan/sm89-001.cubin": "98c366a2b4c5eb58d2f66ade87f97ad1cc9fb6a8b2fcf5973c513a7858c82f35",
     "wan/sm89-002.cubin": "2c6afc029229a1c9645f31c81348382a78997877c4474acb82a75067d7601f07",
@@ -1411,8 +1474,10 @@
     "wan/sm89-062.cubin": "1091fa3abf6e92116b7c4a6f7c0042e38d7af4a2d36d994c7f1c3e211b28cb3c",
     "wan/sm89-063.cubin": "04458fcd89254daf611a037676f8b5a2630ee8860201a59d3d174009627252e8",
     "wan/sm89-064.cubin": "4d60c1ee13d0c10cc1f92c5dec5944f2cc60e5402aa4cfb7caaf6b603d0d65b3",
+    "wan/sm89-065.cubin": "f70dd94b415078db51d177ae82aabd9494577682676c20d5289df665770f716a",
+    "wan/sm89-066.cubin": "c8e38714b1a1685e3a652395f09363edfbc93b5e666fc862a2aea4a62e5ef6c5",
     "wan/sm89-attention-00.cubin": "24e6051b1b07d1b5a9a7fc1d6bb2b32863b2f23e43f7167f221761daba636544",
-    "wan/sm89.json": "e3ec976e639983085b5010d1f5a36fb080cfb37395d934e34e37d3b114931285",
+    "wan/sm89.json": "8e33d2a48955b415d7a3692236fda4f7dd30e91fc263da61fb58163298d03f62",
     "wan/stencil.py": "f313a755eb79a3ab45b0d43c9017754c54d7b69282efadfc8ac8e6141b65c245",
     "../__init__.py": "02afc3182b9c5431e3943607245ccc15c2f06c3e7bc0da5edead9cce247b1369"
   }

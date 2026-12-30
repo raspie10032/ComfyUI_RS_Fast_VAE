@@ -1,0 +1,11 @@
+# Development and historical measurements are in the corresponding Git tag.
+.github/
+.gitignore
+.gitattributes
+.comfyignore
+tests/
+benchmarks/
+tools/*
+!tools/build_*.py
+!tools/clean_debug.py
+!tools/README.md

@@ -1,0 +1,61 @@
+{
+  "goal": "Every VAE node >= 2x ComfyUI with identical output bits",
+  "universal": "FAIL",
+  "measured": {
+    "pairs": 30,
+    "bit_matches": 30,
+    "hits": 6,
+    "native_only": 10,
+    "slower": 18,
+    "observed_minimum_x": 0.5870121697071568,
+    "observed_maximum_x": 2.6686688799288314,
+    "minimum_node_x": 0.8527368914507257,
+    "maximum_node_x": 2.6686688799288314
+  },
+  "groups": {
+    "wan_2.1_vae.safetensors": {
+      "pairs": 8,
+      "bit_matches": 8,
+      "hits": 5,
+      "native_only": 0,
+      "slower": 0,
+      "observed_minimum_x": 1.7422275036649435,
+      "observed_maximum_x": 2.6686688799288314,
+      "minimum_node_x": 1.7422275036649435,
+      "maximum_node_x": 2.6686688799288314
+    },
+    "flux2-vae.safetensors": {
+      "pairs": 8,
+      "bit_matches": 8,
+      "hits": 1,
+      "native_only": 0,
+      "slower": 6,
+      "observed_minimum_x": 0.8527368914507257,
+      "observed_maximum_x": 2.378094085889481,
+      "minimum_node_x": 0.8527368914507257,
+      "maximum_node_x": 2.378094085889481
+    },
+    "ae.safetensors": {
+      "pairs": 8,
+      "bit_matches": 8,
+      "hits": 0,
+      "native_only": 4,
+      "slower": 6,
+      "observed_minimum_x": 0.5870121697071568,
+      "observed_maximum_x": 1.9878236797168471,
+      "minimum_node_x": 0.9683667918220008,
+      "maximum_node_x": 1.9878236797168471
+    },
+    "cpu": {
+      "pairs": 6,
+      "bit_matches": 6,
+      "hits": 0,
+      "native_only": 6,
+      "slower": 6,
+      "observed_minimum_x": 0.8137532825975509,
+      "observed_maximum_x": 0.9689399838630414,
+      "minimum_node_x": null,
+      "maximum_node_x": null
+    }
+  }
+}

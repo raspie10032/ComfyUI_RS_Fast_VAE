@@ -1,0 +1,16 @@
+{
+  "goal": "Every VAE node >= 2x ComfyUI with identical output bits",
+  "scope": "Local portable run without extension CUDA kernels",
+  "universal": "FAIL",
+  "measured": {
+    "pairs": 6,
+    "bit_matches": 6,
+    "hits": 0,
+    "native_only": 0,
+    "slower": 6,
+    "observed_minimum_x": 0.8840808913631527,
+    "observed_maximum_x": 0.9980316203598638,
+    "minimum_node_x": 0.8840808913631527,
+    "maximum_node_x": 0.9980316203598638
+  }
+}
