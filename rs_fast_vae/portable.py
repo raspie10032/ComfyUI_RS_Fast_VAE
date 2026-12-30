@@ -19,7 +19,7 @@ from functools import wraps
 import torch
 from comfy import model_management as mm
 
-from . import mode, operators, routing
+from . import mode, operators, routing, video, workspace
 from .torch_utils import encoder_input, same_bits
 
 try:
@@ -55,7 +55,7 @@ def compatible(cls):
         return False
 
 
-def _eligible(vae, value, direction):
+def _eligible(vae, value, direction, *, clip=False):
     model = vae.first_stage_model
     if not all(
         hasattr(vae, key)
@@ -80,7 +80,7 @@ def _eligible(vae, value, direction):
         type(value) is not torch.Tensor
         or value.layout != torch.strided
         or not value.is_floating_point()
-        or value.shape[:1] != (1,)
+        or (value.shape[:1] != (1,) and not (clip and direction == "encode"))
         or not isinstance(model, torch.nn.Module)
         or model.training
         or vae.latent_dim not in (2, 3)
@@ -118,7 +118,7 @@ def _eligible(vae, value, direction):
     elif (
         value.ndim != vae.latent_dim + 2
         or value.size(1) != vae.latent_channels
-        or (value.ndim == 5 and value.size(2) != 1)
+        or (value.ndim == 5 and value.size(2) != 1 and not clip)
     ):
         return False
     patcher = vae.patcher
@@ -193,7 +193,7 @@ def _decode_output(raw, device, dtype, stats):
     return out
 
 
-def _compute(vae, value, direction, stats, layers):
+def _compute(vae, value, direction, stats, layers, plan=None):
     encode = direction == "encode"
     vae.throw_exception_if_invalid()
     x = encoder_input(vae, value) if encode else value
@@ -202,20 +202,46 @@ def _compute(vae, value, direction, stats, layers):
     with ctx(vae.device) if ctx is not None else nullcontext():
         estimate = vae.memory_used_encode if encode else vae.memory_used_decode
         required = estimate(x.shape, vae.vae_dtype)
+        required = workspace.budget(
+            vae, x, encode, required, stats, video=plan, operators=bool(layers)
+        )
         with nullcontext() if encode else pause_malloc_graph():
             mm.load_models_gpu(
                 [vae.patcher], memory_required=required, force_full_load=vae.disable_offload
             )
-        with operators.active(model, stats, layers) if layers else nullcontext():
+        with (
+            operators.active(model, stats, layers) if layers else nullcontext(),
+            video.private(vae, direction, plan) if plan else nullcontext(model) as model,
+        ):
+            stream = plan and plan.mode == "stream"
+            join = plan and plan.mode == "join"
             if encode:
-                pixels = vae.process_input(x).to(vae.vae_dtype).to(vae.device)
-                raw = model.encode(pixels)
+                pixels = vae.process_input(x).to(vae.vae_dtype)
+                if stream:
+                    raw = model.encode(pixels, device=vae.device)
+                else:
+                    pixels = pixels.to(vae.device)
+                    raw = (
+                        video.join(model, pixels, direction, plan.family)
+                        if join
+                        else model.encode(pixels)
+                    )
                 out = _encode_output(raw, vae.output_device, vae.vae_output_dtype(), stats)
             else:
-                raw = model.decode(x.to(device=vae.device, dtype=vae.vae_dtype))
-                with pause_malloc_graph():
-                    out = _decode_output(raw, vae.output_device, vae.vae_output_dtype(), stats)
-                del raw
+                z = x.to(device=vae.device, dtype=vae.vae_dtype)
+                if stream:
+                    with pause_malloc_graph():
+                        out = torch.empty(
+                            model.decode_output_shape(z.shape),
+                            device=vae.output_device,
+                            dtype=vae.vae_output_dtype(),
+                        )
+                    model.decode(z, output_buffer=out)
+                else:
+                    raw = video.join(model, z, direction, plan.family) if join else model.decode(z)
+                    with pause_malloc_graph():
+                        out = _decode_output(raw, vae.output_device, vae.vae_output_dtype(), stats)
+                    del raw
                 vae.process_output(out)
     if encode:
         return vae.format_encoded(out) if getattr(vae, "format_encoded", None) is not None else out
@@ -266,8 +292,17 @@ def install(cls):
                 return original(self, *args, **kwargs)
             value = args[0]
             stats = Counter()
+            plan = None
             try:
-                ok = _eligible(self, value, direction)
+                clip = type(value) is torch.Tensor and (
+                    (direction == "encode" and value.ndim == 4 and value.size(0) > 1)
+                    or (direction == "decode" and value.ndim == 5 and value.size(2) > 1)
+                )
+                ok = _eligible(self, value, direction, clip=clip)
+                if ok and clip:
+                    if elide and not _host_managed(self, direction):
+                        plan = video.select(self, value, direction, setting == "portable")
+                    ok = plan is not None
                 if ok:
                     layers = tuple(self.first_stage_model.modules())
                     ok = bool(layers) and operators.safe_layers(self.first_stage_model, layers)
@@ -279,8 +314,12 @@ def install(cls):
                 return original(self, value)
             managed = not elide or _host_managed(self, direction)
             try:
-                choice = routing.decide(
-                    self, value, direction, layers, managed, portable=setting == "portable"
+                choice = (
+                    routing.Decision(f"video-{plan.family}-{plan.mode}", 0)
+                    if plan
+                    else routing.decide(
+                        self, value, direction, layers, managed, portable=setting == "portable"
+                    )
                 )
             except (TypeError, ValueError, RuntimeError, AttributeError, OSError, OverflowError):
                 choice = routing.Decision("native", 0)
@@ -298,7 +337,10 @@ def install(cls):
                 return original(self, value)
             try:
                 with rng:
-                    if managed:
+                    if plan:
+                        out = _compute(self, value, direction, stats, None, plan)
+                        stats[choice.name] = 1
+                    elif managed:
                         # Respect streaming outputs, buffer ownership and adaptive tiling.
                         # Only the operations inside the native call may be optimized.
                         with operators.active(self.first_stage_model, stats, layers):
@@ -316,8 +358,12 @@ def install(cls):
                         stats["portable" if stats else "native"] = 1
                     else:
                         out = compute(self, value, stats)
+            except video.Decline as exc:
+                log.info("Video fast path declined (%s). Retrying native %s.", exc, direction)
+                retry = "video_declined"
             except Exception as exc:
                 mm.raise_non_oom(exc)
+                retry = "oom"
                 log.warning("RS Fast VAE out of memory, retrying native %s.", direction)
             else:
                 if setting == "strict":
@@ -337,8 +383,10 @@ def install(cls):
                 _note(self, direction, stats)
                 return out
             # Exception frames must have released their tensors before retry.
-            mm.soft_empty_cache()
-            _note(self, direction, {"oom": 1})
+            if retry == "oom":
+                mm.soft_empty_cache()
+            self._rs_selected_route = "native"
+            _note(self, direction, {retry: 1})
             return original(self, value)
 
         return call

@@ -1,3 +1,5 @@
+**로컬 개발 브랜치** · [영상 VAE 및 오프로딩 변경점](benchmarks/video-probes/README.ko.md)을 추가했습니다. 아래 가이드와 성능 수치는 기존 이미지 공개판 기준입니다.
+
 # RS Fast VAE 0.1.1
 
 [English](README.md) · [설치 파일과 변경 내역](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.1.1) · [실측 보고서](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/memory42/report.ko.md)

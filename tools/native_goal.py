@@ -149,14 +149,18 @@ def package_hashes():
         )
         original = init.replace(b'__version__ = "0.1.1"', b'__version__ = "0.2.0"', 1)
         package["__init__.py"] = hashlib.sha256(original).hexdigest()
-        # The 0.1.1 preflight check is the only other runtime difference.
+        # Historical results cover the frozen image adapter only.
+        source = (BASE / "memory42" / "portable-011.py.txt").read_bytes()
+        package["portable.py"] = hashlib.sha256(source).hexdigest()
+        package = {
+            k: v for k, v in package.items() if not k.startswith("video/") and k != "workspace.py"
+        }
         # Require the exact release file before restoring its measured counterpart.
         require(
             package["portable.py"]
             == "8cd323a645176c359226ce6a6ebd016470e03cee2d73cda975150875a9c0731d",
             "Release preflight changed",
         )
-        source = (src / "portable.py").read_bytes()
         start = source.index(b"    # Decline the call before binding")
         end = source.index(b'    if direction == "encode":', start)
         package["portable.py"] = hashlib.sha256(source[:start] + source[end:]).hexdigest()

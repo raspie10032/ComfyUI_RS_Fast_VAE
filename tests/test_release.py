@@ -23,7 +23,11 @@ class ReleaseTests(unittest.TestCase):
             measured = score.package_hashes()
         self.assertEqual(score.package_hashes(), live)
         self.assertEqual(
-            {k for k in live if live[k] != measured[k]}, {"__init__.py", "portable.py"}
+            set(live) - set(measured),
+            {"workspace.py"} | {k for k in live if k.startswith("video/")},
+        )
+        self.assertEqual(
+            {k for k in measured if live[k] != measured[k]}, {"__init__.py", "portable.py"}
         )
         self.assertEqual(
             measured["__init__.py"],

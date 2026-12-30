@@ -1,3 +1,5 @@
+**Local development branch** · This branch adds experimental video routes and call-local workspace estimates. The release guide and measurements below cover the previous image release. [Development notes (Korean)](benchmarks/video-probes/README.ko.md)
+
 # RS Fast VAE 0.1.1
 
 [한국어](README.ko.md) · [Installation ZIP and release notes](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.1.1) · [Measurements](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.1.1/benchmarks/memory42)
