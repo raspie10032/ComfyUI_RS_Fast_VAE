@@ -1,12 +1,14 @@
-# RS Fast VAE 0.2.0
+# RS Fast VAE 0.2.1
 
-[한국어](README.ko.md) · [Installation ZIP and release notes](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.2.0) · [Earlier image measurements](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0/benchmarks/memory42)
+[한국어](README.ko.md) · [Installation ZIP and release notes](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.2.1) · [Earlier image measurements](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1/benchmarks/memory42)
 
 RS Fast VAE optimizes ComfyUI’s built-in **VAE Encode** and **VAE Decode** for images and supported video clips. Keep the same workflow and VAE weights. There is no extra node to connect. The extension installs in memory, leaves ComfyUI source files alone and does not reuse images, latents or weights across queues.
 
-**0.2.0 adds experimental video support for compatible Wan 2.1, Wan 2.2 and HunyuanVideo VAEs.** The streaming path for selected long Wan 2.1 clips stores intermediate buffers in pinned system RAM to reduce VRAM use.
+**0.2.1 improves video fallback.** The extension skips Wan method replacements when the original ComfyUI implementation has changed. After a recoverable Triton compilation or launch failure, ComfyUI retries the entire clip on its native path.
 
-For eligible video and Qwen Image 2.1 calls, the extension can lower ComfyUI's workspace request. This requires Dynamic VRAM, cudaMallocAsync, BF16 and CPU input and output, among other checks. Global memory reserves stay unchanged. [Routing and workspace details in Korean](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0/benchmarks/video-probes)
+Video support for compatible Wan 2.1, Wan 2.2 and HunyuanVideo VAEs remains experimental. The streaming path for selected long Wan 2.1 clips stores intermediate buffers in pinned system RAM to reduce VRAM use. In 0.2.1 the decoder writes each stripe directly into the final CPU buffer, eliminating a full-clip BF16 allocation of about 427 MiB at 1280×720 for 81 frames. Peak system RAM savings have not been measured.
+
+For eligible video and Qwen Image 2.1 calls, the extension can lower ComfyUI's workspace request. This requires Dynamic VRAM, cudaMallocAsync, BF16 and CPU input and output, among other checks. Global memory reserves stay unchanged. [Routing and workspace details in Korean](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1/benchmarks/video-probes)
 
 Kernel caches now use CUDA context IDs to prevent stale handle reuse when the driver recycles a context address. Failure to register one optional provider no longer skips the remaining providers.
 
@@ -14,8 +16,8 @@ Kernel caches now use CUDA context IDs to prevent stale handle reuse when the dr
 
 Choose one installation method. Restart ComfyUI after installing or updating. Keep only one copy under `custom_nodes`.
 
-- **ComfyUI Manager** — Check the version available in the [Registry](https://registry.comfy.org/nodes/comfyui-rs-fast-vae). Use the ZIP or Git instructions below if 0.2.0 is unavailable.
-- **Manual installation** — Extract the [installation ZIP](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/download/v0.2.0/ComfyUI_RS_Fast_VAE-0.2.0.zip) into `ComfyUI/custom_nodes`. The resulting path should be `custom_nodes/ComfyUI_RS_Fast_VAE/__init__.py`. Move any old manual installation outside that directory first.
+- **ComfyUI Manager** — Check the version available in the [Registry](https://registry.comfy.org/nodes/comfyui-rs-fast-vae). Use the ZIP or Git instructions below if 0.2.1 is unavailable.
+- **Manual installation** — Extract the [installation ZIP](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/download/v0.2.1/ComfyUI_RS_Fast_VAE-0.2.1.zip) into `ComfyUI/custom_nodes`. The resulting path should be `custom_nodes/ComfyUI_RS_Fast_VAE/__init__.py`. Move any old manual installation outside that directory first.
 - **Git** — Run the following from the ComfyUI directory. For an existing clone, use `git -C custom_nodes/ComfyUI_RS_Fast_VAE pull --ff-only` instead.
 
 ```bash
@@ -49,7 +51,7 @@ A route selection is an estimate. Timing varies by GPU, image size, runtime and 
 
 ## Earlier measurements against native ComfyUI
 
-The [video experiments](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0/benchmarks/video-probes) predate integration. In a Wan 2.1 1280×720, 81-frame decode, two spatial strips with RAM staging reduced node time from 28.59 to 20.67 seconds. Sampled board-wide VRAM peaked at 10,737 vs 4,535 MiB, while peak pinned system RAM rose from 1,312 to 3,272 MiB. **The integrated 0.2.0 build has no new speed or offloading measurements.**
+The [video experiments](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1/benchmarks/video-probes) predate integration. In a Wan 2.1 1280×720, 81-frame decode, two spatial strips with RAM staging reduced node time from 28.59 to 20.67 seconds. Sampled board-wide VRAM peaked at 10,737 vs 4,535 MiB, while peak pinned system RAM rose from 1,312 to 3,272 MiB. **The integrated 0.2.1 build has no new speed or offloading measurements.**
 
 ### Qwen Image 2.1 still images
 
@@ -59,4 +61,4 @@ The [dev42 dataset](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1
 - In a [separate memory study](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/memory42/vram.csv) on the RTX 5060 Ti at 2048×2048, sampled peak process memory for repeated decode fell from **6,028 to 2,740 MiB** (54.5%). Repeated RGB and RGBA encode fell from **4,076 to 3,540 MiB** (13.2%). Sampling at roughly 70 ms can miss short peaks.
 - The older dev38 study recorded regressions relative to 0.1.0 on some [Wan and Anima cases](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/previous-152.csv).
 
-[Build and verification](tools/README.md) · [Source and full benchmark archive](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0) · [GPL-3.0-only](LICENSE) · [Acknowledgments](THIRD_PARTY_NOTICES.md)
+[Build and verification](tools/README.md) · [Source and full benchmark archive](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1) · [GPL-3.0-only](LICENSE) · [Acknowledgments](THIRD_PARTY_NOTICES.md)

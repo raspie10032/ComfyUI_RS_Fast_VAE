@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-rs-fast-vae"
-version = "0.2.0"
+version = "0.2.1"
 description = "Optimizes ComfyUI VAE Encode and Decode for images and selected Wan and HunyuanVideo clips. Includes optional CUDA kernels and per-call workspace estimates. Uses existing workflows and weights."
 readme = "README.md"
 license = {file = "LICENSE"}

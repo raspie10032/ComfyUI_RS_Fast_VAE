@@ -1,12 +1,14 @@
-# RS Fast VAE 0.2.0
+# RS Fast VAE 0.2.1
 
-[English](README.md) · [설치 파일과 변경 내역](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.2.0) · [이전 이미지 측정 보고서](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.2.0/benchmarks/memory42/report.ko.md)
+[English](README.md) · [설치 파일과 변경 내역](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/tag/v0.2.1) · [이전 이미지 측정 보고서](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.2.1/benchmarks/memory42/report.ko.md)
 
 ComfyUI 기본 **VAE Encode**와 **VAE Decode**에서 이미지와 영상 처리를 최적화합니다. 기존 워크플로와 VAE를 그대로 사용하세요. 추가로 연결할 노드는 없습니다. 실행 중 메모리에서만 연결하며 ComfyUI 원본 파일을 수정하지 않습니다. 이전 큐의 이미지, 잠재값, 가중치를 별도로 저장해 재사용하지 않습니다.
 
-**0.2.0에서 Wan 2.1, Wan 2.2, HunyuanVideo의 영상 VAE를 실험적으로 지원합니다.** 일부 긴 Wan 2.1 영상에서 중간 결과를 시스템 RAM에 두어 GPU 메모리 사용을 줄일 수 있습니다. 이때 고정된 시스템 RAM 사용량이 늘어납니다.
+**0.2.1은 영상 처리 중 오류가 발생했을 때 순정으로 복귀하는 동작을 개선했습니다.** Wan의 원본 메서드가 바뀌면 해당 최적화를 건너뜁니다. 복구 가능한 Triton 컴파일·실행 오류가 발생하면 ComfyUI가 영상 전체를 기본 경로로 다시 처리합니다.
 
-호환되는 영상과 Qwen Image 2.1 이미지에서 ComfyUI에 요청하는 작업 공간을 호출별로 조정합니다. Dynamic VRAM, cudaMallocAsync, BF16, CPU 입출력 등의 조건이 맞을 때만 요청량을 줄입니다. 전역 예비 메모리 설정은 유지합니다. [경로 선택과 작업 공간 계산 방법](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0/benchmarks/video-probes)
+Wan 2.1, Wan 2.2, HunyuanVideo의 영상 VAE 지원은 실험 단계입니다. 일부 긴 Wan 2.1 영상에서 중간 결과를 시스템 RAM에 두어 GPU 메모리 사용을 줄일 수 있습니다. 이때 고정된 시스템 RAM 사용량이 늘어납니다. 0.2.1에서는 디코딩한 각 구간을 최종 CPU 버퍼에 바로 써서 영상 전체 크기의 BF16 임시 버퍼 하나를 없앴습니다. 1280×720 81프레임 기준 약 427 MiB에 해당하며, 실제 최대 RAM 사용량의 감소 폭은 측정하지 않았습니다.
+
+호환되는 영상과 Qwen Image 2.1 이미지에서 ComfyUI에 요청하는 작업 공간을 호출별로 조정합니다. Dynamic VRAM, cudaMallocAsync, BF16, CPU 입출력 등의 조건이 맞을 때만 요청량을 줄입니다. 전역 예비 메모리 설정은 유지합니다. [경로 선택과 작업 공간 계산 방법](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1/benchmarks/video-probes)
 
 CUDA 컨텍스트를 다시 만들 때 이전 커널 핸들을 재사용하지 않도록 캐시 키를 바꿨습니다. 선택 기능 하나가 등록에 실패해도 나머지 등록을 계속합니다.
 
@@ -14,8 +16,8 @@ CUDA 컨텍스트를 다시 만들 때 이전 커널 핸들을 재사용하지 �
 
 한 가지 방법만 선택하세요. `custom_nodes`에 두 사본이 동시에 있으면 중복으로 로드될 수 있습니다. 설치하거나 업데이트한 뒤 ComfyUI를 다시 시작하세요.
 
-- **ComfyUI Manager**를 사용한다면 [Registry](https://registry.comfy.org/nodes/comfyui-rs-fast-vae)에서 제공하는 버전을 확인하세요. 0.2.0이 목록에 없으면 아래 ZIP이나 Git으로 설치할 수 있습니다.
-- **수동 설치**는 [설치 ZIP](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/download/v0.2.0/ComfyUI_RS_Fast_VAE-0.2.0.zip)을 `ComfyUI/custom_nodes`에 풀면 됩니다. `custom_nodes/ComfyUI_RS_Fast_VAE/__init__.py`가 보이면 맞습니다. 이전 수동 설치본은 먼저 `custom_nodes` 밖으로 옮기세요.
+- **ComfyUI Manager**를 사용한다면 [Registry](https://registry.comfy.org/nodes/comfyui-rs-fast-vae)에서 제공하는 버전을 확인하세요. 0.2.1이 목록에 없으면 아래 ZIP이나 Git으로 설치할 수 있습니다.
+- **수동 설치**는 [설치 ZIP](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/releases/download/v0.2.1/ComfyUI_RS_Fast_VAE-0.2.1.zip)을 `ComfyUI/custom_nodes`에 풀면 됩니다. `custom_nodes/ComfyUI_RS_Fast_VAE/__init__.py`가 보이면 맞습니다. 이전 수동 설치본은 먼저 `custom_nodes` 밖으로 옮기세요.
 - **Git 설치**는 ComfyUI 폴더에서 아래 명령을 실행합니다. 기존 Git 설치본은 `git -C custom_nodes/ComfyUI_RS_Fast_VAE pull --ff-only`로 업데이트하세요.
 
 ```bash
@@ -49,7 +51,7 @@ git clone https://github.com/raspie10032/ComfyUI_RS_Fast_VAE.git custom_nodes/Co
 
 ## ComfyUI 네이티브 대비 이전 실험 결과
 
-[영상 실험 원본](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0/benchmarks/video-probes)은 0.2.0에 통합하기 전에 측정했습니다. Wan 2.1 1280×720 81프레임 디코딩에서 2분할과 RAM을 사용한 실험은 순정 28.59초에서 20.67초로 줄었습니다. GPU 전체 관측 피크는 10,737 → 4,535 MiB, 고정 시스템 RAM 피크는 1,312 → 3,272 MiB였습니다. **0.2.0 통합판의 속도와 실제 오프로딩 감소량은 측정하지 않았습니다.**
+[영상 실험 원본](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1/benchmarks/video-probes)은 0.2.0에 통합하기 전에 측정했습니다. Wan 2.1 1280×720 81프레임 디코딩에서 2분할과 RAM을 사용한 실험은 순정 28.59초에서 20.67초로 줄었습니다. GPU 전체 관측 피크는 10,737 → 4,535 MiB, 고정 시스템 RAM 피크는 1,312 → 3,272 MiB였습니다. **0.2.1 통합판의 속도와 실제 오프로딩 감소량은 측정하지 않았습니다.**
 
 ### Qwen Image 2.1 정지 이미지
 
@@ -59,4 +61,4 @@ git clone https://github.com/raspie10032/ComfyUI_RS_Fast_VAE.git custom_nodes/Co
 - RTX 5060 Ti에서 2048×2048로 [별도 측정한 프로세스 최대 VRAM](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/memory42/vram.csv)은 반복 디코딩에서 **6,028 → 2,740MiB로 54.5%**, 반복 RGB·RGBA 인코딩에서 **4,076 → 3,540MiB로 13.2%** 줄었습니다. 약 70ms 간격의 관측값이라 순간적인 피크는 놓칠 수 있습니다.
 - [이전 dev38 시험](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/blob/v0.1.1/benchmarks/previous-152.csv)에서는 Wan과 Anima의 일부 조건이 0.1.0보다 느렸습니다. 모든 모델과 입력에서 같은 속도나 비트 일치를 보장하지 않습니다.
 
-[빌드 및 재현 방법](tools/README.md) · [전체 소스와 실험 기록](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0) · [GPL-3.0-only](LICENSE) · [출처](THIRD_PARTY_NOTICES.md)
+[빌드 및 재현 방법](tools/README.md) · [전체 소스와 실험 기록](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1) · [GPL-3.0-only](LICENSE) · [출처](THIRD_PARTY_NOTICES.md)

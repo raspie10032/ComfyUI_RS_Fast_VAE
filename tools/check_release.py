@@ -36,7 +36,8 @@ def verify(tag, archive, prefix=""):
         if f.startswith("rs_fast_vae/") or (f.startswith("tools/build_") and f.endswith(".py"))
     )
     count = sum(f.endswith(".cubin") for f in expected)
-    if not count or (tag in {"refs/tags/v0.1.1", "refs/tags/v0.2.0"} and count != 160):
+    bundled = {"refs/tags/v0.1.1", "refs/tags/v0.2.0", "refs/tags/v0.2.1"}
+    if not count or (tag in bundled and count != 160):
         raise ValueError("Missing CUDA binaries")
     with ZipFile(archive) as z:
         if sorted(z.namelist()) != sorted(prefix + f for f in expected):

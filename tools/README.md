@@ -4,7 +4,7 @@ The bundled kernels are ready to use on [supported hosts](../README.md). Buildin
 
 ## Verify existing measurements
 
-Use the [v0.2.0 source tree](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.0) for tests and offline scoring. The installation ZIP omits tests, historical inputs and diagnostics. To score past image runs, the tools reconstruct the relevant runtime files from the pinned `benchmarks/v011-source-delta.zip` and `benchmarks/memory42/portable-011.py.txt` (commit `54d188c`), check the recorded hashes and undo the v0.1.1 preflight and version change in memory. New measurements always use the actual working tree. The video CSVs are from separate experiments before integration.
+Use the [v0.2.1 source tree](https://github.com/raspie10032/ComfyUI_RS_Fast_VAE/tree/v0.2.1) for tests and offline scoring. The installation ZIP omits tests, historical inputs and diagnostics. To score past image runs, the tools reconstruct the relevant runtime files from the pinned `benchmarks/v011-source-delta.zip` and `benchmarks/memory42/portable-011.py.txt` (commit `54d188c`), check the recorded hashes and undo the v0.1.1 preflight and version change in memory. New measurements always use the actual working tree. The video CSVs are from separate experiments before integration.
 
 ```bash
 export C=/absolute/path/to/ComfyUI

@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.1
 
 - Verify the original Wan methods before replacing them, including in portable mode. Retry the entire clip in ComfyUI on recoverable video kernel compilation and launch errors.
 - Use the full frame width and native frame batch to select Wan 2.1 spatial convolution order. Check temporal history before reusing it.
