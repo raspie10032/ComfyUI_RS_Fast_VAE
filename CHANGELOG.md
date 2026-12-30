@@ -1,3 +1,10 @@
+## 0.2.0
+
+- Adds experimental video encoding and decoding for compatible Wan 2.1, Wan 2.2 and HunyuanVideo VAEs in ComfyUI's built-in nodes. The long-clip Wan 2.1 streaming path uses extra pinned system RAM.
+- Adjusts the workspace requested for eligible video and Qwen Image 2.1 calls. Set `RS_FAST_VAE_MEMORY=native` to keep ComfyUI's original estimates.
+- Uses CUDA context IDs for kernel caches, declares the cuDNN function signatures and isolates failures during optional provider registration.
+- Includes staged pixel transfers in strict validation. The video measurements in the repository were collected before integration.
+
 ## 0.1.1
 
 - Adds single-image Qwen Image 2.1 VAE acceleration to ComfyUI's default Encode and Decode nodes.

@@ -1,4 +1,4 @@
-# 영상 VAE와 작업 공간 요청 · 로컬 개발판
+# 영상 VAE와 작업 공간 요청 · 0.2.0 통합 전 실험
 
 Wan 2.1, Wan 2.2 및 HunyuanVideo의 시간축 상태를 전달하는 VAE를 대상으로 합니다. 이 폴더의 CSV는 기존 독립 실험에서 가져왔습니다. results와 long720은 Wan 2.1, comparison은 Wan 2.2와 HunyuanVideo입니다. 통합판의 속도나 출력 동일성을 새로 측정한 값으로 해석할 수 없습니다.
 
